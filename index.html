@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef7ff">
+<title>AI BODY PLANNER | MVP v1.22</title>
+<style>
+:root{--bg:#f2f8ff;--card:#fff;--ink:#24364b;--muted:#8293a7;--blue:#6daee8;--blue2:#dceeff;--mint:#dff5ed;--pink:#ffe8ef;--line:#e7eef6;--shadow:0 8px 28px #6d91b51a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:540px;margin:auto;min-height:100vh;padding-bottom:90px;background:var(--bg)}
+header{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;letter-spacing:.04em;font-size:17px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}.avatar{width:38px;height:38px;border-radius:50%;background:var(--blue2);display:grid;place-items:center;color:#5795cc}
+main{padding:8px 16px 20px}.screen{display:none}.screen.active{display:block}.hello{font-size:13px;color:var(--muted);margin:4px 4px 6px}.headline{font-size:24px;font-weight:850;margin:0 4px 16px;line-height:1.35}
+.card{background:var(--card);border-radius:22px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow);border:1px solid #ffffff}.card-title{font-size:14px;font-weight:800;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}.sub{font-size:11px;color:var(--muted);font-weight:500}
+.hero{background:linear-gradient(135deg,#e6f3ff,#f4f8ff 58%,#e8f7f2);overflow:hidden;position:relative;padding:18px}.hero-top{display:flex;justify-content:space-between;align-items:flex-start}.hero h2{font-size:18px;margin:0 0 5px}.hero p{font-size:11px;color:#748da7;margin:0}.body-wrap{height:258px;display:flex;justify-content:center;align-items:center;margin-top:2px}
+.body-svg{height:256px;width:180px;overflow:visible}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.metric{background:#ffffffc9;border-radius:14px;padding:10px}.metric b{display:block;font-size:18px}.metric span{font-size:10px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{border-radius:18px;padding:15px;background:#fff;box-shadow:var(--shadow);min-height:104px;text-align:left;color:var(--ink)}.tile .ico{font-size:23px;margin-bottom:8px}.tile b{display:block;font-size:13px}.tile span{font-size:10px;color:var(--muted)}
+.statline{display:flex;gap:8px}.statline .metric{flex:1}.progress{height:7px;background:#edf2f7;border-radius:9px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#8bc5f2,#91d9c0);border-radius:9px}
+.btn{background:#78b7ec;color:white;border-radius:13px;padding:12px 15px;font-weight:750;font-size:13px}.btn.light{background:#eaf4ff;color:#4d8fc7}.btn.ghost{background:#f3f6fa;color:#64778c}.btn.danger{background:#fff0f0;color:#d46c6c}.btn.full{width:100%}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.field{margin:10px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fbfdff;color:var(--ink);outline:none}.field textarea{min-height:70px;resize:vertical}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:8px 11px;border-radius:99px;background:#f1f6fb;color:#71869b;font-size:11px}.chip.selected{background:#dceeff;color:#4388c4;font-weight:800}
+.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:12px}.item:last-child{border:0}.item small{display:block;color:var(--muted);margin-top:4px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(540px,100%);background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button strong{display:block;font-size:19px;margin-bottom:2px;font-weight:500}nav button.active{color:#4d98d5;font-weight:800}
+.notice{font-size:10px;color:var(--muted);line-height:1.6}.empty{padding:18px;text-align:center;color:var(--muted);font-size:12px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:6px 3px 12px}.section-head h2{font-size:21px;margin:0}.back{background:none;color:#5795cc;font-size:12px}
+.partrow{display:grid;grid-template-columns:86px 1fr 56px;align-items:center;gap:10px;width:100%;padding:9px 4px;background:none;border:0;border-bottom:1px solid #e3ecf8;font:inherit;color:inherit;text-align:left;cursor:pointer}.partrow:last-child{border-bottom:0}.partrow .pn{font-weight:700;font-size:14px;white-space:nowrap}.partrow .pn small{display:block;font-weight:500;font-size:10px;color:#7a8ca6}.pbar{height:10px;border-radius:6px;background:#e6eefa;overflow:hidden}.pbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#8cc4f7,#4f9cf0)}.partrow .pv{text-align:right;font-weight:800;font-size:14px}.partrow .pv small{display:block;font-weight:500;font-size:10px;color:#7a8ca6}.df{font-style:normal;font-weight:700}.df.up{color:#2f9e6e}.df.dn{color:#d9774a}.df.eq{color:#7a8ca6}.itemact{display:flex;justify-content:flex-end;gap:8px;margin:-4px 0 10px}.itemact button{font:inherit;font-size:12px;padding:4px 12px;border-radius:12px;border:1px solid #cfe2fa;background:#fff;color:#3d86d8;cursor:pointer}.itemact .del{color:#d9774a;border-color:#f3d5c6}#editModal{position:fixed;inset:0;z-index:50;background:rgba(30,50,80,.45);display:flex;align-items:flex-end;justify-content:center}#editModal .sheet{width:100%;max-width:480px;max-height:88vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px 24px}#editModal .sheet h3{margin:0 0 10px;font-size:17px}.bs{fill:#b4c8e2;stroke:none}.ol{fill:none;stroke:#8aa4c8;stroke-width:1.2;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}.sk{fill:#b4c8e2;stroke:#8aa4c8;stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke}.sd{fill:#b9806c;opacity:.16;pointer-events:none}.hr{fill:var(--hair,#6e5c55);stroke:#5a463e;stroke-opacity:.35;stroke-width:1;pointer-events:none}.sh{fill:url(#shade);stroke:none;pointer-events:none}
+.cl{fill:#d3e8fb;stroke:#a3c4e8;stroke-width:1;stroke-linejoin:round;pointer-events:none}.clt{fill:none;stroke:#93b9e2;stroke-width:1;stroke-linecap:round;pointer-events:none}
+.cb{fill:#e0f4ec;stroke:#a9d7c5;stroke-width:1;stroke-linejoin:round;pointer-events:none}.cs{fill:none;stroke:#a9d7c5;stroke-width:2.2;stroke-linecap:round;pointer-events:none}.dt{fill:none;stroke:#d1ab9b;stroke-width:1;stroke-linecap:round;opacity:.7;pointer-events:none}
+.rg{cursor:pointer}.rg path{fill:#eef4fc;stroke:#b4c8e2;stroke-width:.9;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill .25s}.rg:hover path{fill:#dbe8f8}.rg.hl path{fill:#4f9cf0;stroke:#3d86d8}
+.progress-card{margin-top:8px}.progress-card b{font-size:22px}.progress-card .ptext{display:block;margin-top:7px;line-height:1.6}
+@media(min-width:540px){body{padding:18px 0}.app{border-radius:28px;overflow:hidden;box-shadow:0 12px 50px #54799a22;min-height:calc(100vh - 36px)}nav{bottom:18px;border-radius:0 0 28px 28px}}
+</style>
+<meta name="theme-color" content="#eef7ff">
+<meta name="theme-color" content="#eef7ff">
+<meta name="theme-color" content="#eef7ff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BODY PLANNER">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+</head>
+<body>
+<div class="app">
+<header><div class="brand">AI BODY PLANNER<small>YOUR BODY, YOUR JOURNEY · MVP 1.22</small></div><div class="avatar">✦</div></header>
+<main>
+<section id="home" class="screen active">
+<div id="profChip" style="display:none;margin:0 0 8px"></div>
+<div id="backupBanner" style="display:none;margin:0 0 12px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(79,156,240,.15);border:1px solid #cfe2fa;font-size:14px"></div>
+<div class="hello" id="greeting">今日も一歩ずつ。</div><h1 class="headline">理想の自分に、<br>近づこう。</h1>
+<div class="card hero">
+ <div class="hero-top"><div><h2 id="heroName">BODY PROFILE</h2><p id="goalText">目標を設定して、変化を記録しよう</p></div><button class="btn light" onclick="show('profile')">編集</button></div>
+ <div class="row" style="max-width:340px;margin:12px auto 0">
+ <button class="btn light" id="frontBtn" onclick="setBodyView('front')">正面</button>
+ <button class="btn ghost" id="backBtn" onclick="setBodyView('back')">背面</button>
+ <button class="btn ghost" id="loadBtn" onclick="toggleLoad()" aria-pressed="false">今週の負荷</button>
+ </div>
+ <div class="body-wrap">
+ <svg class="body-svg" id="bodyModel" viewBox="0 0 180 256" role="img" aria-label="顔のないオリジナル全身ボディモデル"></svg>
+ </div>
+ <div class="chips" style="justify-content:center;margin:-2px 0 8px">
+ <button class="chip selected" data-region="全身" onclick="focusRegion('全身',this)">全身</button>
+ <button class="chip" data-region="胸" onclick="focusRegion('胸',this)">胸</button>
+ <button class="chip" data-region="背中" onclick="focusRegion('背中',this)">背中</button>
+ <button class="chip" data-region="肩" onclick="focusRegion('肩',this)">肩</button>
+ <button class="chip" data-region="腕" onclick="focusRegion('腕',this)">腕</button>
+ <button class="chip" data-region="腹部" onclick="focusRegion('腹部',this)">腹部</button>
+ <button class="chip" data-region="腰" onclick="focusRegion('腰',this)">腰</button>
+ <button class="chip" data-region="お尻" onclick="focusRegion('お尻',this)">お尻</button>
+ <button class="chip" data-region="脚" onclick="focusRegion('脚',this)">脚</button>
+ <button class="chip" data-region="太もも" onclick="focusRegion('太もも',this)">太もも</button>
+ <button class="chip" data-region="ふくらはぎ" onclick="focusRegion('ふくらはぎ',this)">ふくらはぎ</button>
+ </div>
+ <div class="metric-row"><div class="metric"><b id="weightVal">--</b><span>体重 kg</span></div><div class="metric"><b id="fatVal">--</b><span>体脂肪 %</span></div><div class="metric"><b id="targetVal">--</b><span>目標体重 kg</span></div></div>
+ <div class="metric progress-card" id="progressCard"><span id="progressLabel">目標達成進捗</span><b id="progressVal">--</b><div class="progress"><i id="progressBar" style="width:0%"></i></div><span class="ptext" id="progressText"></span><button class="btn light" id="goalBtn" style="display:none;margin-top:8px" onclick="show('profile')">目標を設定</button></div>
+</div>
+<div class="card"><div class="card-title">今日のコンディション <span class="sub">DAILY CHECK</span></div><div class="statline"><div class="metric"><b id="waterVal">0 ml</b><span>水分摂取</span><div class="progress"><i id="waterBar" style="width:0%"></i></div></div><div class="metric"><b id="workoutVal">未記録</b><span>トレーニング</span></div></div></div>
+<div class="grid2">
+<button class="tile" onclick="show('training')"><div class="ico">🏋️</div><b>トレーニング</b><span>メニュー・重量・回数を記録</span></button>
+<button class="tile" onclick="show('food')"><div class="ico">🥗</div><b>食事・栄養</b><span>食事とPFCを記録</span></button>
+<button class="tile" onclick="show('record')"><div class="ico">📈</div><b>BODY RECORD</b><span>身体の変化を残す</span></button>
+<button class="tile" onclick="show('coach')"><div class="ico">✨</div><b>AI COACH</b><span>今日のアドバイス</span></button>
+<button class="tile" onclick="show('report')"><div class="ico">📊</div><b>週間レポート</b><span>活動と身体の変化</span></button>
+</div>
+</section>
+<section id="profile" class="screen">
+<div class="section-head"><h2>プロフィール設定</h2><button class="back" onclick="show('home')">戻る</button></div>
+<div class="card"><div class="card-title">あなたについて</div>
+<div class="field"><label>表示名</label><input id="name" placeholder="ニックネーム"></div>
+<div class="field"><label>モデル</label><div class="chips" id="genderChips"><button class="chip selected" data-v="男性">男性</button><button class="chip" data-v="女性">女性</button></div></div>
+<div class="field"><label>理想の身体</label><div class="chips" id="goalChips"><button class="chip" data-v="スリム">スリム</button><button class="chip selected" data-v="細マッチョ">細マッチョ</button><button class="chip" data-v="筋肉質">筋肉質</button><button class="chip" data-v="アスリート">アスリート</button><button class="chip" data-v="健康維持">健康維持</button></div></div>
+<div class="row"><div class="field"><label>身長 cm</label><input id="height" type="number" placeholder="170"></div><div class="field"><label>現在体重 kg</label><input id="weight" type="number" step=".1" placeholder="65"></div></div>
+<div class="row"><div class="field"><label>体脂肪率 %</label><input id="fat" type="number" step=".1" placeholder="20"></div><div class="field"><label>目標体重 kg</label><input id="target" type="number" step=".1" placeholder="60"></div></div>
+<div class="field"><label>開始時体重 kg（初回保存時の体重が自動で入ります。必要な場合のみ修正）</label><input id="startWeight" type="number" step=".1" placeholder="自動"></div>
+<div class="field"><label>週の運動回数</label><select id="frequency"><option>週2回</option><option selected>週3回</option><option>週4回</option><option>週5回</option><option>週6回</option></select></div>
+<div class="field"><label>1回のトレーニング時間</label><select id="duration"><option>30分</option><option selected>45分</option><option>60分</option><option>90分</option></select></div>
+<button class="btn full" onclick="saveProfile()">プロフィールを保存</button></div>
+</section>
+<section id="training" class="screen">
+<div class="section-head"><h2>トレーニング</h2><button class="back" onclick="show('home')">戻る</button></div>
+<div class="card" id="timerCard"><div class="card-title">セット間タイマー <span class="sub">休憩の目安</span></div>
+ <div id="timerDisp" role="timer" aria-live="off" style="text-align:center;font-size:44px;font-weight:800;letter-spacing:1px;color:#2c6fc0;padding:4px 0">1:30</div>
+ <div id="timerBar" style="height:8px;border-radius:5px;background:#e6eefa;overflow:hidden;margin:2px 0 12px"><i style="display:block;height:100%;width:0;background:#4f9cf0;border-radius:5px"></i></div>
+ <div class="row" id="timerPresets" style="gap:8px"><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(60)">60秒</button><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(90)">90秒</button><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(120)">2分</button><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(180)">3分</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn full" id="timerBtn" onclick="timerToggle()">スタート</button><button class="btn light full" onclick="timerReset()">リセット</button></div>
+ <small id="timerNote" style="display:block;margin-top:8px;color:#7a8ca6">終わると音と振動でお知らせします（端末の設定によっては鳴らない場合があります）。</small></div>
+<div class="card"><div class="card-title">トレーニングを記録</div>
+<div class="field"><label>ジム</label><input id="gymSel" list="gymList" placeholder="登録したジム名（例：エニタイム渋谷）" oninput="gymPick(this.value)" autocomplete="off"><datalist id="gymList"></datalist><div id="gymMachines" style="margin-top:8px"></div></div>
+<div class="field"><label>種目を検索</label><input id="exSearch" type="search" placeholder="例：胸、スクワット、背中" oninput="exSearchRun()" autocomplete="off"><div id="exResults" style="margin-top:8px"></div></div>
+<div class="field"><label>種目</label><input id="exercise" placeholder="例：チェストプレス" oninput="exTipsFor(this.value)"></div>
+<div id="exTips" class="notice" style="display:none;margin:-4px 0 12px"></div>
+<div class="field"><label>部位</label><select id="partSel"><option value="">自動判定</option><option>胸</option><option>背中</option><option>肩</option><option>腕</option><option>腹部</option><option>腰</option><option>お尻</option><option>太もも</option><option>ふくらはぎ</option></select></div>
+<div class="row"><div class="field"><label>重量 kg</label><input id="setsWeight" type="number" step=".5" placeholder="30"></div><div class="field"><label>回数</label><input id="reps" type="number" placeholder="10"></div><div class="field"><label>セット</label><input id="sets" type="number" placeholder="3"></div></div>
+<div class="field"><label>メモ</label><input id="trainMemo" placeholder="フォーム・疲労感など"></div>
+<div id="prMsg" class="notice" style="display:none;margin-bottom:8px"></div><button class="btn full" onclick="addTraining()">記録する</button></div>
+<div class="card"><div class="card-title">ジム・マシン登録 <span class="sub">複数店舗対応</span></div>
+<div class="field"><label>ジム名</label><input id="gymName" list="gymList" placeholder="ジム名・店舗名" autocomplete="off"></div><div class="field"><label>マシン名</label><input id="machineName" list="exNames" placeholder="例：ラットプルダウン" autocomplete="off"><datalist id="exNames"></datalist></div><div class="field"><label>メモ（任意）</label><input id="machineMemo" placeholder="例：シート位置4、ピン20kg刻み"></div>
+<button class="btn light full" onclick="addMachine()">ジム・マシンを登録</button><div id="machineList"></div><p class="notice">現在地検索・ジム施設データ連携は未接続です。ジム名とマシンは最初に1回だけ手動で登録すると、トレーニング記録の「ジム」欄に出ます。</p></div>
+<div class="card"><div class="card-title">今日のおすすめメニュー <span class="sub">プロフィールに合わせた簡易プラン</span></div>
+ <div class="field"><label>今日の重点部位</label><select id="focusMuscle"><option value="全身">全身</option><option value="胸">胸</option><option value="背中">背中</option><option value="脚">脚</option><option value="肩・腕">肩・腕</option></select></div>
+ <button class="btn light full" onclick="generateWorkout()">今日のメニューを作成</button>
+ <div id="generatedPlan" class="notice" style="margin-top:12px">重点部位を選んでメニューを作成できます。</div>
+ </div>
+ <div class="card"><div class="card-title">次回の負荷目安</div><div id="progressionHint" class="notice">トレーニングを記録すると、同じ種目の前回実績から次回の目安を表示します。</div></div>
+ <div class="card"><div class="card-title">クイックメニュー <span class="sub">種目を選んで入力欄へ</span></div>
+ <div class="chips">
+ <button class="chip" onclick="quickExercise('チェストプレス')">チェストプレス</button>
+ <button class="chip" onclick="quickExercise('ラットプルダウン')">ラットプルダウン</button>
+ <button class="chip" onclick="quickExercise('レッグプレス')">レッグプレス</button>
+ <button class="chip" onclick="quickExercise('ショルダープレス')">ショルダープレス</button>
+ <button class="chip" onclick="quickExercise('アブドミナル')">アブドミナル</button>
+ <button class="chip" onclick="quickExercise('ダンベルカール')">ダンベルカール</button>
+ </div></div>
+ <div class="card"><div class="card-title">記録履歴</div><div id="trainingList" class="empty">まだ記録がありません。</div></div>
+</section>
+<section id="food" class="screen">
+<div class="section-head"><h2>食事・栄養</h2><button class="back" onclick="show('home')">戻る</button></div>
+<div class="card"><div class="card-title">食事を記録</div>
+<div class="field"><label>食事区分</label><select id="meal"><option>朝食</option><option>昼食</option><option>夕食</option><option>間食</option></select></div>
+<div class="field"><label>食品を検索して入力</label><input id="foodSearch" type="search" placeholder="例：鶏むね、納豆、ごはん" oninput="foodSearchRun()" autocomplete="off"><div id="foodResults" style="margin-top:8px"></div><div id="foodMult" style="display:none;margin-top:8px"></div><small id="foodSrcNote" style="display:block;margin-top:6px;color:#7a8ca6">栄養値は食品成分表をもとにした概算の目安です（外食・市販品は特に幅があります）。入力後に数値は直せます。</small></div>
+<div class="field"><label>食べたもの</label><input id="foodName" placeholder="例：鶏むね肉、白米"></div>
+<div class="row"><div class="field"><label>カロリー kcal</label><input id="calories" type="number" placeholder="550"></div><div class="field"><label>たんぱく質 g</label><input id="protein" type="number" placeholder="35"></div></div>
+<div class="row"><div class="field"><label>脂質 g</label><input id="fatFood" type="number" placeholder="15"></div><div class="field"><label>炭水化物 g</label><input id="carbs" type="number" placeholder="65"></div></div>
+<button class="btn full" onclick="addFood()">食事を記録</button></div>
+<div class="card"><div class="card-title">1日の目標PFC <span class="sub">体重・目標からの簡易目安</span></div>
+ <div class="statline"><div class="metric"><b id="targetCal">--</b><span>kcal目安</span></div><div class="metric"><b id="targetP">--</b><span>たんぱく質 g</span></div><div class="metric"><b id="targetF">--</b><span>脂質 g</span></div></div>
+ <p class="notice" id="macroNote" style="margin-top:8px">プロフィールの体重を入力すると目安を表示します。医療・栄養指導の代替ではありません。</p></div>
+ <div class="card" id="menuCard"><div class="card-title">1日の食事メニュー提案 <span class="sub">ルールベース</span></div>
+ <p class="notice">目標カロリー・たんぱく質に合わせて、よくある食材から組み合わせます（AIモデルは使っていません）。栄養値は食品成分表をもとにした概算です。アレルギー・持病・食事制限は考慮していません。</p>
+ <div class="row" style="margin-top:10px"><button class="btn full" style="white-space:nowrap;padding-left:6px;padding-right:6px;font-size:14px" onclick="makeMenu(0,false)">1日分</button><button class="btn full" style="white-space:nowrap;padding-left:6px;padding-right:6px;font-size:14px" onclick="makeMenu(0,true)">残りの食事</button><button class="btn light full" style="white-space:nowrap;padding-left:6px;padding-right:6px;font-size:14px" onclick="makeMenu(1)">別の案</button></div>
+ <div class="field" style="margin-top:10px"><label>食べない・避けたい食材（提案から除外）</label><div id="avoidBox" style="display:flex;flex-wrap:wrap;gap:8px"></div></div>
+ <div id="menuOut" style="margin-top:10px"></div></div>
+<div class="card"><div class="card-title">今日の栄養合計 <span class="sub">入力値の合計</span></div><div class="statline"><div class="metric"><b id="calTotal">0</b><span>kcal</span></div><div class="metric"><b id="pTotal">0g</b><span>たんぱく質</span></div><div class="metric"><b id="fTotal">0g</b><span>脂質</span></div></div><div class="metric" style="margin-top:8px"><b id="cTotal">0g</b><span>炭水化物</span></div>
+<div id="nutriRest" style="margin-top:12px"></div></div>
+<div class="card"><div class="card-title">食事履歴</div><div id="foodList" class="empty">まだ記録がありません。</div><p class="notice">写真からの食品認識・栄養自動推定は未実装です。数値はラベル等を確認して入力してください。</p></div>
+</section>
+<section id="record" class="screen">
+<div class="section-head"><h2>BODY RECORD</h2><button class="back" onclick="show('home')">戻る</button></div>
+<div class="card"><div class="card-title">身体データを記録</div><div class="row"><div class="field"><label>体重 kg</label><input id="recordWeight" type="number" step=".1"></div><div class="field"><label>体脂肪率 %</label><input id="recordFat" type="number" step=".1"></div></div><div class="row"><div class="field"><label>ウエスト cm</label><input id="waist" type="number" step=".1"></div><div class="field"><label>ヒップ cm</label><input id="hip" type="number" step=".1"></div></div><div class="field"><label>メモ</label><textarea id="recordMemo" placeholder="体調・見た目の変化など"></textarea></div><button class="btn full" onclick="addRecord()">身体データを保存</button></div>
+<div class="card"><div class="card-title">これまでの記録</div><div id="recordList" class="empty">まだ記録がありません。</div></div>
+</section>
+<section id="report" class="screen">
+<div class="section-head"><h2>WEEKLY REPORT</h2><button class="back" onclick="show('home')">戻る</button></div>
+<div class="card"><div class="card-title">今週の活動 <span class="sub">月曜〜今日</span></div>
+<div class="statline"><div class="metric"><b id="weekWorkouts">0</b><span>トレーニング日数</span></div><div class="metric"><b id="weekSessions">0</b><span>記録した種目数</span></div><div class="metric"><b id="weekCalories">0</b><span>食事 kcal</span></div></div>
+<div id="weekMessage" class="notice" style="margin-top:12px">記録を続けると、ここに週間の振り返りが表示されます。</div></div>
+<div class="card"><div class="card-title">部位別トレーニング分析 <span class="sub">今週・週10セット＝100%</span></div><div id="partAnalysis" class="empty">今週のトレーニング記録がまだありません。</div><div id="partNote" class="notice" style="margin-top:10px"></div>
+<div id="partAdvice" class="notice" style="margin-top:8px;display:none"></div></div>
+<div class="card"><div class="card-title">種目ごとの重量の伸び <span class="sub">日別の最大重量</span></div><div class="field"><select id="exSel" onchange="renderExChart()"></select></div><div id="exChart"></div><div id="exNote" class="notice" style="margin-top:8px;display:none"></div></div>
+<div class="card" id="prCard"><div class="card-title">自己ベスト <span class="sub">種目ごとの最大重量</span></div><div id="prList"></div><p class="notice">推定1RMは「重量×(1＋回数÷30)」の目安式で、回数10回以下の記録だけから計算します。実際の限界重量とは異なります。無理な挑戦は避けてください。</p></div>
+<div class="card"><div class="card-title">体重の推移 <span class="sub">直近14回</span></div><div id="weightChart"></div></div>
+<div class="card"><div class="card-title">体脂肪の推移 <span class="sub">直近14回</span></div><div id="fatChart"></div></div>
+<div class="card"><div class="card-title">食事の週間集計 <span class="sub">月曜〜今日・緑の点線＝目安</span></div><div id="foodWeek"></div><div id="foodWeekNote" class="notice" style="margin-top:8px;display:none"></div></div>
+<div class="card"><div class="card-title">水分の週間記録 <span class="sub">月曜〜今日・目安2000ml</span></div><div id="waterWeek"></div><div id="waterWeekNote" class="notice" style="margin-top:8px;display:none"></div></div>
+<div class="card"><div class="card-title">身体の変化</div><div id="bodyTrend" class="empty">身体記録がまだありません。</div></div>
+<div class="card"><div class="card-title">今週の記録一覧</div><div id="weekList" class="empty">まだ記録がありません。</div></div>
+</section>
+<section id="coach" class="screen">
+<div class="section-head"><h2>AI COACH</h2><button class="back" onclick="show('home')">戻る</button></div>
+<div class="card" style="background:linear-gradient(135deg,#e9f4ff,#f0fbf6)"><div style="font-size:28px">✦</div><h2 style="font-size:18px;margin:8px 0">今日のあなたへ</h2><p id="coachText" style="font-size:13px;line-height:1.8">小さな積み重ねが、身体を変えていきます。今日の記録をつけてみましょう。</p><p class="notice">このアドバイスは登録データに基づく簡易ルールで生成しています。外部AIモデルには接続していません。</p></div>
+<div class="card"><div class="card-title">今日のミッション</div><div class="item"><span>💧 水分をこまめにとる</span><button class="btn light" onclick="addWater(250)">+250ml</button></div><div class="item"><span>📝 今日の身体・食事を記録</span><button class="btn light" onclick="show('record')">記録する</button></div></div>
+</section>
+<section id="settings" class="screen">
+<div class="section-head"><h2>データ管理</h2><button class="back" onclick="show('home')">戻る</button></div>
+<div class="card"><div class="card-title">バックアップ</div><p class="notice">記録データをJSON形式で書き出せます。機種変更や保存用にご利用ください。</p><button class="btn full" onclick="exportData()">JSONを書き出す</button><div class="field"><label>バックアップファイルを読み込む</label><input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)"></div></div>
+<div class="card"><div class="card-title">水分摂取</div><p class="notice">ホーム画面の水分摂取量に追加します。</p><button class="btn light" onclick="addWater(250)">+250ml</button> <button class="btn light" onclick="addWater(500)">+500ml</button></div>
+<div class="card"><div class="card-title">データ削除</div><p class="notice">この端末に保存したプロフィール・記録をすべて削除します。</p><button class="btn danger full" onclick="clearData()">すべてのデータを削除</button></div>
+<div class="card" id="profileCard"><div class="card-title">プロフィールの切り替え <span class="sub">家族などで分けて使えます</span></div>
+ <div id="profList"></div>
+ <div class="row" style="margin-top:10px"><button class="btn full" onclick="addProfile()">プロフィールを追加</button><button class="btn light full" onclick="renameProfile()">名前を変更</button></div>
+ <p class="notice" style="margin-top:8px">プロフィールごとに記録は完全に分かれます。バックアップの書き出し・読み込み・データ削除は、いま使っているプロフィールだけが対象です。</p></div>
+<div class="card" id="backupInfoCard"><div class="card-title">バックアップ <span class="sub">データは端末内にのみ保存されます</span></div><p id="lastBackupInfo" class="notice"></p></div>
+<div class="card" id="versionInfo"><div class="card-title">バージョン情報 <span class="sub">MVP 1.22</span></div><p class="notice"><b>v1.22 の変更点</b><br>・種目ごとの自己ベスト一覧を追加（最大重量・日付・推定1RMの目安）<br>・記録したとき、自己ベストを更新するとお知らせが出ます<br>・種目の推移グラフの下にも自己ベストを表示<br>・推定1RMは目安式で、実際の限界重量とは異なります<br><br><b>v1.21 の変更点</b><br>・トレーニング記録に「ジム」欄。登録したジム名を選ぶと、そのジムのマシンが出ます<br>・マシンをタップすると種目と部位が入ります。種目を選ぶとそのジムのマシンと前回の重量・回数が出ます<br>・マシン登録にメモ（シート位置など）と部位を追加<br>・ジム・マシンの情報は自分で最初に1回登録する方式です（ジム施設データとの連携はありません）<br><br><b>v1.20 の変更点</b><br>・トレーニング記録に種目検索（41種目。選ぶと部位も自動で入る）<br>・種目ごとのフォームのコツと注意を表示（一般的な目安。専門家の指導の代わりではありません）<br><br><b>v1.19 の変更点</b><br>・食事の記録に食品検索（日本の食品106件。ごはん・肉・魚・卵・大豆・野菜・果物・外食・飲み物など。量の倍率つき）<br>・最近の食事から、ワンタップで再入力<br>・栄養値は手作業でまとめた概算で、食品成分表の全件データではありません<br><br><b>v1.18 の変更点</b><br>・複数プロフィール（家族用）。データ管理で追加・切り替え・名前変更・削除（最大6件。記録は完全に別管理）<br><br><b>v1.17 の変更点</b><br>・トレーニング・食事・身体記録・マシンの各一覧に「編集」「削除」を追加（誤入力を直せます）<br><br><b>v1.16 の変更点</b><br>・バックアップのリマインド（記録があり、7日以上書き出していないとホームに表示。「あとで」で3日間非表示）<br>・設定に前回のバックアップ日を表示<br><br><b>v1.15 の変更点</b><br>・トレーニング画面にセット間タイマー（60秒・90秒・2分・3分、一時停止・リセット、終了時に音と振動）<br><br><b>v1.14 の変更点</b><br>・食事画面の「今日の栄養合計」に、1日の目安に対する残りカロリー・たんぱく質を表示<br><br><b>v1.13 の変更点</b><br>・メニュー提案に「残りの食事」ボタン（「今日の残りで提案」）（今日記録した食事の分を引き、未記録の食事だけ提案）<br>・食事グラフの目安の文字が棒と重なる問題を修正<br><br><b>v1.12 の変更点</b><br>・レポートに水分の週間グラフ（目安2000ml。届いた日は緑）<br><br><b>v1.11 の変更点</b><br>・レポートに体脂肪の推移グラフ<br>・食事の週間集計（日別カロリー、平均、PFCバランス）<br>・日付が日本時間の0〜9時に前日になる不具合を修正（v1.2から存在）<br><br><b>v1.10 の変更点</b><br>・レポートに種目ごとの重量の伸びグラフ（日別の最大重量。2日以上の記録がある種目）<br><br><b>v1.9 の変更点</b><br>・メニュー提案で食べない食材（卵・大豆・魚・豚・鶏・乳製品など）を除外可能。候補も追加<br><br><b>v1.8 の変更点</b><br>・食事画面に1日の食事メニュー提案（目標カロリー・たんぱく質に合わせたルールベース。別の案・ワンタップ記録つき）<br><br><b>v1.7 の変更点</b><br>・部位ごとに最終トレーニング日（何日前）を表示<br>・レポートに体重の推移グラフ（目標体重の線つき）<br><br><b>v1.6 の変更点</b><br>・部位別分析に先週との差（セット数）を表示<br>・今週セット数が少ない部位のおすすめ種目を提案（ルールベース）<br><br><b>v1.5 の変更点</b><br>・人体モデルに今週の負荷を色で表示（「今週の負荷」ボタン。濃いほど今週のセット数が多い）<br><br><b>v1.4 の変更点</b><br>・部位別トレーニング分析（レポート画面。今週のセット数を部位ごとに集計）<br>・トレーニング記録に「部位」を追加（未選択なら種目名から自動判定）<br>・分析の目安は週10セット＝100%（ルールベース。医学的な推奨量ではありません）<br><br><b>v1.3 の変更点</b><br>・男女別の正面・背面専用ボディモデル（SVG）<br>・部位タップ／ボタンでのハイライト（胸・背中・肩・腕・腹部・腰・お尻・太もも・ふくらはぎ）<br>・開始時・現在・目標体重による目標達成進捗率（減量・増量対応）<br>・バージョン表記の更新。既存の記録データはそのまま引き継がれます</p><p class="notice"><b>未実装・外部連携なし</b><br>食事写真のAI認識／現在地ジム検索／マシン画像認識／外部AI接続／Apple Watch・HealthKit／BODY SCANの本格分析／フォームチェック／睡眠・回復管理／冷蔵庫連動／未来の身体シミュレーション／家族共有／クラウド同期・アカウント・課金</p></div>
+</section>
+</main>
+<nav>
+<button class="active" data-screen="home" onclick="show('home')"><strong>⌂</strong>ホーム</button>
+<button data-screen="training" onclick="show('training')"><strong>♧</strong>運動</button>
+<button data-screen="food" onclick="show('food')"><strong>◉</strong>食事</button>
+<button data-screen="record" onclick="show('record')"><strong>▤</strong>記録</button>
+<button data-screen="report" onclick="show('report')"><strong>▥</strong>レポート</button>
+<button data-screen="settings" onclick="show('settings')"><strong>⚙</strong>設定</button>
+</nav>
+</div>
+<script>
+/* v1.3 (2026-12): 男女別の正面・背面ボディモデル / 部位ハイライト / 目標達成進捗率 / 表記更新。v1.2の保存キー ai_body_planner_v1 とデータ構造は維持。 */
+const BASE_KEY='ai_body_planner_v1',PROF_KEY='ai_body_planner_profiles',ACT_KEY='ai_body_planner_active';
+/* v1.18: 複数プロフィール。「メイン」は従来のキーをそのまま使うので、既存データはそのまま引き継がれる */
+function profList(){try{const a=JSON.parse(localStorage.getItem(PROF_KEY));if(Array.isArray(a)&&a.length&&a.every(p=>p&&typeof p.id==='string'))return a}catch(e){}return [{id:'main',name:'メイン'}]}
+function profSave(a){try{localStorage.setItem(PROF_KEY,JSON.stringify(a))}catch(e){}}
+function profActive(){let id='main';try{id=localStorage.getItem(ACT_KEY)||'main'}catch(e){}return profList().some(p=>p.id===id)?id:'main'}
+function keyFor(id){return id==='main'?BASE_KEY:BASE_KEY+'_'+id}
+let ACTIVE=profActive(),KEY=keyFor(ACTIVE);
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());/* v1.11: 端末のローカル日付（日本時間の0〜9時に前日になる不具合を修正） */
+let bodyView='front',bodyRegion='全身',loadedOk=false;
+const newDb=()=>({profile:{gender:'男性',goal:'細マッチョ'},training:[],food:[],records:[],machines:[],water:{}});
+let db=newDb();
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x){db={...db,...x,profile:{...db.profile,...x.profile}};loadedOk=true}}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+function show(id){if(id==='food'){renderAvoid();foodSearchRun()}document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));if(id==='coach')coach();if(id==='report')report();window.scrollTo(0,0)}
+function val(id){return document.getElementById(id).value}
+function set(id,v){document.getElementById(id).value=v??''}
+function chipSetup(id,key){document.querySelectorAll('#'+id+' .chip').forEach(b=>b.onclick=()=>{db.profile[key]=b.dataset.v;document.querySelectorAll('#'+id+' .chip').forEach(c=>c.classList.toggle('selected',c===b));if(key==='gender')renderBody();})}
+function saveProfile(){
+ const prev=db.profile,prevGoal=num(prev.target),prevStart=num(prev.startWeight);
+ const p={...prev,name:val('name'),height:val('height'),weight:val('weight'),fat:val('fat'),target:val('target'),frequency:val('frequency'),duration:val('duration')};
+ const w=num(p.weight),g=num(p.target),sIn=num(val('startWeight'));
+ let start=prevStart,manual=false;
+ if(sIn!=null&&sIn!==prevStart){start=sIn;manual=true;p.startDate=today()}
+ else if(start==null&&w!=null){start=w;p.startDate=today()}
+ const hist=Array.isArray(prev.goalHistory)?prev.goalHistory.slice():[];
+ if(g!==prevGoal){
+  hist.push({date:today(),from:prevGoal,to:g,startWeight:start});
+  const cw=currentWeight(p);
+  if(!manual&&g!=null&&start!=null&&cw!=null){
+   const flip=prevGoal!=null&&Math.sign(g-start)!==Math.sign(prevGoal-start);
+   const passed=Math.sign(g-start)!==Math.sign(g-cw);
+   if(flip||passed){start=cw;p.startDate=today()}
+  }
+ }
+ p.startWeight=start;p.goalHistory=hist;delete p.startWeightMigrated;
+ db.profile=p;set('startWeight',start);save();show('home')
+}
+/* ===== v1.3: ボディモデル（男女別・正面/背面専用SVG）===== */
+const FRONT_ONLY=['胸','腹部'],BACK_ONLY=['背中','腰','お尻'];
+const REGION_TIPS={全身:'全身のバランスを確認しましょう',胸:'胸のトレーニングを記録して変化を見よう',背中:'背中の種目と姿勢を意識しよう',肩:'肩まわりは可動域を意識しよう',腕:'腕の種目はフォームを丁寧に',腹部:'体幹は姿勢と呼吸を意識しよう',腰:'腰は無理をせず、痛みがあれば中止しよう',お尻:'お尻は脚と並ぶ大きな筋肉。フォームを丁寧に',脚:'脚は大きな筋肉。無理のない負荷から',太もも:'太ももは大きな筋肉。無理のない負荷から',ふくらはぎ:'ふくらはぎは可動域を丁寧に'};
+const HAIR_FILL='#c9ad9d';
+function mir(x){return x+'<g transform="translate(180 0) scale(-1 1)">'+x+'</g>'}
+function sym(start,segs){
+ const X=v=>180-v;let d='M'+start.join(' ');const pts=[start];
+ segs.forEach(g=>{d+=g[0]+g.slice(1).join(' ');pts.push(g.slice(-2))});
+ for(let i=segs.length-1;i>=0;i--){const g=segs[i],t=pts[i];
+  if(g[0]==='L')d+='L'+X(t[0])+' '+t[1];
+  else if(g[0]==='Q')d+='Q'+X(g[1])+' '+g[2]+' '+X(t[0])+' '+t[1];
+  else d+='C'+X(g[3])+' '+g[4]+' '+X(g[1])+' '+g[2]+' '+X(t[0])+' '+t[1]}
+ return d+'Z'}
+const r2=v=>Math.round(v*100)/100;
+/* 点列→なめらかな曲線（Catmull-Rom）。sp: 始点→終点のC曲線列 / spc: 閉じたpath文字列 */
+function sp(P){const s=[];for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],d=P[i+2]||P[i+1];
+ s.push(['C',r2(b[0]+(c[0]-a[0])/6),r2(b[1]+(c[1]-a[1])/6),r2(c[0]-(d[0]-b[0])/6),r2(c[1]-(d[1]-b[1])/6),c[0],c[1]])}return s}
+function spc(P){const n=P.length;let d='M'+P[0].join(' ');for(let i=0;i<n;i++){const a=P[(i-1+n)%n],b=P[i],c=P[(i+1)%n],e=P[(i+2)%n];
+ d+='C'+[r2(b[0]+(c[0]-a[0])/6),r2(b[1]+(c[1]-a[1])/6),r2(c[0]-(e[0]-b[0])/6),r2(c[1]-(e[1]-b[1])/6),c[0],c[1]].join(' ')}return d+'Z'}
+/* 比率の基準: 頭の高さ30(8頭身)。肩幅(三角筋〜三角筋)≒身長×0.29、腰幅≒身長×0.2 */
+const HEAD={start:[90,3],segs:[['C',96.5,3,101.5,8,101.5,16],['C',101.5,24,97.5,30,93,32.5],['C',91.5,33.2,90.7,33.3,90,33.3]]};
+const NECK={'男性':'M84.5 36L95.5 36L98.5 52L81.5 52Z','女性':'M86 36L94 36L96.5 52L83.5 52Z'};
+/* 体幹+脚の輪郭（右半分の点。左は鏡像） */
+const SIL={
+ '男性':[[90,46],[95,46.5],[101,48.5],[107,51],[114,54],[111,61],[109.5,69],[107.5,79],[106.5,89],[105.5,98],[106.5,108],[109.5,118],[112.5,127],[113.2,138],[112.5,152],[110.5,166],[107.5,179],[106.5,190],[108,200],[108,211],[106,223],[104,234],[106,241],[110,245.5],[111.5,249],[107,251],[101,250.5],[96.5,248],[95.5,243],[96.5,235],[96.5,222],[95.5,208],[93.8,196],[93.2,186],[92.8,174],[92,158],[91,144],[90,134]],
+ '女性':[[90,46],[95,46.5],[100,48.5],[105,51],[109,54],[107,61],[106,69],[105.5,79],[104.5,89],[103.5,98],[104.5,108],[108.5,118],[113,127],[114.5,138],[114,152],[111.5,166],[108,179],[106.8,190],[108.3,200],[108,211],[106,223],[104,234],[106,241],[110,245.5],[111.5,249],[107,251],[101,250.5],[96.5,248],[95.5,243],[96.5,235],[96.5,222],[95.5,208],[93.8,196],[93.2,186],[92.8,174],[92,158],[91,144],[90,134]]
+};
+/* 腕（肩関節を原点に真下へ垂らした座標。translate+rotateで斜めに開く） */
+const ARM_L=spc([[-5,-7],[1,-9],[6.5,-6],[8,1],[7.6,10],[6.6,20],[5.8,28],[5.2,32],[5.6,36],[5.4,44],[4.4,52],[3.2,58],[4.2,62],[4.4,66],[2.4,71],[-0.4,72],[-2.8,70.5],[-4,66],[-3.8,62],[-3,58],[-4,50],[-5,42],[-5,36],[-4.6,32],[-5.6,24],[-6.4,12],[-6.2,0]]);
+const ARM_T='translate(112 57) rotate(-30)';
+/* 筋肉グループの形。外側は輪郭からはみ出す前提で描き、輪郭でクリップする。右半分のみ */
+const BODY_R={
+ front:{
+  '胸':['M91 55C99 53.5 110 55.5 122 61C124 68 122 75 116 79C106 83 98 82 91 80.5Z'],
+  '腹部':['M91 84L102.5 85C104 89 104 93 103 95.5L91 95.5Z','M91 97L103.5 97C104.5 100.5 104.5 104 103.5 107.5L91 107.5Z','M91 109L103 109C103 112.5 102.5 116 101.5 119L91 119Z','M91 120.5L101 120.5C100.5 124 99.5 128 98 132L91 132Z','M104.5 84C110 88 113 98 111.5 109C110.5 115 109 119 106.5 122L104.5 118C106 108 106 95 104.5 84Z','M103 122C108 119 114 122 119 128L119 138L102 133Z'],
+  '太もも':['M89 132L95.5 134C97.5 146 98 162 97 182L94 183C91 168 89 152 89 132Z','M98 130C102.5 129 106.5 132 107 140C107.5 154 107 168 105.5 182L99 183C99.5 168 98.5 148 98 130Z','M108.5 130C113 128 122 130 125 138L124 168C122 175 119 180 115 184L107.5 184C108.5 170 108.5 150 108.5 130Z'],
+  'ふくらはぎ':['M93 188L99.5 188C101 198 101.5 214 100.5 232L96 233C96 218 94.5 200 93 188Z','M101 188L118 188C118.5 200 116 214 112 226C110.5 232 109 235 107.5 237L101 237C102 222 102 204 101 188Z']
+ },
+ back:{
+  '背中':['M90.8 46C97 46.5 108 48.5 118 53C117 62 112.5 72 105 80C99 87 94 93 90.8 98Z','M97 68C104 65 111 67 113 73C111 80 104 85 98 87C95.5 82 95.5 75 97 68Z','M113 74C117 74 120 77 120 85C118 94 114 101 109 106C105 106.5 101 105.5 97.5 104C104 96 109 85 113 74Z'],
+  '腰':['M91 98C97 99 102.5 101 104.5 106C105.5 111 105.5 117 104.5 123L91 124Z','M106 106C110 107 112.5 111 113.5 117L114.5 123L106.5 123C107.5 117 107.5 111 106 106Z'],
+  'お尻':['M91 127C98 125 108 126 116 130C120 137 119 146 115 152C109 157.5 100 158 94 155C92.5 153.5 91.5 151 91 149Z','M92 155.5C98 160 106 160 114.5 154C112 160.5 104 164 96 163C93.5 162 92.5 159.5 92 157Z'],
+  '太もも':['M91 164C96 165 101 168 101.8 178L101 186L92.5 186C91.5 178 91 170 91 164Z','M103.2 164C108 160 116 162 120 170L118 184L104 186C105 178 105 170 103.2 164Z'],
+  'ふくらはぎ':['M93.5 189C97.5 188 101.5 189 102 195C102.5 203 101 211 98.5 217C95.5 213 94 206 93.5 196Z','M103.5 189C108 187.5 114 189 114 196C114 204 112 212 109 218C105.5 212 103.5 205 103.5 197Z','M97 220C101 221 106 221 110.5 220C110.5 226 109.5 231 108.5 236L98 236C97.5 231 97 226 97 220Z']
+ }
+};
+const DELT='M-14 -14L14 -14L14 12C10 19 4 22 0 22C-4 22 -9 17 -14 12Z';
+const ARM_SH=['M-14 13C-9 18 -4 23 0 23C4 23 10 19 14 13L14 33L-14 33Z','M-14 36L-0.6 36L-0.6 58L-14 58Z','M0.6 36L14 36L14 58L0.6 58Z'];
+const ARM_R={front:{'肩':[DELT],'腕':ARM_SH},back:{'肩':[DELT],'腕':ARM_SH}};
+const GROUP_T={'胸':'up','腹部':'up','背中':'up','腰':'up','お尻':'lo','太もも':'lo','ふくらはぎ':'lo'};
+function bodyMarkup(gender,view){
+ const g=gender==='女性'?'女性':'男性',F=g==='女性',B=view==='back',key=B?'back':'front';
+ /* 女性の筋肉・腕は男性の形を横方向に縮尺（上半身0.84・下半身1.05）。輪郭は女性用を別に持つ */
+ const T={up:F?'translate(90 0) scale(.84 1) translate(-90 0)':'',lo:F?'translate(90 0) scale(1.05 1) translate(-90 0)':''};
+ const wrap=(t,s)=>t?'<g transform="'+t+'">'+s+'</g>':s;
+ const body=sym([90,46],sp(SIL[g]));
+ const grp=(name,inner)=>'<g class="rg'+(isHl(name)?' hl':'')+'" data-part="'+name+'" role="button" aria-label="'+name+'">'+inner+'</g>';
+ const paths=a=>a.map(d=>'<path d="'+d+'"/>').join('');
+ let o='<defs><clipPath id="cb"><path d="'+body+'"/></clipPath><clipPath id="ca"><path d="'+ARM_L+'"/></clipPath></defs>';
+ o+='<ellipse cx="90" cy="252.5" rx="34" ry="2.6" fill="#8fb0d4" opacity=".28"/>';
+ o+='<path class="sk" d="'+NECK[g]+'"/>';
+ o+='<path class="bs" d="'+body+'"/>';
+ let br='';
+ Object.keys(BODY_R[key]).forEach(n=>{br+=grp(n,wrap(T[GROUP_T[n]],mir(paths(BODY_R[key][n]))))});
+ o+='<g clip-path="url(#cb)">'+br+'</g><path class="ol" d="'+body+'"/>';
+ o+=wrap(T.up,mir('<g transform="'+ARM_T+'"><path class="bs" d="'+ARM_L+'"/></g>'));
+ Object.keys(ARM_R[key]).forEach(n=>{o+=grp(n,wrap(T.up,mir('<g transform="'+ARM_T+'"><g clip-path="url(#ca)">'+paths(ARM_R[key][n])+'</g></g>')))});
+ o+=wrap(T.up,mir('<g transform="'+ARM_T+'"><path class="ol" d="'+ARM_L+'"/></g>'));
+ o+='<g transform="translate(9 12.4) scale(.9)">'+mir('<ellipse class="sk" cx="78.2" cy="19" rx="2" ry="3.4"/>')+'<path class="sk" d="'+sym(HEAD.start,HEAD.segs)+'"/></g>';
+ return o;
+}
+function isHl(part){
+ if(bodyRegion==='全身')return false;
+ if(bodyRegion==='脚')return part==='太もも'||part==='ふくらはぎ';
+ return bodyRegion===part;
+}
+function renderBody(){
+ const svg=document.getElementById('bodyModel');if(!svg)return;
+ const g=db.profile.gender==='女性'?'女性':'男性';
+ svg.innerHTML=bodyMarkup(g,bodyView);
+ applyLoad(svg);
+ svg.setAttribute('aria-label',g+'の'+(bodyView==='back'?'背面':'正面')+'ボディモデル（顔なし）');
+ svg.querySelectorAll('.rg').forEach(el=>el.addEventListener('click',()=>{const r=el.dataset.part;focusRegion(bodyRegion===r?'全身':r)}));
+ syncViewUi();
+}
+
+/* ===== v1.5: 今週の負荷を人体モデルに色表示 ===== */
+let showLoad=false;
+function weekPct(){
+ const st=weekStart(),sets={};
+ db.training.filter(x=>x.date>=st).forEach(x=>{const n=Math.max(0,+x.sets||0)||1;partsOf(x).forEach(p=>{sets[p]=(sets[p]||0)+n})});
+ const o={};Object.keys(sets).forEach(p=>o[p]=Math.min(100,Math.round(sets[p]/10*100)));return o;
+}
+function applyLoad(svg){
+ const b=document.getElementById('loadBtn');if(b){b.classList.toggle('light',showLoad);b.classList.toggle('ghost',!showLoad);b.setAttribute('aria-pressed',showLoad?'true':'false')}
+ if(!showLoad||!svg)return;
+ const pc=weekPct(),mix=(a,c,t)=>Math.round(a+(c-a)*t);
+ svg.querySelectorAll('.rg').forEach(el=>{
+  if(el.classList.contains('hl'))return;
+  const v=(pc[el.dataset.part]||0)/100;if(!v)return;
+  const col='rgb('+mix(238,79,v)+','+mix(244,156,v)+','+mix(252,240,v)+')';
+  el.querySelectorAll('path').forEach(p=>{p.style.fill=col});
+ });
+}
+function toggleLoad(){showLoad=!showLoad;renderBody()}
+function syncViewUi(){
+ document.getElementById('frontBtn').className=bodyView==='front'?'btn light':'btn ghost';
+ document.getElementById('backBtn').className=bodyView==='back'?'btn light':'btn ghost';
+ document.querySelectorAll('[data-region]').forEach(x=>x.classList.toggle('selected',x.dataset.region===bodyRegion));
+}
+function setBodyView(view){
+ bodyView=view;
+ if((view==='front'&&BACK_ONLY.includes(bodyRegion))||(view==='back'&&FRONT_ONLY.includes(bodyRegion)))bodyRegion='全身';
+ renderBody();
+}
+function focusRegion(region,button){
+ bodyRegion=region;
+ if(FRONT_ONLY.includes(region))bodyView='front';
+ if(BACK_ONLY.includes(region))bodyView='back';
+ document.getElementById('goalText').textContent=REGION_TIPS[region]||'今日の身体を記録しよう';
+ renderBody();
+}
+/* ===== v1.3: 目標達成進捗 ===== */
+function num(v){const n=parseFloat(v);return isFinite(n)?n:null}
+function r1(n){return Math.round(n*10)/10}
+function currentWeight(p){p=p||db.profile;let best=null;(db.records||[]).forEach(r=>{const w=num(r.weight);if(w==null)return;if(!best||String(r.date)>String(best.date))best={date:r.date,w}});return best?best.w:num(p.weight)}
+function calcProgress(start,goal,cur){
+ if(goal==null||cur==null)return null;
+ if(start==null)start=cur;
+ if(start===goal)return{pct:cur===goal?100:0,type:'maintain',start,goal,cur};
+ const loss=goal<start;
+ const pct=loss?(start-cur)/(start-goal)*100:(cur-start)/(goal-start)*100;
+ return{pct,type:loss?'loss':'gain',start,goal,cur};
+}
+function updateProgress(){
+ const p=db.profile,goal=num(p.target),cur=currentWeight(),start=num(p.startWeight);
+ const val=document.getElementById('progressVal'),bar=document.getElementById('progressBar'),txt=document.getElementById('progressText'),btn=document.getElementById('goalBtn'),lab=document.getElementById('progressLabel');
+ if(!val)return;
+ if(goal==null||cur==null){
+  val.textContent='--';bar.style.width='0%';lab.textContent='目標達成進捗';
+  txt.textContent=goal==null?'目標体重が未設定です。目標を設定すると進捗を表示します。':'現在の体重が未登録です。プロフィールまたはBODY RECORDで体重を入力してください。';
+  btn.style.display='';btn.textContent=goal==null?'目標を設定':'体重を入力';btn.onclick=()=>show(goal==null?'profile':'record');return;
+ }
+ btn.style.display='none';
+ const pr=calcProgress(start,goal,cur);
+ const kind=pr.type==='loss'?'減量':pr.type==='gain'?'増量':'維持';
+ lab.textContent='目標達成進捗（'+kind+'）';
+ bar.style.width=Math.max(0,Math.min(100,pr.pct))+'%';
+ let msg;
+ if(pr.type==='maintain'){val.textContent=Math.round(pr.pct)+'%';msg=cur===goal?'目標体重をキープ中です。':'目標との差 '+(cur-goal>0?'+':'')+r1(cur-goal)+' kg'}
+ else if(pr.pct>=100){val.textContent='達成';msg='目標体重に到達しました（'+Math.round(pr.pct)+'%）。維持するか、次の目標を考えましょう。'}
+ else if(pr.pct<0){val.textContent='0%';msg='開始時より目標と逆方向です。無理のない計画に見直しましょう。'}
+ else{val.textContent=Math.round(pr.pct)+'%';msg='目標まであと '+r1(Math.abs(goal-cur))+' kg'}
+ txt.textContent='開始 '+r1(pr.start)+'kg → 現在 '+r1(cur)+'kg → 目標 '+r1(goal)+'kg。'+msg+(p.startWeightMigrated?'（開始時体重はv1.2のプロフィール体重を引き継ぎました。違う場合はプロフィールで修正できます）':'');
+}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+function migrate(){
+ let ch=false;const p=db.profile||(db.profile={});
+ ['training','food','records','machines'].forEach(k=>{if(!Array.isArray(db[k])){db[k]=[];ch=true}});
+ if(!db.water||typeof db.water!=='object'||Array.isArray(db.water)){db.water={};ch=true}
+ if(!Array.isArray(p.goalHistory)){p.goalHistory=[];ch=true}
+ if(p.startWeight==null||p.startWeight===''){const w=num(p.weight);if(w!=null){p.startWeight=w;p.startDate=null;p.startWeightMigrated=true;ch=true}}
+ else if(typeof p.startWeight!=='number'){p.startWeight=num(p.startWeight);ch=true}
+ if(db.appVersion!=='1.22'){db.appVersion='1.22';ch=true}
+ if(ch&&loadedOk)persist();
+}
+function fillProfileForm(){['name','height','weight','fat','target','startWeight','frequency','duration'].forEach(k=>{if(db.profile[k]!=null)set(k,db.profile[k])});
+ document.querySelectorAll('#genderChips .chip').forEach(b=>b.classList.toggle('selected',b.dataset.v===db.profile.gender));document.querySelectorAll('#goalChips .chip').forEach(b=>b.classList.toggle('selected',b.dataset.v===db.profile.goal))}
+function quickExercise(name){set('exercise',name);exTipsFor(name);document.getElementById('exercise').focus();window.scrollTo({top:0,behavior:'smooth'});}
+function generateWorkout(){
+ const focus=val('focusMuscle'), mins=parseInt((db.profile.duration||'45分'),10)||45;
+ const bank={
+ '全身':['レッグプレス','チェストプレス','ラットプルダウン','ヒップヒンジ','プランク'],
+ '胸':['チェストプレス','インクラインプレス','ペックフライ','プッシュアップ'],
+ '背中':['ラットプルダウン','シーテッドロー','バックエクステンション','フェイスプル'],
+ '脚':['レッグプレス','レッグカール','レッグエクステンション','カーフレイズ'],
+ '肩・腕':['ショルダープレス','サイドレイズ','ダンベルカール','トライセプスプレスダウン']
+ };
+ const count=mins<=30?3:mins<=45?4:5, list=bank[focus].slice(0,count);
+ document.getElementById('generatedPlan').innerHTML='<b>'+esc(focus)+'中心・約'+mins+'分</b><ol>'+list.map((n,i)=>'<li style="margin:6px 0">'+n+'：'+(i===0?'軽めの準備セット＋本セット':'2〜3セット × 8〜12回')+'</li>').join('')+'</ol><span class="notice">重量は余裕を2〜3回残せる範囲から。痛みが出る場合は中止してください。</span>';
+}
+function updateProgression(){
+ const last=db.training[0];const box=document.getElementById('progressionHint');
+ if(!last){box.textContent='トレーニングを記録すると、同じ種目の前回実績から次回の目安を表示します。';return}
+ const prev=db.training.find((x,i)=>i>0&&x.name===last.name&&+x.weight>0);
+ if(!+last.weight){box.textContent=last.name+'の重量記録がないため、次回の負荷目安はまだ計算できません。';return}
+ if(!prev){box.textContent=last.name+'：前回記録 '+last.weight+'kg。まずは同じ重量でフォームと回数を安定させましょう。';return}
+ const delta=+last.weight-(+prev.weight);
+ box.textContent=last.name+'：直近 '+last.weight+'kg（前回 '+prev.weight+'kg）。'+(delta>0?'重量が上がっています。次回もフォームを優先し、同重量で目標回数を安定させましょう。':delta<0?'重量を下げています。疲労やフォームを確認し、無理に戻さず調整しましょう。':'同じ重量で継続中。全セットで上限回数を余裕をもって達成できたら、次回は小幅な増量を検討できます。');
+}
+
+/* ===== v1.8: 食事メニュー提案（ルールベース）===== */
+const FD={rice:['白米（炊）',156,2.5,.3,35.6],oat:['オートミール',380,13.7,5.7,69.1],chk:['鶏むね肉（皮なし）',108,22.3,1.5,0],sal:['焼き鮭',133,22.5,4.1,.1],mac:['さば水煮缶',190,20.9,10.7,.2],por:['豚ヒレ肉',130,22.2,3.7,.3],egg:['卵',142,12.2,10.2,.4],nat:['納豆',200,16.5,10,12.1],tof:['豆腐（木綿）',73,7,4.5,1.5],yog:['無糖ギリシャヨーグルト',60,10,.3,4],ban:['バナナ',86,1.1,.2,22.5],bro:['ブロッコリー',33,4.3,.5,5.2],sal2:['サラダ（葉物・トマト）',15,.8,.1,3],mis:['味噌汁',30,2,1,3],pro:['プロテインパウダー',400,80,6,12]};
+const MENU_OPT={
+ '朝食':[{fix:[['egg',100],['nat',45],['mis',150]],car:['rice',80,350]},{fix:[['yog',150],['ban',100],['egg',50]],car:['oat',30,90]},{fix:[['tof',150],['nat',45],['mis',150],['sal2',80]],car:['rice',80,350]}],
+ '昼食':[{fix:[['chk',150],['bro',100],['sal2',100]],car:['rice',100,350]},{fix:[['mac',100],['mis',150],['sal2',100]],car:['rice',100,350]},{fix:[['por',120],['bro',100],['tof',100]],car:['rice',100,350]}],
+ '夕食':[{fix:[['sal',100],['bro',100],['mis',150],['sal2',80]],car:['rice',80,350]},{fix:[['chk',150],['tof',100],['sal2',100]],car:['rice',80,350]},{fix:[['por',120],['bro',100],['mis',150]],car:['rice',80,350]}],
+ '間食':[{fix:[['yog',150],['ban',100]]},{fix:[['pro',25],['ban',100]]},{fix:[['egg',100],['nat',45]]}]
+};
+const AVOID_G={'卵':['egg'],'大豆（納豆・豆腐・味噌）':['nat','tof','mis'],'魚':['sal','mac'],'豚肉':['por'],'鶏肉':['chk'],'乳製品':['yog'],'プロテイン':['pro'],'バナナ':['ban']};
+MENU_OPT['朝食'].push({fix:[['sal',80],['mis',150],['sal2',80]],car:['rice',80,350]});
+MENU_OPT['昼食'].push({fix:[['egg',100],['tof',100],['bro',100]],car:['rice',100,350]});
+MENU_OPT['夕食'].push({fix:[['mac',100],['tof',100],['bro',100]],car:['rice',80,350]});
+MENU_OPT['間食'].push({fix:[['pro',25],['yog',100]]},{fix:[['ban',100],['egg',50]]});
+function avoidIds(){const a=(db.profile.avoid||[]);let ids=[];a.forEach(k=>{if(AVOID_G[k])ids=ids.concat(AVOID_G[k])});return ids}
+function renderAvoid(){
+ const b=document.getElementById('avoidBox');if(!b)return;const a=db.profile.avoid||[];
+ b.innerHTML=Object.keys(AVOID_G).map(k=>'<label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;white-space:nowrap;padding:6px 10px;border-radius:14px;background:#eaf2fd"><input type="checkbox" style="width:16px;height:16px;min-width:0;padding:0;margin:0;flex:none" '+(a.includes(k)?'checked ':'')+'onchange="toggleAvoid(this.dataset.k,this.checked)" data-k="'+esc(k)+'">'+esc(k)+'</label>').join('');
+}
+function toggleAvoid(k,on){const a=(db.profile.avoid||[]).filter(x=>x!==k);if(on)a.push(k);db.profile.avoid=a;save();if(document.getElementById('menuOut').innerHTML)makeMenu(0)}
+const MENU_SPLIT={'朝食':.25,'昼食':.35,'夕食':.30,'間食':.10};
+let menuSeed=0,menuCur=[];
+function nut(id,g){const f=FD[id];return {id,g,k:f[1]*g/100,p:f[2]*g/100,f:f[3]*g/100,c:f[4]*g/100}}
+function buildMenu(seed,total,only){
+ const meals=Object.keys(MENU_OPT),sel=only||meals,den=sel.reduce((a,m)=>a+MENU_SPLIT[m],0)||1;
+ return meals.map((m,i)=>{if(!sel.includes(m))return null;
+  const av=avoidIds();let list=MENU_OPT[m].filter(o=>!o.fix.some(x=>av.includes(x[0])));
+  if(!list.length)list=MENU_OPT[m].map(o=>({...o,fix:o.fix.filter(x=>!av.includes(x[0]))})).filter(o=>o.fix.length);
+  if(!list.length)list=[MENU_OPT[m][0].car?{fix:[['sal2',100]],car:['rice',100,350]}:{fix:[['sal2',100]]}];
+  const o=list[(seed+i)%list.length],items=o.fix.map(x=>nut(x[0],x[1]));
+  const target=total*MENU_SPLIT[m]/den,fk=items.reduce((a,x)=>a+x.k,0);
+  if(o.car){const per=FD[o.car[0]][1]/100;let g=Math.round((target-fk)/per/10)*10;g=Math.max(o.car[1],Math.min(o.car[2],g));items.unshift(nut(o.car[0],g))}
+  const cur=items.reduce((a,x)=>a+x.k,0),def=target-cur;
+  if(def>30){const mi=items.findIndex(x=>['chk','sal','mac','por','egg','tof','yog'].includes(x.id));if(mi>=0){const x=items[mi],per=FD[x.id][1]/100;const add=Math.min(def/per,x.g*.8);items[mi]=nut(x.id,Math.round((x.g+add)/10)*10)}}
+  const sum=k=>Math.round(items.reduce((a,x)=>a+x[k],0));
+  return {meal:m,items,k:sum('k'),p:sum('p'),f:sum('f'),c:sum('c')};
+ }).filter(Boolean);
+}
+let menuRest=false;
+function makeMenu(next,rest){
+ if(rest!==undefined)menuRest=!!rest;
+ const out=document.getElementById('menuOut');renderAvoid();
+ const wt=+db.profile.weight||0;
+ if(!wt){out.innerHTML='<div class="empty">プロフィールで体重を入力すると提案できます。</div>';return}
+ let total=Math.round(wt*30*1.4/50)*50;const tg=+db.profile.target||0;
+ if(tg&&tg<wt)total-=300;else if(tg&&tg>wt)total+=300;
+ menuSeed=next?menuSeed+1:0;
+ let only=null,pt=Math.round(wt*1.6),head='1日合計',goalK=total;
+ if(menuRest){
+  const tf=db.food.filter(x=>x.date===today()),eaten=tf.reduce((a,x)=>a+(+x.cal||0),0),eatenP=tf.reduce((a,x)=>a+(+x.p||0),0),done=new Set(tf.map(x=>x.meal));
+  only=Object.keys(MENU_OPT).filter(m=>!done.has(m));
+  if(!only.length){menuCur=[];out.innerHTML='<div class="empty">今日は朝食・昼食・夕食・間食をすべて記録済みです。</div>';return}
+  goalK=Math.max(0,total-eaten);pt=Math.max(0,pt-eatenP);head='残り分の合計';
+  if(goalK<150){menuCur=[];out.innerHTML='<div class="empty">今日の目安カロリーはほぼ摂取済みです（'+eaten+'kcal）。</div>';return}
+  total=goalK;
+ }
+ menuCur=buildMenu(menuSeed,total,only);
+ const T=menuCur.reduce((a,m)=>({k:a.k+m.k,p:a.p+m.p,f:a.f+m.f,c:a.c+m.c}),{k:0,p:0,f:0,c:0});
+ out.innerHTML=menuCur.map((m,i)=>`<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><b>${m.meal}</b><button class="btn light" style="padding:6px 12px" onclick="logMenu(${i})">記録する</button></div><small style="display:block;margin:4px 0">${m.items.map(x=>esc(FD[x.id][0])+' '+x.g+'g').join(' ／ ')}</small><small>${m.k}kcal ・ P${m.p} F${m.f} C${m.c}</small></div>`).join('')
+  +`<p class="notice" style="margin-top:8px"><b>${head} 約${T.k}kcal</b>（目安 ${total}kcal）／ P${T.p}g（目安 ${pt}g）／ F${T.f}g ／ C${T.c}g</p>`;
+}
+function logMenu(i){
+ const m=menuCur[i];if(!m)return;
+ db.food.unshift({date:today(),meal:m.meal,name:m.items.map(x=>FD[x.id][0]+x.g+'g').join('、'),cal:m.k,p:m.p,f:m.f,c:m.c});
+ save();alert(m.meal+'を記録しました');
+}
+function updateMacroTargets(){
+ const wt=+db.profile.weight||0;
+ const cal=wt?Math.round(wt*30*1.4/50)*50:0;
+ const protein=wt?Math.round(wt*1.6):0, fat=wt?Math.round(wt*.8):0;
+ document.getElementById('targetCal').textContent=cal?cal.toLocaleString():'--';
+ document.getElementById('targetP').textContent=protein||'--';
+ document.getElementById('targetF').textContent=fat||'--';
+ document.getElementById('macroNote').textContent=wt?'体重 '+wt+'kgを基にした概算です。活動量・年齢・目的で調整してください。炭水化物は残りのエネルギー量を目安にします。':'プロフィールで体重を入力すると目安を表示します。';
+}
+function weekStart(){const d=new Date();d.setHours(0,0,0,0);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return ymd(d)}
+function report(){
+ const start=weekStart(), trainings=db.training.filter(x=>x.date>=start), foods=db.food.filter(x=>x.date>=start);
+ document.getElementById('weekWorkouts').textContent=new Set(trainings.map(x=>x.date)).size;
+ document.getElementById('weekSessions').textContent=trainings.length;
+ document.getElementById('weekCalories').textContent=foods.reduce((s,x)=>s+(+x.cal||0),0).toLocaleString();
+ document.getElementById('weekMessage').textContent=trainings.length?`今週は${new Set(trainings.map(x=>x.date)).size}日トレーニングを記録。続けられたことを次週につなげましょう。`:'今週のトレーニング記録はまだありません。まずは一件、記録してみましょう。';
+ renderPartAnalysis(trainings);
+ rows('weekList',trainings,x=>`<div class="item"><div><b>${esc(x.name)}</b><small>${x.date}</small></div><b>${x.weight||'-'}kg × ${x.reps||'-'}回</b></div>`);
+ const sorted=[...db.records].sort((a,b)=>a.date.localeCompare(b.date));
+ renderWeightChart(sorted);
+ renderFatChart(sorted);
+ renderFoodWeek();
+ renderWaterWeek();
+ renderExChart();
+ rows('bodyTrend',sorted.slice(-5).reverse(),x=>`<div class="item"><div><b>${x.date}</b><small>体脂肪 ${x.fat||'-'}%</small></div><b>${x.weight||'-'}kg</b></div>`);
+}
+
+/* ===== v1.4: 部位別トレーニング分析（ルールベース・端末内処理）===== */
+const PART_LIST=['胸', '背中', '肩', '腕', '腹部', '腰', 'お尻', '太もも', 'ふくらはぎ'];
+const PART_RULES=[
+ [/チェスト|ベンチ|プッシュアップ|腕立て|フライ|ペック|ディップ/,['胸']],
+ [/ラット|プルダウン|懸垂|チンニング|ロウ|ローイング|デッドリフト|プルオーバー/,['背中']],
+ [/ショルダー|サイドレイズ|ラテラル|フロントレイズ|リアレイズ|アップライト|OHP|オーバーヘッド/,['肩']],
+ [/カール|トライセップ|プレスダウン|キックバック|アームエクステンション|フレンチ/,['腕']],
+ [/クランチ|腹筋|プランク|レッグレイズ|アブ|シットアップ/,['腹部']],
+ [/バックエクステンション|ハイパーエクステンション|背筋|グッドモーニング/,['腰']],
+ [/ヒップスラスト|ヒップ|グルート|アブダクション|キックバック/,['お尻']],
+ [/スクワット|レッグプレス|ランジ|ブルガリアン/,['太もも','お尻']],
+ [/レッグエクステンション|レッグカール|ハムストリング/,['太もも']],
+ [/カーフ|ふくらはぎ|つま先/,['ふくらはぎ']]
+];
+function partsOf(x){
+ if(x&&x.part&&PART_LIST.includes(x.part))return [x.part];
+ const n=String((x&&x.name)||'');
+ if(typeof EX_DB!=='undefined'){const d=EX_DB.find(e=>e[0]===n.trim());if(d)return [d[1]]}
+ for(const r of PART_RULES){if(r[0].test(n))return r[1]}
+ return [];
+}
+
+const PART_REC={'胸':'チェストプレス・プッシュアップ','背中':'ラットプルダウン・シーテッドロウ','肩':'ショルダープレス・サイドレイズ','腕':'アームカール・トライセップスプレスダウン','腹部':'クランチ・プランク','腰':'バックエクステンション','お尻':'ヒップスラスト','太もも':'レッグプレス・スクワット','ふくらはぎ':'カーフレイズ'};
+function prevWeekSets(){
+ const a=new Date(weekStart()+'T00:00:00Z');a.setUTCDate(a.getUTCDate()-7);
+ const ps=a.toISOString().slice(0,10),pe=weekStart(),o={};PART_LIST.forEach(p=>o[p]=0);
+ db.training.filter(x=>x.date>=ps&&x.date<pe).forEach(x=>{const n=Math.max(0,+x.sets||0)||1;partsOf(x).forEach(p=>{o[p]+=n})});
+ return o;
+}
+function renderPartAdvice(sets,total){
+ const el=document.getElementById('partAdvice');if(!el)return;
+ if(!total){el.style.display='none';return}
+ const low=PART_LIST.filter(p=>sets[p]<3).sort((a,b)=>sets[a]-sets[b]).slice(0,3);
+ if(!low.length){el.style.display='';el.textContent='今週は全部位が3セット以上です。バランスよく進んでいます。';return}
+ el.style.display='';
+ el.innerHTML='<b>次のおすすめ</b>（今週セット数が少ない部位）<br>'+low.map(p=>esc(p)+'：'+esc(PART_REC[p])).join('<br>')+'<br><small>種目名からのルールベース提案です。体調や既往に合わせて無理のない範囲で。</small>';
+}
+
+
+/* ===== v1.10: 種目ごとの重量の伸び ===== */
+function exNames(){
+ const m={};db.training.forEach(x=>{const n=String(x.name||'').trim();if(n&&+x.weight>0){m[n]=(m[n]||new Set());m[n].add(x.date)}});
+ return Object.keys(m).filter(n=>m[n].size>=2).sort((a,b)=>m[b].size-m[a].size||a.localeCompare(b,'ja'));
+}
+function renderExChart0(){
+ const sel=document.getElementById('exSel'),el=document.getElementById('exChart'),note=document.getElementById('exNote');if(!sel||!el)return;
+ const names=exNames();
+ if(!names.length){sel.style.display='none';note.style.display='none';el.innerHTML='<div class="empty">同じ種目を2日以上、重量つきで記録するとグラフが表示されます。</div>';return}
+ sel.style.display='';
+ const cur=sel.value;
+ if(sel.options.length!==names.length||[...sel.options].some((o,i)=>o.value!==names[i])){sel.innerHTML=names.map(n=>'<option>'+esc(n)+'</option>').join('');sel.value=names.includes(cur)?cur:names[0]}
+ const nm=sel.value,by={};
+ db.training.forEach(x=>{if(String(x.name||'').trim()===nm&&+x.weight>0){by[x.date]=Math.max(by[x.date]||0,+x.weight)}});
+ const pts=Object.keys(by).sort().slice(-14).map(d=>({date:d,v:by[d]}));
+ const W=320,H=130,L=34,R=10,T=12,B=24;
+ let lo=Math.min(...pts.map(p=>p.v)),hi=Math.max(...pts.map(p=>p.v));if(hi-lo<1){hi+=.5;lo-=.5}const pad=(hi-lo)*.15;lo-=pad;hi+=pad;
+ const X=i=>L+(W-L-R)*i/(pts.length-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+ let g='<text x="'+(L-4)+'" y="'+(Y(hi-pad)+3)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+r1(hi-pad)+'</text><text x="'+(L-4)+'" y="'+(Y(lo+pad)+3)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+r1(lo+pad)+'</text>';
+ g+='<polyline points="'+pts.map((p,i)=>X(i).toFixed(1)+','+Y(p.v).toFixed(1)).join(' ')+'" fill="none" stroke="#4f9cf0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+ pts.forEach((p,i)=>{g+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(p.v).toFixed(1)+'" r="3" fill="#fff" stroke="#4f9cf0" stroke-width="1.6"/>'});
+ g+='<text x="'+L+'" y="'+(H-6)+'" font-size="9" fill="#7a8ca6">'+esc(pts[0].date.slice(5))+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+esc(pts[pts.length-1].date.slice(5))+'</text>';
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(nm)+'の重量の推移グラフ" style="width:100%;height:auto;display:block">'+g+'</svg>';
+ const d=r1(pts[pts.length-1].v-pts[0].v);
+ note.style.display='';note.textContent='最大重量：'+r1(pts[0].v)+'kg → '+r1(pts[pts.length-1].v)+'kg（'+(d>0?'+':d<0?'−':'±')+Math.abs(d)+'kg）。同じ回数・フォームで比べると目安になります。';
+}
+
+/* ===== v1.11: 体脂肪グラフ・食事の週間集計 ===== */
+function renderFatChart(sorted){
+ const el=document.getElementById('fatChart');if(!el)return;
+ const pts=sorted.filter(x=>+x.fat>0).slice(-14);
+ if(pts.length<2){el.innerHTML='<div class="empty">体脂肪を2回以上記録するとグラフが表示されます。</div>';return}
+ const W=320,H=130,L=34,R=10,T=12,B=24;
+ let lo=Math.min(...pts.map(p=>+p.fat)),hi=Math.max(...pts.map(p=>+p.fat));if(hi-lo<1){hi+=.5;lo-=.5}const pad=(hi-lo)*.15;lo-=pad;hi+=pad;
+ const X=i=>L+(W-L-R)*i/(pts.length-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+ let g='<text x="'+(L-4)+'" y="'+(Y(hi-pad)+3)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+r1(hi-pad)+'%</text><text x="'+(L-4)+'" y="'+(Y(lo+pad)+3)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+r1(lo+pad)+'%</text>';
+ g+='<polyline points="'+pts.map((p,i)=>X(i).toFixed(1)+','+Y(+p.fat).toFixed(1)).join(' ')+'" fill="none" stroke="#f0a04f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+ pts.forEach((p,i)=>{g+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(+p.fat).toFixed(1)+'" r="3" fill="#fff" stroke="#f0a04f" stroke-width="1.6"/>'});
+ g+='<text x="'+L+'" y="'+(H-6)+'" font-size="9" fill="#7a8ca6">'+esc(pts[0].date.slice(5))+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+esc(pts[pts.length-1].date.slice(5))+'</text>';
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="体脂肪の推移グラフ" style="width:100%;height:auto;display:block">'+g+'</svg>';
+}
+function renderFoodWeek(){
+ const el=document.getElementById('foodWeek'),note=document.getElementById('foodWeekNote');if(!el)return;
+ const st=weekStart(),days=[];const d0=new Date(st+'T00:00:00Z'),t=new Date(today()+'T00:00:00Z');
+ for(let d=new Date(d0);d<=t&&days.length<7;d.setUTCDate(d.getUTCDate()+1))days.push(d.toISOString().slice(0,10));
+ const sum=days.map(d=>{const f=db.food.filter(x=>x.date===d);return{d,k:f.reduce((a,x)=>a+(+x.cal||0),0),p:f.reduce((a,x)=>a+(+x.p||0),0),f:f.reduce((a,x)=>a+(+x.f||0),0),c:f.reduce((a,x)=>a+(+x.c||0),0),n:f.length}});
+ const rec=sum.filter(x=>x.n>0);
+ if(!rec.length){el.innerHTML='<div class="empty">今週の食事記録がまだありません。</div>';note.style.display='none';return}
+ const wt=+db.profile.weight||0,tk=wt?Math.round(wt*30*1.4/50)*50:0,tp=wt?Math.round(wt*1.6):0;
+ const W=320,H=140,L=8,R=8,T=14,B=22,mx=Math.max(tk,...sum.map(x=>x.k),1)*1.1,bw=(W-L-R)/7*.62,wk=['日','月','火','水','木','金','土'];
+ const X=i=>L+(W-L-R)/7*(i+.5),Y=v=>T+(H-T-B)*(1-v/mx);
+ let g='';
+ if(tk)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(tk)+'" y2="'+Y(tk)+'" stroke="#2f9e6e" stroke-dasharray="4 3" stroke-width="1.2"/>';
+ sum.forEach((x,i)=>{const h=Math.max(0,(H-T-B)*x.k/mx);g+='<rect x="'+(X(i)-bw/2).toFixed(1)+'" y="'+(H-B-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="4" fill="'+(x.n?'#4f9cf0':'#e6eefa')+'"/>';
+  g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#7a8ca6">'+wk[new Date(x.d+'T00:00:00Z').getUTCDay()]+'</text>';
+  if(x.n)g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-B-h-3).toFixed(1)+'" text-anchor="middle" font-size="9" fill="#4a5d7a">'+x.k+'</text>'});
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="今週の日別カロリー" style="width:100%;height:auto;display:block">'+g+'</svg>';
+ const n=rec.length,avg=k=>Math.round(rec.reduce((a,x)=>a+x[k],0)/n),ak=avg('k'),ap=avg('p'),af=avg('f'),ac=avg('c');
+ const e=ap*4+af*9+ac*4,pc=e?Math.round(ap*4/e*100):0,fc=e?Math.round(af*9/e*100):0,cc=e?100-pc-fc:0;
+ note.style.display='';
+ note.innerHTML='記録のある'+n+'日の平均：<b>'+ak+'kcal</b>'+(tk?'（目安 '+tk+'kcal）':'')+'<br>たんぱく質 '+ap+'g'+(tp?'（目安 '+tp+'g）':'')+' ／ 脂質 '+af+'g ／ 炭水化物 '+ac+'g<br>PFCバランス：P '+pc+'% ・ F '+fc+'% ・ C '+cc+'%<br><small>入力した食事の合計です。記録しなかった食事は含まれません。</small>';
+}
+
+/* ===== v1.12: 水分の週間グラフ ===== */
+function renderWaterWeek(){
+ const el=document.getElementById('waterWeek'),note=document.getElementById('waterWeekNote');if(!el)return;
+ const st=weekStart(),days=[];const d0=new Date(st+'T00:00:00Z'),t=new Date(today()+'T00:00:00Z');
+ for(let d=new Date(d0);d<=t&&days.length<7;d.setUTCDate(d.getUTCDate()+1))days.push(d.toISOString().slice(0,10));
+ const v=days.map(d=>({d,ml:Math.max(0,+((db.water||{})[d])||0)}));
+ const rec=v.filter(x=>x.ml>0);
+ if(!rec.length){el.innerHTML='<div class="empty">今週の水分記録がまだありません。</div>';note.style.display='none';return}
+ const GOAL=2000,W=320,H=130,L=8,R=8,T=14,B=22,mx=Math.max(GOAL,...v.map(x=>x.ml))*1.1,bw=(W-L-R)/7*.62,wk=['日','月','火','水','木','金','土'];
+ const X=i=>L+(W-L-R)/7*(i+.5),Y=q=>T+(H-T-B)*(1-q/mx);
+ let g='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(GOAL)+'" y2="'+Y(GOAL)+'" stroke="#2f9e6e" stroke-dasharray="4 3" stroke-width="1.2"/>';
+ v.forEach((x,i)=>{const h=(H-T-B)*x.ml/mx;g+='<rect x="'+(X(i)-bw/2).toFixed(1)+'" y="'+(H-B-h).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="4" fill="'+(x.ml>=GOAL?'#2f9e6e':x.ml>0?'#6fb6f5':'#e6eefa')+'"/>';
+  g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="10" fill="#7a8ca6">'+wk[new Date(x.d+'T00:00:00Z').getUTCDay()]+'</text>';
+  if(x.ml>0)g+='<text x="'+X(i).toFixed(1)+'" y="'+(H-B-h-3).toFixed(1)+'" text-anchor="middle" font-size="9" fill="#4a5d7a">'+x.ml+'</text>'});
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="今週の日別水分量" style="width:100%;height:auto;display:block">'+g+'</svg>';
+ const ach=rec.filter(x=>x.ml>=GOAL).length,avg=Math.round(rec.reduce((a,x)=>a+x.ml,0)/rec.length);
+ note.style.display='';note.textContent='記録のある'+rec.length+'日の平均：'+avg+'ml ／ 目安（'+GOAL+'ml）に届いた日：'+ach+'日。緑の棒が目安に届いた日です。';
+}
+
+/* ===== v1.14: 今日の目安と残り ===== */
+function dayTargets(){
+ const wt=+db.profile.weight||0;if(!wt)return null;
+ let k=Math.round(wt*30*1.4/50)*50;const tg=+db.profile.target||0;
+ if(tg&&tg<wt)k-=300;else if(tg&&tg>wt)k+=300;
+ return {k,p:Math.round(wt*1.6)};
+}
+function renderNutriRest(){
+ const el=document.getElementById('nutriRest');if(!el)return;
+ const t=dayTargets();
+ if(!t){el.innerHTML='<small style="color:#7a8ca6">プロフィールで体重を入力すると、1日の目安と残りが表示されます。</small>';return}
+ const ek=sum(db.food,'cal'),ep=sum(db.food,'p'),pk=Math.min(100,Math.round(ek/t.k*100)),pp=Math.min(100,Math.round(ep/t.p*100));
+ const restK=t.k-ek,restP=t.p-ep;
+ const bar=(pc,col)=>'<div style="height:8px;border-radius:5px;background:#e6eefa;overflow:hidden;margin:4px 0 8px"><i style="display:block;height:100%;width:'+pc+'%;background:'+col+';border-radius:5px"></i></div>';
+ el.innerHTML='<div style="display:flex;justify-content:space-between;font-size:13px"><span>カロリー '+ek+' / '+t.k+'kcal</span><b>'+(restK>0?'残り '+restK+'kcal':'目安に到達')+'</b></div>'+bar(pk,restK<0?'#d9774a':'#4f9cf0')
+  +'<div style="display:flex;justify-content:space-between;font-size:13px"><span>たんぱく質 '+ep+' / '+t.p+'g</span><b>'+(restP>0?'あと '+restP+'g':'目安に到達')+'</b></div>'+bar(pp,'#2f9e6e')
+  +'<small style="color:#7a8ca6">'+(restK>150?'下の「1日の食事メニュー提案」の「残りの食事」で、残りに合う提案が出せます。':restK<-150?'目安を超えています。次の食事で調整しましょう。':'')+'</small>';
+}
+
+/* ===== v1.15: セット間タイマー（終了時刻ベースなので画面が止まってもずれにくい）===== */
+let tmTotal=90,tmEnd=0,tmLeft=90,tmRun=false,tmId=null;
+function tmFmt(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
+function tmDraw(){
+ const d=document.getElementById('timerDisp');if(!d)return;
+ d.textContent=tmFmt(tmLeft);
+ const b=document.querySelector('#timerBar i');if(b)b.style.width=Math.min(100,Math.max(0,(1-tmLeft/tmTotal)*100))+'%';
+ const bt=document.getElementById('timerBtn');if(bt)bt.textContent=tmRun?'一時停止':(tmLeft<=0?'もう一度':'スタート');
+ d.style.color=tmLeft<=0?'#d9774a':'#2c6fc0';
+}
+function tmTick(){
+ tmLeft=(tmEnd-Date.now())/1000;
+ if(tmLeft<=0){tmLeft=0;tmStop();tmDraw();tmAlert();return}
+ tmDraw();
+}
+function tmStop(){tmRun=false;if(tmId){clearInterval(tmId);tmId=null}}
+function tmAlert(){
+ try{if(navigator.vibrate)navigator.vibrate([300,150,300])}catch(e){}
+ try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(c.currentTime+.5);setTimeout(()=>{try{c.close()}catch(e){}},900)}}catch(e){}
+ const n=document.getElementById('timerNote');if(n)n.textContent='休憩おわり。次のセットへ！';
+}
+function timerStart(sec){tmStop();tmTotal=sec;tmLeft=sec;tmEnd=Date.now()+sec*1000;tmRun=true;tmId=setInterval(tmTick,250);tmDraw();const n=document.getElementById('timerNote');if(n)n.textContent=tmFmt(sec)+' の休憩を開始しました。'}
+function timerToggle(){
+ if(tmRun){tmLeft=Math.max(0,(tmEnd-Date.now())/1000);tmStop();tmDraw();return}
+ if(tmLeft<=0)tmLeft=tmTotal;
+ tmEnd=Date.now()+tmLeft*1000;tmRun=true;tmId=setInterval(tmTick,250);tmDraw();
+}
+function timerReset(){tmStop();tmLeft=tmTotal;tmDraw();const n=document.getElementById('timerNote');if(n)n.textContent='終わると音と振動でお知らせします（端末の設定によっては鳴らない場合があります）。'}
+document.addEventListener('visibilitychange',()=>{if(tmRun)tmTick()});
+
+/* ===== v1.16: バックアップのリマインド ===== */
+function daysSince(ymd){if(!ymd)return null;return Math.round((new Date(today()+'T00:00:00Z')-new Date(ymd+'T00:00:00Z'))/86400000)}
+function hasData(){return db.training.length+db.food.length+db.records.length+db.machines.length>0}
+function renderBackupBanner(){
+ const el=document.getElementById('backupBanner'),info=document.getElementById('lastBackupInfo');
+ const ds=daysSince(db.lastBackup);
+ if(info)info.textContent=db.lastBackup?'前回のバックアップ：'+db.lastBackup+'（'+(ds<=0?'今日':ds+'日前')+'）。ブラウザのデータを消すと記録も消えます。定期的に書き出してください。':'まだバックアップしていません。ブラウザのデータを消すと記録も消えます。「データ管理」の書き出しで保存できます。';
+ if(!el)return;
+ const sn=daysSince(db.backupSnooze);
+ const need=hasData()&&(ds==null||ds>=7)&&!(sn!=null&&sn<3);
+ if(!need){el.style.display='none';el.innerHTML='';return}
+ el.style.display='';
+ el.innerHTML='<b>バックアップのお願い</b><br>'+(ds==null?'まだバックアップしていません。':ds+'日間バックアップしていません。')+'<div class="row" style="margin-top:8px"><button class="btn full" onclick="exportData()">今すぐ書き出す</button><button class="btn light full" onclick="snoozeBackup()">あとで</button></div>';
+}
+function snoozeBackup(){db.backupSnooze=today();persist();renderBackupBanner()}
+
+/* ===== v1.17: 記録の編集・削除 ===== */
+const EDIT_DEF={
+ training:{title:'トレーニングを編集',f:[['date','日付','date'],['name','種目','text'],['part','部位','part'],['weight','重量(kg)','text'],['reps','回数','text'],['sets','セット数','text'],['memo','メモ','text']]},
+ food:{title:'食事を編集',f:[['date','日付','date'],['meal','食事区分','meal'],['name','食べたもの','text'],['cal','カロリー(kcal)','number'],['p','たんぱく質(g)','number'],['f','脂質(g)','number'],['c','炭水化物(g)','number']]},
+ records:{title:'身体記録を編集',f:[['date','日付','date'],['weight','体重(kg)','text'],['fat','体脂肪(%)','text'],['waist','腰(cm)','text'],['hip','ヒップ(cm)','text'],['memo','メモ','text']]},
+ machines:{title:'マシンを編集',f:[['gym','ジム名','text'],['name','マシン名','text'],['part','部位','part'],['memo','メモ（シート位置など）','text']]}
+};
+let editRef=null;
+function closeEdit(){const m=document.getElementById('editModal');if(m)m.remove();editRef=null}
+function delItem(k,i){
+ const a=db[k];if(!a||!a[i])return;
+ if(!confirm('この記録を削除します。よろしいですか？'))return;
+ a.splice(i,1);save();
+}
+function editItem(k,i){
+ const d=EDIT_DEF[k],x=db[k]&&db[k][i];if(!d||!x)return;
+ closeEdit();editRef={k,i};
+ const fld=([key,label,type])=>{
+  const v=x[key]==null?'':x[key],id='ed_'+key;let inp;
+  if(type==='part')inp='<select id="'+id+'"><option value="">自動判定</option>'+PART_LIST.map(p=>'<option'+(v===p?' selected':'')+'>'+esc(p)+'</option>').join('')+'</select>';
+  else if(type==='meal')inp='<select id="'+id+'">'+['朝食','昼食','夕食','間食'].map(p=>'<option'+(v===p?' selected':'')+'>'+p+'</option>').join('')+'</select>';
+  else inp='<input id="'+id+'" type="'+(type==='number'?'number':type==='date'?'date':'text')+'"'+(type==='number'?' inputmode="decimal" step="any"':'')+' value="'+esc(String(v))+'">';
+  return '<div class="field"><label for="'+id+'">'+label+'</label>'+inp+'</div>';
+ };
+ const m=document.createElement('div');m.id='editModal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label',d.title);
+ m.innerHTML='<div class="sheet"><h3>'+d.title+'</h3>'+d.f.map(fld).join('')+'<div class="row" style="margin-top:12px"><button class="btn full" onclick="saveEdit()">保存</button><button class="btn light full" onclick="closeEdit()">キャンセル</button></div></div>';
+ m.addEventListener('click',e=>{if(e.target===m)closeEdit()});
+ document.body.appendChild(m);
+}
+function saveEdit(){
+ if(!editRef)return;const {k,i}=editRef,d=EDIT_DEF[k],x=db[k]&&db[k][i];if(!x)return closeEdit();
+ const nv={};
+ for(const [key,label,type] of d.f){
+  const el=document.getElementById('ed_'+key);let v=el?el.value.trim():'';
+  if(type==='date'&&!/^\d{4}-\d{2}-\d{2}$/.test(v)){alert(label+'を入力してください');return}
+  if(type==='number'){const n=Number(v||0);if(!isFinite(n)||n<0){alert(label+'は0以上の数字で入力してください');return}v=n}
+  if((key==='name'||key==='gym')&&!v){alert(label+'を入力してください');return}
+  nv[key]=v;
+ }
+ Object.assign(x,nv);closeEdit();save();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEdit()});
+
+/* ===== v1.18: 複数プロフィール ===== */
+function profName(id){const p=profList().find(x=>x.id===id);return p?p.name:'メイン'}
+function renderProfiles(){
+ const l=profList(),box=document.getElementById('profList'),chip=document.getElementById('profChip');
+ if(box)box.innerHTML=l.map(p=>'<div class="item" style="align-items:center"><div><b>'+esc(p.name)+'</b>'+(p.id==='main'?'<br><small>従来のデータ</small>':'')+'</div><div style="display:flex;gap:6px">'+(p.id===ACTIVE?'<span style="font-size:12px;color:#2f9e6e;font-weight:700;padding:6px 8px">使用中</span>':'<button type="button" class="btn light" style="padding:6px 12px" onclick="switchProfile(\''+esc(p.id)+'\')">切り替え</button>')+(p.id!=='main'?'<button type="button" class="btn light" style="padding:6px 12px;color:#d9774a" onclick="deleteProfile(\''+esc(p.id)+'\')">削除</button>':'')+'</div></div>').join('');
+ if(chip){if(l.length>1){chip.style.display='';chip.innerHTML='<button type="button" onclick="show(\'settings\')" style="font:inherit;font-size:13px;padding:6px 14px;border-radius:16px;border:1px solid #cfe2fa;background:#fff;color:#3d86d8;cursor:pointer" aria-label="プロフィールを切り替える">👤 '+esc(profName(ACTIVE))+'　切り替え</button>'}else{chip.style.display='none';chip.innerHTML=''}}
+}
+function switchProfile(id){
+ if(!profList().some(p=>p.id===id)||id===ACTIVE)return;
+ persist();
+ ACTIVE=id;KEY=keyFor(id);try{localStorage.setItem(ACT_KEY,id)}catch(e){}
+ db=newDb();loadedOk=false;load();
+ ['name','height','weight','fat','target','startWeight'].forEach(k=>set(k,''));
+ migrate();fillProfileForm();
+ const mo=document.getElementById('menuOut');if(mo)mo.innerHTML='';
+ menuCur=[];showLoad=false;
+ render();renderProfiles();show('home');
+}
+function addProfile(){
+ const nm=(prompt('新しいプロフィールの名前（例：家族の名前）','')||'').trim();
+ if(!nm)return;
+ const l=profList();if(l.length>=6)return alert('プロフィールは6件までです');
+ if(l.some(p=>p.name===nm))return alert('同じ名前のプロフィールがあります');
+ const id='p'+Date.now().toString(36);
+ l.push({id,name:nm});profSave(l);
+ persist();switchProfile(id);
+ alert('「'+nm+'」を作りました。プロフィール画面で、身長・体重などを入力してください。');
+}
+function renameProfile(){
+ const l=profList(),p=l.find(x=>x.id===ACTIVE);if(!p)return;
+ const nm=(prompt('プロフィールの名前',p.name)||'').trim();
+ if(!nm||nm===p.name)return;
+ if(l.some(x=>x.name===nm&&x.id!==p.id))return alert('同じ名前のプロフィールがあります');
+ p.name=nm;profSave(l);renderProfiles();
+}
+function deleteProfile(id){
+ if(id==='main')return;
+ const l=profList(),p=l.find(x=>x.id===id);if(!p)return;
+ if(!confirm('「'+p.name+'」の記録をすべて削除します。元に戻せません。よろしいですか？'))return;
+ if(id===ACTIVE)switchProfile('main');
+ try{localStorage.removeItem(keyFor(id))}catch(e){}
+ profSave(profList().filter(x=>x.id!==id));renderProfiles();
+}
+
+/* ===== v1.19: 食品検索 ===== */
+const FOOD_DB=[["ごはん（茶碗1杯）","150g",234,3.8,0.5,53.4,"ご飯 ライス 白米"],["ごはん（小盛り）","100g",156,2.5,0.3,35.6,"ご飯 ライス 白米"],["ごはん（大盛り）","250g",390,6.3,0.8,89,"ご飯 ライス 白米"],["玄米ごはん（茶碗1杯）","150g",228,4.2,1.5,53.4,"ご飯"],["おにぎり（鮭）","1個",180,5,1,38,"おむすび"],["食パン（6枚切り）","1枚60g",149,5.3,2.5,27.8,"パン トースト"],["ロールパン","1個30g",95,3,2.7,14.6,"パン"],["もち","1個50g",118,2,0.3,25.2,"餅"],["うどん（ゆで）","1玉220g",231,5.7,0.9,47.5,"饂飩"],["そば（ゆで）","1玉170g",224,8.2,1.7,44.2,"蕎麦"],["スパゲッティ（ゆで）","250g",375,13,2.3,73,"パスタ"],["オートミール","40g",152,5.5,2.3,27.6,"オーツ"],["コーンフレーク","40g",152,3.1,0.7,33.4,"シリアル"],["鶏むね肉（皮なし）","100g",108,22.3,1.5,0,"とりむね チキン"],["鶏むね肉（皮つき）","100g",145,21.3,5.9,0,"とりむね チキン"],["鶏もも肉（皮つき）","100g",204,16.6,14.2,0,"とりもも チキン"],["鶏もも肉（皮なし）","100g",127,19,5,0,"とりもも チキン"],["鶏ささみ","100g",98,23,0.8,0,"ささみ チキン"],["鶏ひき肉","100g",186,17.5,12,0,"ひき肉 挽肉"],["から揚げ","4個100g",290,17,18,13,"唐揚げ 鶏"],["サラダチキン","1個115g",120,25,1.5,0.5,"コンビニ"],["豚ロース（脂身つき）","100g",248,19.3,19.2,0.2,"ぶた"],["豚ヒレ肉","100g",130,22.2,3.7,0.3,"ぶた"],["豚バラ肉","100g",395,14.2,34.6,0.1,"ぶた"],["豚こま切れ肉","100g",216,17.1,15.1,0.1,"ぶた"],["牛もも肉（赤身）","100g",182,19.6,10.7,0.5,"ぎゅう 牛肉"],["牛ひき肉","100g",251,17.1,19.8,0.3,"ひき肉 挽肉"],["合いびき肉","100g",236,17.3,17.5,0.3,"ひき肉 挽肉"],["ハンバーグ","1個120g",270,14,17,14,""],["ウインナー","2本40g",128,5.2,11.4,1.2,"ソーセージ"],["ハム（ロース）","2枚40g",78,6.6,5.6,0.3,""],["ベーコン","2枚40g",162,5.2,15.6,0.1,""],["鮭（焼き）","1切れ80g",106,17.8,3.3,0.1,"サケ さけ サーモン"],["サーモン刺身","80g",160,16.3,9.7,0.1,"刺身 サケ"],["まぐろ赤身刺身","80g",92,21.1,1.1,0.1,"マグロ 刺身"],["さば水煮缶","100g",190,20.9,10.7,0.2,"サバ缶 鯖"],["さばの塩焼き","1切れ80g",210,17,15,0.1,"サバ 鯖"],["ツナ缶（水煮）","1缶70g",50,11.2,0.5,0.1,"ツナ まぐろ"],["ツナ缶（オイル漬）","1缶70g",187,12.3,15.2,0.1,"ツナ まぐろ"],["たら","100g",77,17.6,0.2,0.1,"鱈"],["えび","100g",82,18.4,0.3,0.3,"海老"],["しらす干し","20g",23,4.6,0.4,0,""],["卵","1個",76,6.2,5.2,0.2,"たまご 玉子 生卵"],["ゆで卵","1個",76,6.2,5.2,0.2,"たまご 玉子"],["目玉焼き","1個",100,6.2,8.1,0.2,"たまご 卵"],["卵焼き","1切れ50g",80,5.5,5.5,2,"たまご 卵"],["納豆","1パック45g",90,7.4,4.5,5.4,"なっとう"],["豆腐（木綿）","半丁150g",110,10.5,6.8,2.3,"とうふ"],["豆腐（絹）","半丁150g",84,7.4,4.5,2.6,"とうふ"],["油揚げ","1枚30g",114,7,10.3,0.1,"あぶらあげ"],["大豆水煮","50g",70,6.5,3.4,4.9,"だいず"],["枝豆（ゆで）","50g",68,5.9,3.1,4.4,"えだまめ"],["牛乳","200ml",138,6.8,7.8,9.9,"ミルク"],["ヨーグルト（無糖）","100g",62,3.6,3,4.9,""],["ギリシャヨーグルト（無糖）","100g",60,10,0.3,4,"高たんぱく"],["プロセスチーズ","1切れ20g",68,4.5,5.2,0.3,""],["カッテージチーズ","100g",105,13.3,4.5,1.9,""],["プロテイン（ホエイ）","1杯25g",100,20,1.5,3,"プロテインパウダー 製品で差があります"],["プロテインバー","1本",190,15,9,14,"製品で差があります"],["ブロッコリー","100g",33,4.3,0.5,5.2,""],["トマト","1個150g",29,1.1,0.2,7.1,""],["キャベツ","100g",23,1.3,0.2,5.2,""],["レタス","100g",12,0.6,0.1,2.8,"サラダ"],["きゅうり","1本100g",13,1,0.1,3,"胡瓜"],["にんじん","80g",28,0.6,0.2,7,"人参"],["玉ねぎ","100g",33,1,0.1,7.9,"たまねぎ 玉葱"],["ほうれん草（ゆで）","80g",20,2.1,0.4,3.2,"ホウレンソウ"],["じゃがいも","1個130g",77,2.3,0.1,22.5,"ジャガイモ 馬鈴薯"],["さつまいも","100g",134,1.2,0.2,31.9,"サツマイモ 芋"],["かぼちゃ","100g",78,1.9,0.3,17.1,"カボチャ 南瓜"],["アボカド","半分70g",123,1.8,12.3,4.3,""],["バナナ","1本100g",86,1.1,0.2,22.5,""],["りんご","半分150g",92,0.2,0.3,24.3,"リンゴ 林檎"],["みかん","1個100g",46,0.7,0.1,12,"蜜柑 ミカン"],["味噌汁","1杯",45,3,1.5,5,"みそしる 具で変わります"],["牛丼（並）","1杯",650,19,22,92,"ぎゅうどん 外食 目安"],["親子丼","1杯",700,28,14,105,"おやこどん 外食 目安"],["かつ丼","1杯",900,33,28,122,"カツドン 外食 目安"],["カレーライス","1皿",700,17,22,108,"カレー 外食 目安"],["ラーメン（醤油）","1杯",500,19,12,76,"中華そば 外食 目安"],["ラーメン（とんこつ）","1杯",650,25,25,80,"豚骨 外食 目安"],["ざるそば","1枚",300,11,2,60,"蕎麦 外食 目安"],["かけうどん","1杯",350,10,3,68,"饂飩 外食 目安"],["ハンバーガー","1個",260,13,9,30,"バーガー 目安"],["チーズバーガー","1個",310,16,14,31,"バーガー 目安"],["ピザ","1切れ",260,11,10,32,"ピッツァ 目安"],["餃子","5個",275,10,16,22,"ぎょうざ ギョーザ 目安"],["にぎり寿司","1貫",50,3.3,0.8,8.5,"すし 寿司 目安"],["おにぎり（ツナマヨ）","1個",230,5,8,35,"コンビニ 目安"],["板チョコ","半分25g",140,1.8,8.5,13,"チョコレート"],["ポテトチップス","1袋60g",332,2.8,21.1,32.8,"ポテチ スナック"],["アイスクリーム","1個80g",144,2.9,7.7,17.7,"アイス"],["ビール","350ml",140,1.1,0,10.9,"お酒 アルコール"],["ワイン","120ml",88,0.1,0,2.3,"お酒 アルコール"],["コーヒー（ブラック）","1杯",4,0.2,0,0.7,"珈琲"],["カフェラテ","1杯",150,8,7,12,"コーヒー 店で差があります"],["オレンジジュース（100%）","200ml",84,1.4,0.2,21.4,"果汁"],["スポーツドリンク","500ml",125,0,0,31,"ポカリ アクエリ"],["コーラ","500ml",225,0,0,56,"炭酸"],["オリーブ油","小さじ1",37,0,4,0,"油 オイル"],["マヨネーズ","大さじ1",84,0.2,9,0.5,""],["バター","10g",75,0.1,8.1,0,""],["砂糖","大さじ1",35,0,0,9,"さとう"],["はちみつ","大さじ1",62,0.1,0,16.8,"ハチミツ 蜂蜜"],["ピーナッツバター","大さじ1",94,4.1,8,3.2,""],["アーモンド","10粒12g",70,2.4,6.2,2.4,"ナッツ"]];
+let foodSel=null,foodMul=1;
+function kana(s){return String(s).normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))}
+function foodSearchRun(){
+ const q=kana(val('foodSearch')).trim(),box=document.getElementById('foodResults');if(!box)return;
+ foodSel=null;const mu=document.getElementById('foodMult');if(mu){mu.style.display='none';mu.innerHTML=''}
+ if(!q){
+  const seen=new Set(),rc=[];
+  db.food.forEach(x=>{const n=String(x.name||'').trim();if(n&&!seen.has(n)&&rc.length<8){seen.add(n);rc.push(x)}});
+  box.innerHTML=rc.length?'<small style="color:#7a8ca6">最近の食事</small><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+rc.map((x,i)=>'<button type="button" class="chip" onclick="pickRecent('+db.food.indexOf(x)+')">'+esc(String(x.name).slice(0,14))+'</button>').join('')+'</div>':'';
+  return;
+ }
+ const terms=q.split(/\s+/).filter(Boolean);
+ const hit=FOOD_DB.map((f,i)=>({f,i,t:kana(f[0]+' '+f[6])})).filter(o=>terms.every(t=>o.t.includes(t))).sort((a,b)=>(kana(a.f[0]).startsWith(terms[0])?0:1)-(kana(b.f[0]).startsWith(terms[0])?0:1)).slice(0,8);
+ box.innerHTML=hit.length?hit.map(o=>'<button type="button" class="item" style="width:100%;text-align:left;font:inherit;cursor:pointer;background:none;border:0;border-bottom:1px solid #e3ecf8" onclick="pickFood('+o.i+')"><div><b>'+esc(o.f[0])+'</b><small>'+esc(o.f[1])+'</small></div><b>'+o.f[2]+'kcal</b></button>').join(''):'<div class="empty">見つかりませんでした。下の欄に手で入力してください。</div>';
+}
+function foodFill(){
+ if(!foodSel)return;const f=FOOD_DB[foodSel],m=foodMul,r=v=>Math.round(v*m*10)/10;
+ set('foodName',f[0]+'（'+f[1]+(m!==1?' ×'+m:'')+'）');
+ set('calories',Math.round(f[2]*m));set('protein',r(f[3]));set('fatFood',r(f[4]));set('carbs',r(f[5]));
+}
+function pickFood(i){
+ foodSel=i;foodMul=1;foodFill();
+ const f=FOOD_DB[i];
+ document.getElementById('foodResults').innerHTML='<div class="notice"><b>'+esc(f[0])+'</b>（'+esc(f[1])+'）を入力欄に入れました。量を変えるときは下のボタンを押してください。</div>';
+ const mu=document.getElementById('foodMult');mu.style.display='';
+ mu.innerHTML='<small style="color:#7a8ca6">量</small><div style="display:flex;gap:6px;margin-top:6px">'+[.5,1,1.5,2,3].map(m=>'<button type="button" class="chip'+(m===1?' selected':'')+'" onclick="setMult('+m+',this)">×'+m+'</button>').join('')+'</div>';
+}
+function setMult(m,b){foodMul=m;foodFill();document.querySelectorAll('#foodMult .chip').forEach(c=>c.classList.toggle('selected',c===b))}
+function pickRecent(i){
+ const x=db.food[i];if(!x)return;
+ set('foodName',x.name);set('calories',x.cal);set('protein',x.p);set('fatFood',x.f);set('carbs',x.c);if(x.meal)set('meal',x.meal);
+}
+
+/* ===== v1.20: 種目検索・フォームのコツ ===== */
+const EX_DB=[["チェストプレス","胸","マシン","肩甲骨を寄せて胸を張り、押すときも肩をすくめない","肘を伸ばし切らず、戻すときはゆっくり","ベンチ マシン"],["ベンチプレス","胸","バーベル","足を床につけ、肩甲骨を寄せて胸の高さにバーを下ろす","高重量は補助者かセーフティをつけて行う","バーベル"],["ダンベルプレス","胸","ダンベル","下ろすときに胸が軽く伸びる位置まで。左右のそろいを意識","重すぎるとダンベルが振れて肩を痛めやすい","ダンベルベンチ"],["インクラインプレス","胸","ダンベル/マシン","ベンチを30〜45度にして胸の上部を狙う","角度を上げすぎると肩の負担が増える","上部"],["ペックフライ","胸","マシン","肘を軽く曲げ、胸の前で手を合わせる意識","反動を使わず、広げすぎない","フライ ペックデック"],["ダンベルフライ","胸","ダンベル","肘を軽く曲げたまま、弧を描くように開く","広げすぎは肩を痛めやすい。軽めの重量から","フライ"],["プッシュアップ","胸","自重","頭からかかとまで一直線。胸が床に近づくまで下ろす","腰が反らないようにお腹に力を入れる","腕立て伏せ 腕立て"],["ラットプルダウン","背中","マシン","胸を張り、バーを鎖骨あたりまで引く。肘を下に引く意識","首の後ろに引かない。肩をすくめない","懸垂マシン 広背筋"],["シーテッドロウ","背中","マシン","背すじを伸ばし、肘を体の後ろへ引いて肩甲骨を寄せる","上体を後ろに倒して反動をつけない","ロー ローイング"],["ワンハンドロウ","背中","ダンベル","背中を平らに保ち、肘を腰の方へ引く","腰を丸めない。体をひねらない","ダンベルロウ ローイング"],["懸垂","背中","自重","肩を下げてから胸をバーに近づける","肩に痛みがあるときは無理をしない。補助マシンも可","チンニング チンアップ プルアップ"],["デッドリフト","背中","バーベル","バーを体に沿わせ、背中を平らに保って立ち上がる","腰を丸めない。慣れるまで軽い重量でフォームを確認","腰 ハムストリング"],["バックエクステンション","腰","マシン/自重","上体を床と平行から一直線まで起こす程度。反らしすぎない","勢いをつけない。腰に痛みがあれば中止","背筋 ハイパーエクステンション"],["フェイスプル","肩","ケーブル","ロープを顔の高さへ引き、肘を高く保つ","軽い重量で、肩の後ろを意識","リアデルト"],["ショルダープレス","肩","ダンベル/マシン","耳の横から真上に押し上げる。腰を反らさない","肩に痛みがあるときは可動域を小さく","OHP オーバーヘッドプレス"],["サイドレイズ","肩","ダンベル","肘を軽く曲げ、肩の高さまで横に上げる","重すぎると肩をすくめる。軽めで丁寧に","ラテラルレイズ"],["フロントレイズ","肩","ダンベル","肩の高さまで前に上げ、ゆっくり下ろす","反動を使わない","肩"],["リアレイズ","肩","ダンベル/マシン","上体を前に倒し、肘を軽く曲げて横に開く","軽い重量で。肩甲骨を寄せすぎない","肩の後ろ"],["アップライトロウ","肩","バーベル/ダンベル","肘を先導させて胸の高さまで引く","肩に痛みが出やすい。高く上げすぎない",""],["アームカール","腕","ダンベル/バーベル","肘を体の横に固定し、力こぶを縮める","体を反らして振り上げない","ダンベルカール 上腕二頭筋 バーベルカール"],["ハンマーカール","腕","ダンベル","手のひらを向かい合わせにして持ち上げる","肘を動かさない","カール"],["トライセップスプレスダウン","腕","ケーブル","肘を体の横に固定し、押し下げて腕を伸ばす","肘を前後に動かさない","プレスダウン 上腕三頭筋 二の腕"],["フレンチプレス","腕","ダンベル","頭の後ろで肘を固定し、上に伸ばす","肘が開きすぎないように。軽めから","トライセプス エクステンション 二の腕"],["ディップス","胸","自重","体をやや前傾して胸に効かせる。肘を軽く外へ","肩に負担がかかる。痛みがあれば中止","腕 トライセップス"],["クランチ","腹部","自重","背中を丸めて肩甲骨を浮かせる程度で十分","首で引っ張らない。反動を使わない","腹筋"],["レッグレイズ","腹部","自重","腰が反らない範囲で脚を上げ下げする","腰を痛めやすい。膝を曲げてもよい","腹筋 下腹"],["プランク","腹部","自重","頭からかかとまで一直線。お腹に力を入れる","腰を反らさない。20〜30秒から","体幹 腹筋"],["アブドミナル","腹部","マシン","息を吐きながら上体を丸める","重量を上げすぎず、反動を使わない","腹筋 アブ"],["スクワット","太もも","バーベル/自重","足は肩幅。膝とつま先を同じ向きにして、お尻を後ろに引く","膝が内側に入らないように。腰を丸めない","脚 お尻 下半身"],["レッグプレス","太もも","マシン","足裏全体で押し、膝を伸ばし切らない","腰がシートから浮かない範囲で曲げる","脚 太もも"],["レッグエクステンション","太もも","マシン","膝を伸ばして太もも前を縮める","膝を伸ばし切ってロックしない","太もも前 大腿四頭筋"],["レッグカール","太もも","マシン","足首で引き、太もも裏を縮める","腰を反らせない","太もも裏 ハムストリング"],["ランジ","太もも","自重/ダンベル","一歩踏み出し、後ろ膝を床に近づける。上体は立てる","膝がつま先より大きく前に出ないように","脚 お尻"],["ブルガリアンスクワット","太もも","ダンベル/自重","後ろ足をベンチに乗せ、前脚で立ち上がる","バランスを崩しやすい。慣れるまで自重で","片脚 スクワット"],["ヒップスラスト","お尻","バーベル/自重","肩をベンチに置き、お尻を締めて腰を持ち上げる","腰を反らし過ぎない。上でお尻を意識","お尻 グルート ヒップリフト"],["ヒップアブダクション","お尻","マシン","背すじを伸ばして脚を外に開く","反動を使わない","お尻 外転 中臀筋"],["カーフレイズ","ふくらはぎ","マシン/自重","かかとを高く上げて、ゆっくり下ろす","足首をぐらつかせない。可動域を大きく","ふくらはぎ つま先立ち"],["ケーブルクランチ","腹部","ケーブル","ロープを頭の横に持ち、背中を丸める","股関節ではなくお腹で曲げる","腹筋"],["ケーブルフライ","胸","ケーブル","肘を軽く曲げ、胸の前で手を合わせる","肩をすくめない","フライ クロスオーバー"],["グッドモーニング","腰","バーベル","背すじを伸ばしたまま股関節から上体を倒す","重すぎる重量は避ける。腰を丸めない","腰 ハムストリング"],["ベンチプレス（スミスマシン）","胸","マシン","軌道が固定されるので、バーを下ろす位置を胸に合わせる","セーフティを正しくセットする","スミス"]];
+function exSearchRun(){
+ const q=kana(val('exSearch')).trim(),box=document.getElementById('exResults');if(!box)return;
+ if(!q){box.innerHTML='';return}
+ const terms=q.split(/\s+/).filter(Boolean);
+ const hit=EX_DB.map((e,i)=>({e,i,t:kana(e[0]+' '+e[1]+' '+e[2]+' '+e[5])})).filter(o=>terms.every(t=>o.t.includes(t))).sort((a,b)=>(kana(a.e[0]).startsWith(terms[0])?0:1)-(kana(b.e[0]).startsWith(terms[0])?0:1)).slice(0,8);
+ box.innerHTML=hit.length?hit.map(o=>'<button type="button" class="item" style="width:100%;text-align:left;font:inherit;cursor:pointer;background:none;border:0;border-bottom:1px solid #e3ecf8" onclick="pickEx('+o.i+')"><div><b>'+esc(o.e[0])+'</b><small>'+esc(o.e[1])+' ・ '+esc(o.e[2])+'</small></div></button>').join(''):'<div class="empty">見つかりませんでした。下の「種目」欄に自由に入力できます。</div>';
+}
+function exByName(n){n=String(n||'').trim();return EX_DB.find(e=>e[0]===n)||null}
+function exTipsFor0(name){
+ const el=document.getElementById('exTips');if(!el)return;
+ const e=exByName(name);
+ if(!e){el.style.display='none';el.innerHTML='';return}
+ el.style.display='';
+ el.innerHTML='<b>'+esc(e[0])+'</b>（'+esc(e[1])+' ・ '+esc(e[2])+'）<br>コツ：'+esc(e[3])+'<br>注意：'+esc(e[4])+'<br><small>一般的な目安です。痛みが出たらすぐ中止し、不安なときは専門家に相談してください。</small>';
+}
+function pickEx(i){
+ const e=EX_DB[i];if(!e)return;
+ set('exercise',e[0]);set('partSel',e[1]);set('exSearch','');
+ document.getElementById('exResults').innerHTML='';exTipsFor(e[0]);
+}
+
+/* ===== v1.21: ジム・マシン連携 ===== */
+function exLoose(n){
+ n=String(n||'').trim();if(!n)return null;const k=kana(n);
+ return EX_DB.find(e=>e[0]===n)||EX_DB.find(e=>kana(e[0])===k)||EX_DB.find(e=>kana(e[5]).split(/\s+/).some(a=>a&&k===a))||EX_DB.find(e=>k.includes(kana(e[0])))||null;
+}
+function sameEx(a,b){
+ if(!a||!b)return false;if(kana(a)===kana(b))return true;
+ const x=exLoose(a);return !!x&&x===exLoose(b);
+}
+function gyms(){return [...new Set(db.machines.map(m=>m.gym).filter(Boolean))]}
+function gymMachines(g){return db.machines.filter(m=>m.gym===g)}
+function lastEx(n){
+ let b=null;db.training.forEach(x=>{if(sameEx(x.name,n)&&(!b||(x.date||'')>(b.date||'')))b=x});return b;
+}
+function gymRefresh(){
+ const dl=document.getElementById('gymList');if(dl)dl.innerHTML=gyms().map(g=>'<option value="'+esc(g)+'">').join('');
+ const en=document.getElementById('exNames');if(en&&!en.children.length)en.innerHTML=EX_DB.map(e=>'<option value="'+esc(e[0])+'">').join('');
+ const gi=document.getElementById('gymSel');
+ if(gi&&document.activeElement!==gi&&gi.value!==(db.gym||''))gi.value=db.gym||'';
+ gymShow();
+}
+function gymPick(v){db.gym=String(v||'').trim();persist();gymShow()}
+function gymShow(){
+ const box=document.getElementById('gymMachines');if(!box)return;
+ const g=db.gym||'';
+ if(!g){box.innerHTML='';return}
+ const ms=db.machines.map((m,i)=>({m,i})).filter(o=>o.m.gym===g);
+ box.innerHTML=ms.length?'<small style="display:block;margin-bottom:4px;opacity:.75">'+esc(g)+'のマシン（タップで種目に入ります）</small>'+ms.map(o=>'<button type="button" class="item" style="width:100%;text-align:left;font:inherit;cursor:pointer;background:none;border:0;border-bottom:1px solid #e3ecf8" onclick="pickMachine('+o.i+')"><div><b>'+esc(o.m.name)+'</b><small>'+esc(o.m.part||'')+(o.m.memo?(o.m.part?' ・ ':'')+esc(o.m.memo):'')+'</small></div></button>').join(''):'<div class="empty">「'+esc(g)+'」のマシンはまだ未登録です。下の「ジム・マシン登録」で追加できます。</div>';
+}
+function pickMachine(i){
+ const m=db.machines[i];if(!m)return;
+ const e=exLoose(m.name),part=m.part||(e?e[1]:'');
+ set('exercise',m.name);set('partSel',part||'');exTipsFor(m.name);
+}
+function regMachine(){
+ const g=db.gym||'',n=val('exercise').trim();if(!g||!n)return;
+ if(!db.machines.some(m=>m.gym===g&&sameEx(m.name,n)))db.machines.unshift({gym:g,name:n,memo:'',part:((exLoose(n)||[])[1]||val('partSel')||'')});
+ save();exTipsFor(n);
+}
+function exTipsFor(name){
+ exTipsFor0(name);
+ const el=document.getElementById('exTips');if(!el)return;
+ const n=String(name||'').trim();if(!n)return;
+ let x='';const g=db.gym||'';
+ const ms=g?gymMachines(g).filter(m=>sameEx(m.name,n)):[];
+ if(g&&ms.length)x+='<br>'+esc(g)+'のマシン：'+ms.map(m=>esc(m.name)+(m.memo?'（'+esc(m.memo)+'）':'')).join('、');
+ else if(g&&((exLoose(n)||[])[2]||'').includes('マシン'))x+='<br>'+esc(g)+'にこのマシンは未登録です <button type="button" class="btn light" style="padding:4px 10px;font-size:12px" onclick="regMachine()">このジムに登録</button>';
+ const l=lastEx(n);
+ if(l)x+='<br>前回（'+esc(l.date)+'）：'+esc(l.weight||'-')+'kg × '+esc(l.reps||'-')+'回 × '+esc(l.sets||'-')+'set'+(l.gym?' ・ '+esc(l.gym):'');
+ if(!x)return;
+ if(el.style.display==='none'){el.style.display='';el.innerHTML=x.slice(4)}else el.innerHTML+=x;
+}
+
+/* ===== v1.22: 自己ベスト ===== */
+function bestOf(list){
+ let b=null,e=null;
+ list.forEach(x=>{const w=+x.weight,r=+x.reps;
+  if(w>0&&(!b||w>b.w||(w===b.w&&(x.date||'')>(b.date||''))))b={w,date:x.date||'',reps:r>0?r:0};
+  if(w>0&&r>0&&r<=10){const v=w*(1+r/30);if(!e||v>e)e=v}});
+ return {b,e:e?Math.round(e*2)/2:null};
+}
+function bestEx(n){const l=db.training.filter(x=>sameEx(x.name,n));const o=bestOf(l);return o.b?o.b.w:null}
+function renderExChart(){
+ renderExChart0();
+ const note=document.getElementById('exNote'),sel=document.getElementById('exSel');
+ if(note&&sel&&note.style.display!=='none'){const o=bestOf(db.training.filter(x=>String(x.name||'').trim()===sel.value));if(o.b)note.textContent+=' 自己ベスト：'+r1(o.b.w)+'kg'+(o.e?'／推定1RM：約'+o.e+'kg':'')+'。'}
+ const el=document.getElementById('prList');if(!el)return;
+ const m={};db.training.forEach(x=>{const n=String(x.name||'').trim();if(n&&+x.weight>0)(m[n]=m[n]||[]).push(x)});
+ const rows=Object.keys(m).map(n=>({n,o:bestOf(m[n])})).sort((a,b)=>(b.o.b.date||'').localeCompare(a.o.b.date||'')||a.n.localeCompare(b.n,'ja')).slice(0,15);
+ el.innerHTML=rows.length?rows.map(r=>'<div class="item"><div><b>'+esc(r.n)+'</b><small>'+esc(r.o.b.date)+(r.o.b.reps?' ・ '+r.o.b.reps+'回':'')+(r.o.e?' ・ 推定1RM 約'+r.o.e+'kg':'')+'</small></div><b>'+r1(r.o.b.w)+'kg</b></div>').join(''):'<div class="empty">重量つきでトレーニングを記録すると、種目ごとの自己ベストが出ます。</div>';
+}
+function addTraining(){
+ const n=val('exercise').trim(),w=+val('setsWeight')||0,prev=(n&&w>0)?bestEx(n):null,before=db.training.length;
+ addTraining0();
+ if(db.training.length===before)return;
+ const el=document.getElementById('prMsg');if(!el)return;
+ let t='';
+ if(w>0){if(prev===null)t='「'+n+'」の最初の重量記録です。ここが基準になります。';else if(w>prev)t='自己ベスト更新！「'+n+'」'+r1(w)+'kg（これまで '+r1(prev)+'kg）';}
+ if(t){el.style.display='';el.textContent=t}else{el.style.display='none';el.textContent=''}
+}
+function lastTxt(p){
+ let m='';db.training.forEach(x=>{if(x.date&&x.date>m&&partsOf(x).includes(p))m=x.date});
+ if(!m)return '未記録';
+ const d=Math.round((new Date(today()+'T00:00:00Z')-new Date(m+'T00:00:00Z'))/86400000);
+ return d<=0?'今日':d+'日前';
+}
+function renderWeightChart(sorted){
+ const el=document.getElementById('weightChart');if(!el)return;
+ const pts=sorted.filter(x=>+x.weight>0).slice(-14);
+ if(pts.length<2){el.innerHTML='<div class="empty">体重を2回以上記録するとグラフが表示されます。</div>';return}
+ const W=320,H=130,L=34,R=10,T=12,B=24,tg=+db.profile.target>0?+db.profile.target:null;
+ const ys=pts.map(x=>+x.weight).concat(tg?[tg]:[]);let lo=Math.min(...ys),hi=Math.max(...ys);if(hi-lo<1){hi+=.5;lo-=.5}const pad=(hi-lo)*.15;lo-=pad;hi+=pad;
+ const X=i=>L+(W-L-R)*i/(pts.length-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+ const line=pts.map((x,i)=>X(i).toFixed(1)+','+Y(+x.weight).toFixed(1)).join(' ');
+ let g='';
+ g+='<text x="'+(L-4)+'" y="'+(Y(hi-pad)+3)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+r1(hi-pad)+'</text><text x="'+(L-4)+'" y="'+(Y(lo+pad)+3)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+r1(lo+pad)+'</text>';
+ if(tg)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(tg)+'" y2="'+Y(tg)+'" stroke="#2f9e6e" stroke-dasharray="4 3" stroke-width="1.2"/><text x="'+(W-R)+'" y="'+(Y(tg)-3)+'" text-anchor="end" font-size="9" fill="#2f9e6e">目標 '+tg+'kg</text>';
+ g+='<polyline points="'+line+'" fill="none" stroke="#4f9cf0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+ pts.forEach((x,i)=>{g+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(+x.weight).toFixed(1)+'" r="3" fill="#fff" stroke="#4f9cf0" stroke-width="1.6"/>'});
+ g+='<text x="'+L+'" y="'+(H-6)+'" font-size="9" fill="#7a8ca6">'+esc(pts[0].date.slice(5))+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+esc(pts[pts.length-1].date.slice(5))+'</text>';
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="体重の推移グラフ" style="width:100%;height:auto;display:block">'+g+'</svg>';
+}
+function renderPartAnalysis(trainings){
+ const box=document.getElementById('partAnalysis'),note=document.getElementById('partNote');if(!box)return;
+ const sets={},vol={};PART_LIST.forEach(p=>{sets[p]=0;vol[p]=0});let unk=0;
+ trainings.forEach(x=>{
+  const ps=partsOf(x);if(!ps.length){unk++;return}
+  const st=Math.max(0,+x.sets||0)||1,v=(+x.weight||0)*(+x.reps||0)*st;
+  ps.forEach(p=>{sets[p]+=st;vol[p]+=v});
+ });
+ const total=PART_LIST.reduce((a,p)=>a+sets[p],0);
+ const prev=prevWeekSets(),prevTotal=PART_LIST.reduce((a,p)=>a+prev[p],0);
+ if(!total){box.className='empty';box.textContent=trainings.length?'今週の記録から部位を判定できませんでした。記録時に「部位」を選んでください。':'今週のトレーニング記録がまだありません。';}
+ else{
+  box.className='';
+  box.innerHTML=PART_LIST.map(p=>{const pc=Math.min(100,Math.round(sets[p]/10*100));
+   return `<button type="button" class="partrow" onclick="show('home');focusRegion('${p}')" aria-label="${p} ${pc}%"><span class="pn">${p}<small>${lastTxt(p)}</small></span><span class="pbar"><i style="width:${pc}%"></i></span><span class="pv">${pc}%<small>${sets[p]}set${prevTotal?' <em class="df '+(sets[p]>prev[p]?'up':sets[p]<prev[p]?'dn':'eq')+'">'+(sets[p]>prev[p]?'+':sets[p]<prev[p]?'−':'±')+Math.abs(sets[p]-prev[p])+'</em>':''}</small></span></button>`}).join('');
+ }
+ const low=PART_LIST.filter(p=>sets[p]===0);
+ let t='';
+ if(total&&low.length)t='まだ記録のない部位：'+low.join('・')+'。';
+ if(unk)t+=(t?' ':'')+unk+'件は部位を判定できず集計に含めていません。';
+ if(!t&&total)t='全部位に今週の記録があります。';
+ if(!total)t='分析は記録した種目名（または選んだ部位）から自動集計します。';
+ if(total&&prevTotal)t+=(t?' ':'')+'右下の数字は先週との差（セット数）です。';
+ note.textContent=t;
+ renderPartAdvice(sets,total);
+}
+
+function addTraining0(){if(!val('exercise').trim())return alert('種目を入力してください');db.training.unshift({date:today(),name:val('exercise'),weight:val('setsWeight'),reps:val('reps'),sets:val('sets'),memo:val('trainMemo'),part:val('partSel'),gym:db.gym||''});set('partSel','');['exercise','setsWeight','reps','sets','trainMemo','exSearch'].forEach(x=>set(x,''));exTipsFor('');document.getElementById('exResults').innerHTML='';save()}
+function addMachine(){if(!val('gymName').trim()||!val('machineName').trim())return alert('ジム名とマシン名を入力してください');const g=val('gymName').trim(),n=val('machineName').trim();if(db.machines.some(m=>m.gym===g&&kana(m.name)===kana(n)))return alert('同じジムに同じマシンが登録済みです');db.machines.unshift({gym:g,name:n,memo:val('machineMemo').trim(),part:((exLoose(n)||[])[1]||'')});db.gym=g;set('machineName','');set('machineMemo','');save()}
+function addFood(){if(!val('foodName').trim())return alert('食べたものを入力してください');db.food.unshift({date:today(),meal:val('meal'),name:val('foodName'),cal:+val('calories')||0,p:+val('protein')||0,f:+val('fatFood')||0,c:+val('carbs')||0});['foodName','calories','protein','fatFood','carbs','foodSearch'].forEach(x=>set(x,''));foodSel=null;foodMul=1;save();foodSearchRun()}
+function addRecord(){db.records.unshift({date:today(),weight:val('recordWeight'),fat:val('recordFat'),waist:val('waist'),hip:val('hip'),memo:val('recordMemo')});save()}
+function addWater(n){db.water[today()]=(db.water[today()]||0)+n;save()}
+function sum(a,k){return a.filter(x=>x.date===today()).reduce((s,x)=>s+(+x[k]||0),0)}
+const ROW_KEY={trainingList:'training',foodList:'food',recordList:'records',machineList:'machines'};
+function rows(id,arr,fn){const el=document.getElementById(id),k=ROW_KEY[id];el.innerHTML=arr.length?arr.map((x,i)=>fn(x,i)+(k?'<div class="itemact"><button type="button" onclick="editItem(\''+k+'\','+i+')" aria-label="この記録を編集">編集</button><button type="button" class="del" onclick="delItem(\''+k+'\','+i+')" aria-label="この記録を削除">削除</button></div>':'')).join(''):'<div class="empty">まだ記録がありません。</div>'}
+function render(){try{gymRefresh()}catch(e){}
+ const p=db.profile;document.getElementById('heroName').textContent=p.name?p.name+'さんの BODY PROFILE':'BODY PROFILE';document.getElementById('goalText').textContent=p.goal+'を目指して、今日から記録';{const cw=currentWeight();document.getElementById('weightVal').textContent=cw!=null?r1(cw):'--';}document.getElementById('fatVal').textContent=p.fat||'--';document.getElementById('targetVal').textContent=p.target||'--';
+ const w=db.water[today()]||0;document.getElementById('waterVal').textContent=w+' ml';document.getElementById('waterBar').style.width=Math.min(100,w/2000*100)+'%';document.getElementById('workoutVal').textContent=db.training.some(x=>x.date===today())?'記録あり':'未記録';
+ document.getElementById('calTotal').textContent=sum(db.food,'cal');document.getElementById('pTotal').textContent=sum(db.food,'p')+'g';document.getElementById('fTotal').textContent=sum(db.food,'f')+'g';document.getElementById('cTotal').textContent=sum(db.food,'c')+'g';
+ rows('trainingList',db.training,x=>`<div class="item"><div><b>${esc(x.name)}</b><small>${x.date}${partsOf(x).length?' ・ '+partsOf(x).join('・'):''}${x.gym?' ・ '+esc(x.gym):''} ・ ${esc(x.memo||'')}</small></div><b>${x.weight||'-'}kg × ${x.reps||'-'}回 × ${x.sets||'-'}set</b></div>`);
+ rows('foodList',db.food,x=>`<div class="item"><div><b>${esc(x.meal)}：${esc(x.name)}</b><small>${x.date} ・ P ${x.p}g / F ${x.f}g / C ${x.c}g</small></div><b>${x.cal} kcal</b></div>`);
+ rows('recordList',db.records,x=>`<div class="item"><div><b>${x.date}</b><small>体脂肪 ${x.fat||'-'}% ・ 腰 ${x.waist||'-'}cm ・ ヒップ ${x.hip||'-'}cm</small><small>${esc(x.memo||'')}</small></div><b>${x.weight||'-'}kg</b></div>`);
+ rows('machineList',db.machines,x=>`<div class="item"><div><b>${esc(x.name)}</b><small>${esc(x.gym)}${x.part?' ・ '+esc(x.part):''}${x.memo?' ・ '+esc(x.memo):''}</small></div></div>`);
+ updateMacroTargets();updateProgression();renderBody();updateProgress();renderNutriRest();renderBackupBanner();renderProfiles();
+ if(document.getElementById('report'))report();
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function coach(){let t='今日も小さな積み重ねを大切に。トレーニング・食事・睡眠を記録して、自分の傾向を見つけましょう。';if(!db.training.some(x=>x.date===today()))t='今日はトレーニング記録がまだありません。予定に合わせて無理のない運動を。休養日なら、回復もトレーニングの一部です。';if((db.water[today()]||0)<500)t+=' 水分もこまめに補給しましょう。';document.getElementById('coachText').textContent=t}
+function exportData(){db.lastBackup=today();db.backupSnooze=null;persist();renderBackupBanner();const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ai-body-planner-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.profile||!Array.isArray(x.training))throw Error();db={...db,...x};migrate();fillProfileForm();save();alert('バックアップを読み込みました')}catch(err){alert('読み込めないファイルです')}};r.readAsText(f)}
+function clearData(){if(confirm('保存したすべてのデータを削除します。よろしいですか？')){localStorage.removeItem(KEY);db={profile:{gender:'男性',goal:'細マッチョ'},training:[],food:[],records:[],machines:[],water:{}};render()}}
+load();migrate();
+chipSetup('genderChips','gender');chipSetup('goalChips','goal');
+fillProfileForm();
+render();
+</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
+</body></html>

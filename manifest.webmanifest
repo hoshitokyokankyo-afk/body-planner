@@ -1,0 +1,17 @@
+{
+  "name": "AI BODY PLANNER",
+  "short_name": "BODY PLANNER",
+  "description": "筋トレ・食事・身体の記録を一つにまとめるボディマネジメントアプリ",
+  "lang": "ja",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef7ff",
+  "theme_color": "#eef7ff",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
