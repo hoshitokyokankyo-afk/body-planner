@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef7ff">
-<title>AI BODY PLANNER | MVP v1.31</title>
+<title>AI BODY PLANNER | MVP v1.32</title>
 <style>
 :root{--bg:#f2f8ff;--card:#fff;--ink:#24364b;--muted:#8293a7;--blue:#6daee8;--blue2:#dceeff;--mint:#dff5ed;--pink:#ffe8ef;--line:#e7eef6;--shadow:0 8px 28px #6d91b51a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
@@ -30,6 +30,7 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
 .rg{cursor:pointer}.rg path{fill:#eef4fc;stroke:#b4c8e2;stroke-width:.9;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill .25s}.rg:hover path{fill:#dbe8f8}.rg.hl path{fill:#4f9cf0;stroke:#3d86d8}
 .progress-card{margin-top:8px}.progress-card b{font-size:22px}.progress-card .ptext{display:block;margin-top:7px;line-height:1.6}
 @media(min-width:540px){body{padding:18px 0}.app{border-radius:28px;overflow:hidden;box-shadow:0 12px 50px #54799a22;min-height:calc(100vh - 36px)}nav{bottom:18px;border-radius:0 0 28px 28px}}
+.plhead b{font-size:17px;display:block}.plhead span{font-size:12px;color:#64778c}.plnote{font-size:12px;line-height:1.6;color:#64778c;margin:8px 0}.plstep{background:#f3f8fe;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px}.plstep small,.plitem small{display:block;font-size:12px;line-height:1.55;color:#64778c;margin-top:3px}.plitem{padding:14px 0;border-bottom:1px solid var(--line)}.pltop{display:flex;justify-content:space-between;gap:8px;font-size:15px}.pltop span{font-size:12px;color:#64778c;white-space:nowrap}.plmain{font-size:18px;font-weight:800;color:#2c6fc0;margin-top:4px}.plbtn{display:flex;gap:8px;margin-top:10px}.plbtn .btn{padding:11px 8px;flex:1;font-size:12px;white-space:nowrap}.plbtn .btn:first-child{flex:1.5}.plitem.done .pltop b,.plitem.done .plmain{color:#2e8a62}.plitem.done .plmain{font-size:14px}
 </style>
 <meta name="theme-color" content="#eef7ff">
 <meta name="theme-color" content="#eef7ff">
@@ -50,7 +51,7 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
 </head>
 <body>
 <div class="app">
-<header><div class="brand">AI BODY PLANNER<small>YOUR BODY, YOUR JOURNEY · MVP 1.31</small></div><div class="avatar">✦</div></header>
+<header><div class="brand">AI BODY PLANNER<small>YOUR BODY, YOUR JOURNEY · MVP 1.32</small></div><div class="avatar">✦</div></header>
 <main>
 <section id="home" class="screen active">
 <div id="wizBanner" style="display:none;margin:0 0 12px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(79,156,240,.15);border:1px solid #cfe1fa"><b>まず設定しましょう</b><div style="color:#5a7391;font-size:13px;margin:4px 0 10px">体重・ジムなどを、1ステップずつ入れていきます（約1分）。</div><button class="btn full" onclick="wizOpen()">ステップで設定する</button></div>
@@ -108,6 +109,11 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
 </section>
 <section id="training" class="screen">
 <div class="section-head"><h2>トレーニング</h2><button class="back" onclick="show('home')">戻る</button></div>
+<div class="card" id="planCard"><div class="card-title">今日のおすすめメニュー <span class="sub">記録と条件から自動で作成</span></div>
+ <div id="generatedPlan"></div>
+ <button type="button" class="btn light full" style="margin-top:12px" onclick="planAnother()">別の案を見る</button>
+ <details style="margin-top:12px" id="planDet"><summary style="font-size:13px;font-weight:700;color:#4d8fc7;cursor:pointer;padding:8px 0">条件を変える（場所・時間・調子など）</summary><div id="planOpts"></div></details>
+ </div>
 <div class="card" id="timerCard"><div class="card-title">セット間タイマー <span class="sub">休憩の目安</span></div>
  <div id="timerDisp" role="timer" aria-live="off" style="text-align:center;font-size:44px;font-weight:800;letter-spacing:1px;color:#2c6fc0;padding:4px 0">1:30</div>
  <div id="timerBar" style="height:8px;border-radius:5px;background:#e6eefa;overflow:hidden;margin:2px 0 12px"><i style="display:block;height:100%;width:0;background:#4f9cf0;border-radius:5px"></i></div>
@@ -139,12 +145,7 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
 <div class="card" id="progCard"><div class="card-title">プログラム <span class="sub">決まった流れで進める</span></div>
  <div class="field"><label>プログラムを選ぶ</label><select id="progSel" onchange="progChoose(this.value)"></select></div>
  <div id="progToday" class="notice">プログラムを選ぶと、今日やる内容が順番に出ます。</div></div>
-<div class="card"><div class="card-title">今日のおすすめメニュー <span class="sub">プロフィールに合わせた簡易プラン</span></div>
- <div class="field"><label>今日の重点部位</label><select id="focusMuscle" onchange="workoutManual=true"><option value="全身">全身</option><option value="胸">胸</option><option value="背中">背中</option><option value="脚">脚</option><option value="肩・腕">肩・腕</option></select></div>
- <button class="btn light full" onclick="generateWorkout()">今日のメニューを作成</button>
- <div id="generatedPlan" class="notice" style="margin-top:12px">重点部位を選んでメニューを作成できます。</div>
- </div>
- <div class="card"><div class="card-title">次回の負荷目安</div><div class="field"><label>重量の提案方式</label><select id="progMode" onchange="setProgMode(this.value)"><option value="dp">回数が上限に届いたら重量アップ（8〜12回）</option><option value="55">5×5（5回×5セットできたら重量アップ）</option></select></div><div id="progressionHint" class="notice">トレーニングを記録すると、同じ種目の前回実績から次回の目安を表示します。</div></div>
+<div class="card"><div class="card-title">次回の負荷目安</div><div class="field"><label>重量の提案方式</label><select id="progMode" onchange="setProgMode(this.value)"><option value="dp">回数が上限に届いたら重量アップ（8〜12回）</option><option value="55">5×5（5回×5セットできたら重量アップ）</option></select></div><div id="progressionHint" class="notice">トレーニングを記録すると、同じ種目の前回実績から次回の目安を表示します。</div></div>
  <div class="card"><div class="card-title">クイックメニュー <span class="sub">種目を選んで入力欄へ</span></div>
  <div class="chips">
  <button class="chip" onclick="quickExercise('チェストプレス')">チェストプレス</button>
@@ -214,7 +215,7 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
  <div class="row" style="margin-top:10px"><button class="btn full" onclick="addProfile()">プロフィールを追加</button><button class="btn light full" onclick="renameProfile()">名前を変更</button></div>
  <p class="notice" style="margin-top:8px">プロフィールごとに記録は完全に分かれます。バックアップの書き出し・読み込み・データ削除は、いま使っているプロフィールだけが対象です。</p></div>
 <div class="card" id="backupInfoCard"><div class="card-title">バックアップ <span class="sub">データは端末内にのみ保存されます</span></div><p id="lastBackupInfo" class="notice"></p></div>
-<div class="card" id="versionInfo"><div class="card-title">バージョン情報 <span class="sub">MVP 1.31</span></div><p class="notice"><b>v1.31 の変更点</b><br>・マシン登録に「一覧の貼り付け」を追加。通っている店舗のホームページのマシン一覧をコピーして貼ると、まとめて登録されます（部位は自動推定。違えば編集できます）<br>・エニタイム・JOYFITなど、チェーン共通の一覧がないジム向けです<br><br><b>v1.30 の変更点</b><br>・「チョコザップ」と入力して一括登録すると、チョコザップ公式サイトに載っているマシン10種を登録します（店舗により異なります）<br>・エニタイムは公式がメーカー名のみ、JOYFITは店舗ごとの情報のため、標準15種です<br><br><b>v1.29 の変更点</b><br>・トレーニング画面に「AIに相談（実験）」を追加。端末の中で小さなAIが動き、入力内容は外に送られません（初回にモデルのダウンロード。iOS 26以降のSafariが必要）<br>・プロフィール・ジムのマシン・部位の回復度・直近の記録をAIに渡して、メニューを相談できます<br>・動かない端末では案内だけが出て、他の機能には影響しません。回答は一般的な目安です<br><br><b>v1.28 の変更点</b><br>・種目を選ぶと出る「次回の目安」の下に、「目安を入力」「前回と同じ」ボタンを追加（重量・回数・セットがワンタップで入ります）<br>・プログラムを2種追加（お尻・脚を重点的に／肩・腕を伸ばす）<br><br><b>v1.27 の変更点</b><br>・プログラム集を追加（初心者全身／5×5／上下分割／押す・引く・脚／マシン中心／自宅自重）。順番に今日の内容が出ます<br>・部位ごとの回復度をレポートに表示（最後のトレーニングからの経過日数による目安）<br>・今日のメニューの自動作成は、回復済みの部位を優先します<br>・どれも一般的な目安です。体調や痛みを優先してください<br><br><b>v1.26 の変更点</b><br>・はじめての設定をステップ式に（モデル→体重→運動ペース→ジム→完了の5ステップ）<br>・初めて開いたときに自動で出ます。あとでもホームの案内とプロフィール画面の「ステップで設定する」から開けます<br>・すでに記録のある方には自動では出ません<br><br><b>v1.25 の変更点</b><br>・前回の記録から、次回の重量・回数・セット数を自動で提案します（種目を選ぶとコツの下に表示）<br>・方式は2種類：回数が上限（12回）に届いたら重量アップ／5×5<br>・今日のメニューにも、前回→次の目安を表示<br>・提案は一般的な目安です。体調やフォームを優先してください<br><br><b>v1.24 の変更点</b><br>・ジム名の入力欄に、主なチェーンジム名の候補を表示<br>・「コナミスポーツクラブ」は、コナミ公式サイトの「主なマシン」16種を一括登録できます（店舗により導入機種は異なります）<br>・他のチェーンは、公式サイトでマシン一覧を確認できていないため標準15種です。各店舗のマシンの自動取得はできません<br><br><b>v1.23 の変更点</b><br>・食事メニューも、食事画面を開くと自動で表示されます<br>・今日のトレーニングメニューは、運動画面を開くと、今週の負荷が少ない部位で自動作成されます。ジムを選んでいると、そのジムの登録マシンから組みます（前回の重量つき）<br>・ジム名だけ入れて「標準マシン15種を一括登録」で、よくあるマシンをまとめて登録できます（ない機種は削除）<br>・実在のジムのマシン情報は取り込めません。標準マシンは一般的な例です<br><br><b>v1.22 の変更点</b><br>・種目ごとの自己ベスト一覧を追加（最大重量・日付・推定1RMの目安）<br>・記録したとき、自己ベストを更新するとお知らせが出ます<br>・種目の推移グラフの下にも自己ベストを表示<br>・推定1RMは目安式で、実際の限界重量とは異なります<br><br><b>v1.21 の変更点</b><br>・トレーニング記録に「ジム」欄。登録したジム名を選ぶと、そのジムのマシンが出ます<br>・マシンをタップすると種目と部位が入ります。種目を選ぶとそのジムのマシンと前回の重量・回数が出ます<br>・マシン登録にメモ（シート位置など）と部位を追加<br>・ジム・マシンの情報は自分で最初に1回登録する方式です（ジム施設データとの連携はありません）<br><br><b>v1.20 の変更点</b><br>・トレーニング記録に種目検索（41種目。選ぶと部位も自動で入る）<br>・種目ごとのフォームのコツと注意を表示（一般的な目安。専門家の指導の代わりではありません）<br><br><b>v1.19 の変更点</b><br>・食事の記録に食品検索（日本の食品106件。ごはん・肉・魚・卵・大豆・野菜・果物・外食・飲み物など。量の倍率つき）<br>・最近の食事から、ワンタップで再入力<br>・栄養値は手作業でまとめた概算で、食品成分表の全件データではありません<br><br><b>v1.18 の変更点</b><br>・複数プロフィール（家族用）。データ管理で追加・切り替え・名前変更・削除（最大6件。記録は完全に別管理）<br><br><b>v1.17 の変更点</b><br>・トレーニング・食事・身体記録・マシンの各一覧に「編集」「削除」を追加（誤入力を直せます）<br><br><b>v1.16 の変更点</b><br>・バックアップのリマインド（記録があり、7日以上書き出していないとホームに表示。「あとで」で3日間非表示）<br>・設定に前回のバックアップ日を表示<br><br><b>v1.15 の変更点</b><br>・トレーニング画面にセット間タイマー（60秒・90秒・2分・3分、一時停止・リセット、終了時に音と振動）<br><br><b>v1.14 の変更点</b><br>・食事画面の「今日の栄養合計」に、1日の目安に対する残りカロリー・たんぱく質を表示<br><br><b>v1.13 の変更点</b><br>・メニュー提案に「残りの食事」ボタン（「今日の残りで提案」）（今日記録した食事の分を引き、未記録の食事だけ提案）<br>・食事グラフの目安の文字が棒と重なる問題を修正<br><br><b>v1.12 の変更点</b><br>・レポートに水分の週間グラフ（目安2000ml。届いた日は緑）<br><br><b>v1.11 の変更点</b><br>・レポートに体脂肪の推移グラフ<br>・食事の週間集計（日別カロリー、平均、PFCバランス）<br>・日付が日本時間の0〜9時に前日になる不具合を修正（v1.2から存在）<br><br><b>v1.10 の変更点</b><br>・レポートに種目ごとの重量の伸びグラフ（日別の最大重量。2日以上の記録がある種目）<br><br><b>v1.9 の変更点</b><br>・メニュー提案で食べない食材（卵・大豆・魚・豚・鶏・乳製品など）を除外可能。候補も追加<br><br><b>v1.8 の変更点</b><br>・食事画面に1日の食事メニュー提案（目標カロリー・たんぱく質に合わせたルールベース。別の案・ワンタップ記録つき）<br><br><b>v1.7 の変更点</b><br>・部位ごとに最終トレーニング日（何日前）を表示<br>・レポートに体重の推移グラフ（目標体重の線つき）<br><br><b>v1.6 の変更点</b><br>・部位別分析に先週との差（セット数）を表示<br>・今週セット数が少ない部位のおすすめ種目を提案（ルールベース）<br><br><b>v1.5 の変更点</b><br>・人体モデルに今週の負荷を色で表示（「今週の負荷」ボタン。濃いほど今週のセット数が多い）<br><br><b>v1.4 の変更点</b><br>・部位別トレーニング分析（レポート画面。今週のセット数を部位ごとに集計）<br>・トレーニング記録に「部位」を追加（未選択なら種目名から自動判定）<br>・分析の目安は週10セット＝100%（ルールベース。医学的な推奨量ではありません）<br><br><b>v1.3 の変更点</b><br>・男女別の正面・背面専用ボディモデル（SVG）<br>・部位タップ／ボタンでのハイライト（胸・背中・肩・腕・腹部・腰・お尻・太もも・ふくらはぎ）<br>・開始時・現在・目標体重による目標達成進捗率（減量・増量対応）<br>・バージョン表記の更新。既存の記録データはそのまま引き継がれます</p><p class="notice"><b>未実装・外部連携なし</b><br>食事写真のAI認識／現在地ジム検索／マシン画像認識／外部AI接続／Apple Watch・HealthKit／BODY SCANの本格分析／フォームチェック／睡眠・回復管理／冷蔵庫連動／未来の身体シミュレーション／家族共有／クラウド同期・アカウント・課金</p></div>
+<div class="card" id="versionInfo"><div class="card-title">バージョン情報 <span class="sub">MVP 1.32</span></div><p class="notice"><b>v1.32 の変更点</b><br>・「今日のおすすめメニュー」を作り直しました。目標・時間・場所・経験・調子・痛みのある部位・部位の回復・今週のセット数・前回の記録から、種目、重さ、回数、セット、休憩を決めます<br>・その日のメニューは固定され、記録すると「済み」になります。種目ごとの「変更」、全体の「別の案」もできます<br>・自宅向けの自重種目を7つ追加<br><br><b>v1.31 の変更点</b><br>・マシン登録に「一覧の貼り付け」を追加。通っている店舗のホームページのマシン一覧をコピーして貼ると、まとめて登録されます（部位は自動推定。違えば編集できます）<br>・エニタイム・JOYFITなど、チェーン共通の一覧がないジム向けです<br><br><b>v1.30 の変更点</b><br>・「チョコザップ」と入力して一括登録すると、チョコザップ公式サイトに載っているマシン10種を登録します（店舗により異なります）<br>・エニタイムは公式がメーカー名のみ、JOYFITは店舗ごとの情報のため、標準15種です<br><br><b>v1.29 の変更点</b><br>・トレーニング画面に「AIに相談（実験）」を追加。端末の中で小さなAIが動き、入力内容は外に送られません（初回にモデルのダウンロード。iOS 26以降のSafariが必要）<br>・プロフィール・ジムのマシン・部位の回復度・直近の記録をAIに渡して、メニューを相談できます<br>・動かない端末では案内だけが出て、他の機能には影響しません。回答は一般的な目安です<br><br><b>v1.28 の変更点</b><br>・種目を選ぶと出る「次回の目安」の下に、「目安を入力」「前回と同じ」ボタンを追加（重量・回数・セットがワンタップで入ります）<br>・プログラムを2種追加（お尻・脚を重点的に／肩・腕を伸ばす）<br><br><b>v1.27 の変更点</b><br>・プログラム集を追加（初心者全身／5×5／上下分割／押す・引く・脚／マシン中心／自宅自重）。順番に今日の内容が出ます<br>・部位ごとの回復度をレポートに表示（最後のトレーニングからの経過日数による目安）<br>・今日のメニューの自動作成は、回復済みの部位を優先します<br>・どれも一般的な目安です。体調や痛みを優先してください<br><br><b>v1.26 の変更点</b><br>・はじめての設定をステップ式に（モデル→体重→運動ペース→ジム→完了の5ステップ）<br>・初めて開いたときに自動で出ます。あとでもホームの案内とプロフィール画面の「ステップで設定する」から開けます<br>・すでに記録のある方には自動では出ません<br><br><b>v1.25 の変更点</b><br>・前回の記録から、次回の重量・回数・セット数を自動で提案します（種目を選ぶとコツの下に表示）<br>・方式は2種類：回数が上限（12回）に届いたら重量アップ／5×5<br>・今日のメニューにも、前回→次の目安を表示<br>・提案は一般的な目安です。体調やフォームを優先してください<br><br><b>v1.24 の変更点</b><br>・ジム名の入力欄に、主なチェーンジム名の候補を表示<br>・「コナミスポーツクラブ」は、コナミ公式サイトの「主なマシン」16種を一括登録できます（店舗により導入機種は異なります）<br>・他のチェーンは、公式サイトでマシン一覧を確認できていないため標準15種です。各店舗のマシンの自動取得はできません<br><br><b>v1.23 の変更点</b><br>・食事メニューも、食事画面を開くと自動で表示されます<br>・今日のトレーニングメニューは、運動画面を開くと、今週の負荷が少ない部位で自動作成されます。ジムを選んでいると、そのジムの登録マシンから組みます（前回の重量つき）<br>・ジム名だけ入れて「標準マシン15種を一括登録」で、よくあるマシンをまとめて登録できます（ない機種は削除）<br>・実在のジムのマシン情報は取り込めません。標準マシンは一般的な例です<br><br><b>v1.22 の変更点</b><br>・種目ごとの自己ベスト一覧を追加（最大重量・日付・推定1RMの目安）<br>・記録したとき、自己ベストを更新するとお知らせが出ます<br>・種目の推移グラフの下にも自己ベストを表示<br>・推定1RMは目安式で、実際の限界重量とは異なります<br><br><b>v1.21 の変更点</b><br>・トレーニング記録に「ジム」欄。登録したジム名を選ぶと、そのジムのマシンが出ます<br>・マシンをタップすると種目と部位が入ります。種目を選ぶとそのジムのマシンと前回の重量・回数が出ます<br>・マシン登録にメモ（シート位置など）と部位を追加<br>・ジム・マシンの情報は自分で最初に1回登録する方式です（ジム施設データとの連携はありません）<br><br><b>v1.20 の変更点</b><br>・トレーニング記録に種目検索（41種目。選ぶと部位も自動で入る）<br>・種目ごとのフォームのコツと注意を表示（一般的な目安。専門家の指導の代わりではありません）<br><br><b>v1.19 の変更点</b><br>・食事の記録に食品検索（日本の食品106件。ごはん・肉・魚・卵・大豆・野菜・果物・外食・飲み物など。量の倍率つき）<br>・最近の食事から、ワンタップで再入力<br>・栄養値は手作業でまとめた概算で、食品成分表の全件データではありません<br><br><b>v1.18 の変更点</b><br>・複数プロフィール（家族用）。データ管理で追加・切り替え・名前変更・削除（最大6件。記録は完全に別管理）<br><br><b>v1.17 の変更点</b><br>・トレーニング・食事・身体記録・マシンの各一覧に「編集」「削除」を追加（誤入力を直せます）<br><br><b>v1.16 の変更点</b><br>・バックアップのリマインド（記録があり、7日以上書き出していないとホームに表示。「あとで」で3日間非表示）<br>・設定に前回のバックアップ日を表示<br><br><b>v1.15 の変更点</b><br>・トレーニング画面にセット間タイマー（60秒・90秒・2分・3分、一時停止・リセット、終了時に音と振動）<br><br><b>v1.14 の変更点</b><br>・食事画面の「今日の栄養合計」に、1日の目安に対する残りカロリー・たんぱく質を表示<br><br><b>v1.13 の変更点</b><br>・メニュー提案に「残りの食事」ボタン（「今日の残りで提案」）（今日記録した食事の分を引き、未記録の食事だけ提案）<br>・食事グラフの目安の文字が棒と重なる問題を修正<br><br><b>v1.12 の変更点</b><br>・レポートに水分の週間グラフ（目安2000ml。届いた日は緑）<br><br><b>v1.11 の変更点</b><br>・レポートに体脂肪の推移グラフ<br>・食事の週間集計（日別カロリー、平均、PFCバランス）<br>・日付が日本時間の0〜9時に前日になる不具合を修正（v1.2から存在）<br><br><b>v1.10 の変更点</b><br>・レポートに種目ごとの重量の伸びグラフ（日別の最大重量。2日以上の記録がある種目）<br><br><b>v1.9 の変更点</b><br>・メニュー提案で食べない食材（卵・大豆・魚・豚・鶏・乳製品など）を除外可能。候補も追加<br><br><b>v1.8 の変更点</b><br>・食事画面に1日の食事メニュー提案（目標カロリー・たんぱく質に合わせたルールベース。別の案・ワンタップ記録つき）<br><br><b>v1.7 の変更点</b><br>・部位ごとに最終トレーニング日（何日前）を表示<br>・レポートに体重の推移グラフ（目標体重の線つき）<br><br><b>v1.6 の変更点</b><br>・部位別分析に先週との差（セット数）を表示<br>・今週セット数が少ない部位のおすすめ種目を提案（ルールベース）<br><br><b>v1.5 の変更点</b><br>・人体モデルに今週の負荷を色で表示（「今週の負荷」ボタン。濃いほど今週のセット数が多い）<br><br><b>v1.4 の変更点</b><br>・部位別トレーニング分析（レポート画面。今週のセット数を部位ごとに集計）<br>・トレーニング記録に「部位」を追加（未選択なら種目名から自動判定）<br>・分析の目安は週10セット＝100%（ルールベース。医学的な推奨量ではありません）<br><br><b>v1.3 の変更点</b><br>・男女別の正面・背面専用ボディモデル（SVG）<br>・部位タップ／ボタンでのハイライト（胸・背中・肩・腕・腹部・腰・お尻・太もも・ふくらはぎ）<br>・開始時・現在・目標体重による目標達成進捗率（減量・増量対応）<br>・バージョン表記の更新。既存の記録データはそのまま引き継がれます</p><p class="notice"><b>未実装・外部連携なし</b><br>食事写真のAI認識／現在地ジム検索／マシン画像認識／外部AI接続／Apple Watch・HealthKit／BODY SCANの本格分析／フォームチェック／睡眠・回復管理／冷蔵庫連動／未来の身体シミュレーション／家族共有／クラウド同期・アカウント・課金</p></div>
 </section>
 </main>
 <nav>
@@ -429,7 +430,7 @@ function migrate(){
  if(!Array.isArray(p.goalHistory)){p.goalHistory=[];ch=true}
  if(p.startWeight==null||p.startWeight===''){const w=num(p.weight);if(w!=null){p.startWeight=w;p.startDate=null;p.startWeightMigrated=true;ch=true}}
  else if(typeof p.startWeight!=='number'){p.startWeight=num(p.startWeight);ch=true}
- if(db.appVersion!=='1.31'){db.appVersion='1.31';ch=true}
+ if(db.appVersion!=='1.32'){db.appVersion='1.32';ch=true}
  if(ch&&loadedOk)persist();
 }
 function fillProfileForm(){['name','height','weight','fat','target','startWeight','frequency','duration'].forEach(k=>{if(db.profile[k]!=null)set(k,db.profile[k])});
@@ -1042,7 +1043,7 @@ function bulkMachines(g){
 
 /* ===== v1.25: 重量・回数の自動提案 ===== */
 const rw=x=>Math.round(x*2)/2;
-function progSug(name){
+function progSug0(name){
  const l=db.training.filter(x=>sameEx(x.name,name)&&+x.weight>0);
  if(!l.length)return null;
  const dates=[...new Set(l.map(x=>x.date||''))].sort().reverse();
@@ -1228,6 +1229,254 @@ function autoFocus(){
  return best;
 }
 
+/* ===== v1.32: 自動メニュー（細かいルール版・端末内処理） ===== */
+EX_DB.push(
+ ['ニープッシュアップ','胸','自重','膝をついて、頭から膝まで一直線のまま胸を下ろす','腰を反らさない。手は肩幅より少し広く','膝つき腕立て'],
+ ['パイクプッシュアップ','肩','自重','お尻を高く上げ、頭を手の間に下ろす','肩に痛みがあるときは行わない','自宅 肩'],
+ ['リバースプッシュアップ','腕','自重','動かない椅子に手をつき、肘を後ろに曲げて体を下ろす','深く下ろしすぎない。肩に痛みがあれば中止','二の腕 椅子'],
+ ['リバーススノーエンジェル','背中','自重','うつ伏せで胸を軽く浮かせ、腕を腰から頭の方へ大きく回す','首を反らさない。勢いをつけない','自宅 背中'],
+ ['バードドッグ','腰','自重','四つんばいで、対角の手と脚をまっすぐ伸ばして止める','腰を反らさない。体をひねらない','体幹'],
+ ['デッドバグ','腹部','自重','あお向けで腰を床につけたまま、対角の手脚をゆっくり伸ばす','腰が床から浮かない範囲で','体幹 腹筋'],
+ ['サイドプランク','腹部','自重','横向きで、頭から足まで一直線を保つ','腰を落とさない。きついときは膝をつく','体幹 わき腹']
+);
+/* 種目: [動きの型, 使う器具(M=マシン C=ケーブル B=バーベル D=ダンベル W=自重 P=懸垂バー等), 必要な経験(1〜3), 追加の注意部位, 記録の単位] */
+const PX={
+ 'チェストプレス':['hpush','M',1],'ベンチプレス':['hpush','B',2],'ベンチプレス（スミスマシン）':['hpush','M',2],'ダンベルプレス':['hpush','D',1],
+ 'インクラインプレス':['incline','DM',2],'ペックフライ':['fly','M',1],'ダンベルフライ':['fly','D',2],'ケーブルフライ':['fly','C',2],
+ 'プッシュアップ':['hpush','W',2],'ニープッシュアップ':['hpush','W',1],'ディップス':['hpush','P',3],
+ 'ラットプルダウン':['vpull','M',1],'懸垂':['vpull','P',3],'シーテッドロウ':['hpull','M',1],'ワンハンドロウ':['hpull','D',1,'腰','side'],'リバーススノーエンジェル':['prone','W',1],
+ 'デッドリフト':['hinge','B',3,'腰'],'バックエクステンション':['lowback','MW',1],'グッドモーニング':['lowback','B',3],'バードドッグ':['lowback','W',1,'','side'],
+ 'ショルダープレス':['vpush','DM',1],'パイクプッシュアップ':['vpush','W',2],'サイドレイズ':['lat','D',1],'フロントレイズ':['lat','D',2],'フェイスプル':['rear','C',1],'リアレイズ':['rear','DM',1],'アップライトロウ':['lat','BD',3],
+ 'アームカール':['curl','DB',1],'ハンマーカール':['curl','D',1],'トライセップスプレスダウン':['tri','C',1],'フレンチプレス':['tri','D',2,'肩'],'リバースプッシュアップ':['tri','W',1,'肩'],
+ 'クランチ':['absflex','W',1],'アブドミナル':['absflex','M',1],'ケーブルクランチ':['absflex','C',2],'レッグレイズ':['absflex','W',2],
+ 'プランク':['absstab','W',1,'腰','sec'],'サイドプランク':['absstab','W',2,'肩 腰','sec2'],'デッドバグ':['absstab','W',1,'','side'],
+ 'スクワット':['squat','WB',1,'腰'],'レッグプレス':['squat','M',1,'腰'],'ランジ':['lunge','WD',1,'','side'],'ブルガリアンスクワット':['lunge','DW',2,'','side'],
+ 'レッグエクステンション':['quad','M',1],'レッグカール':['ham','M',1],'ヒップスラスト':['hinge','WB',1,'腰'],'ヒップアブダクション':['glute','M',1],'カーフレイズ':['calf','MW',1]
+};
+const PX_RISK={hpush:'肩 手首・肘',incline:'肩 手首・肘',fly:'肩',vpush:'肩 手首・肘',lat:'肩',rear:'肩',vpull:'肩',hpull:'手首・肘',prone:'肩 腰',curl:'手首・肘',tri:'手首・肘',squat:'膝',lunge:'膝',quad:'膝',ham:'膝',hinge:'',lowback:'腰',glute:'',calf:'',absflex:'腰',absstab:''};
+const PX_BIG=['hpush','incline','vpull','hpull','vpush','squat','lunge','hinge'],PX_CORE=['absflex','absstab','lowback'];
+/* 登録マシンの名前から動きの型を推定（上から順に判定） */
+const PX_NAME=[[/アブダク|アウターサイ|マルチヒップ|グルート/,'glute'],[/アダク|インナーサイ/,'add'],[/レッグカール|ハムストリング/,'ham'],[/レッグエクステンション/,'quad'],[/レッグプレス|スクワット/,'squat'],[/カーフ/,'calf'],[/ローワーバック|バックエクステンション/,'lowback'],[/アブ|クランチ|トーソ|腹筋/,'absflex'],[/インクライン/,'incline'],[/ペク|ペック|フライ/,'fly'],[/リア|フェイスプル/,'rear'],[/チェスト|ベンチプレス/,'hpush'],[/ラット|プルダウン|チンニング|懸垂/,'vpull'],[/ロウ|ローイング|ローロー|シーテッドロー/,'hpull'],[/ショルダー|オーバーヘッド/,'vpush'],[/ラテラル|サイドレイズ/,'lat'],[/カール|バイセップ/,'curl'],[/トライセ|プレスダウン|アームエクステンション|ディップ/,'tri']];
+const PX_PART={'胸':'hpush','背中':'hpull','肩':'vpush','腕':'curl','腹部':'absflex','腰':'lowback','お尻':'glute','太もも':'quad','ふくらはぎ':'calf'};
+const PLAN_SLOTS={
+ '全身':[['squat','lunge','quad'],['hpush','incline','fly'],['vpull','hpull','prone'],['ham','hinge','glute'],['vpush','lat'],['absstab','absflex'],['hpull','vpull'],['calf'],['curl'],['tri']],
+ '胸':[['hpush','fly'],['incline','hpush'],['fly','hpush'],['tri'],['hpush','fly'],['absflex','absstab']],
+ '背中':[['vpull','hpull','prone'],['hpull','vpull','prone'],['lowback'],['rear'],['curl'],['vpull','hpull'],['absstab']],
+ '脚':[['squat','lunge','quad'],['ham','hinge'],['hinge','lunge','glute'],['quad','lunge'],['glute','add'],['calf'],['absstab','absflex']],
+ '肩・腕':[['vpush','lat'],['lat','rear'],['curl'],['tri'],['rear'],['curl'],['tri']],
+ 'お腹・腰':[['absflex','absstab'],['absstab','absflex'],['lowback'],['absflex'],['absstab'],['lowback']]
+};
+const PLAN_MAIN={'胸':['胸'],'背中':['背中'],'脚':['太もも','お尻','ふくらはぎ'],'肩・腕':['肩','腕'],'お腹・腰':['腹部','腰'],'全身':[]};
+/* 目標ごとの [セット, 最少回数, 最多回数, 休憩秒]：大きい種目／小さい種目 */
+const PLAN_GOAL={'スリム':[[3,10,15,60],[3,12,15,45]],'細マッチョ':[[3,8,12,90],[3,10,15,60]],'筋肉質':[[4,6,10,120],[3,10,12,75]],'アスリート':[[4,5,8,150],[3,8,12,75]],'健康維持':[[2,10,15,60],[2,12,15,45]]};
+const PLAN_PLACE={machine:'ジム（マシン中心）',free:'ジム（ダンベル・バーベルも使う）',db:'自宅（ダンベルあり）',home:'自宅（器具なし）'};
+const PLAN_LV={1:'はじめて',2:'慣れてきた',3:'1年以上'};
+const PLAN_PAIN=['肩','腰','膝','手首・肘'];
+let planCond='普通',planFocus='auto',planMins='',planMsg='',planAvoid=[];
+
+function planOpt(){
+ const o=(db.planOpt&&typeof db.planOpt==='object')?db.planOpt:{};
+ return {place:PLAN_PLACE[o.place]?o.place:'machine',level:PLAN_LV[o.level]?+o.level:1,pain:Array.isArray(o.pain)?o.pain.filter(x=>PLAN_PAIN.includes(x)):[]};
+}
+function planSetOpt(k,v){const o=planOpt();o[k]=v;db.planOpt=o;planRemake()}
+function planPain(p){const o=planOpt();planSetOpt('pain',o.pain.includes(p)?o.pain.filter(x=>x!==p):o.pain.concat(p))}
+function planMeta(name,part){
+ const e=exLoose(name),x=e&&PX[e[0]];
+ if(x&&(!part||part===e[1]))return {type:x[0],eq:x[1],lv:x[2],risk:x[3]||'',unit:x[4]||'',part:e[1]};
+ const r=PX_NAME.find(a=>a[0].test(name)),type=r?r[1]:PX_PART[part];
+ return type?{type,eq:'M',lv:1,risk:'',unit:'',part:part||(e?e[1]:'')}:null;
+}
+/* 使える種目の一覧 */
+function planPool(o){
+ const g=db.gym||'',ms=(o.place==='machine'||o.place==='free')&&g?gymMachines(g):[],out=[];
+ ms.forEach(m=>{
+  if(PASTE_SKIP.test(m.name))return;
+  const part=m.part||(partsOf({name:m.name})[0]||''),t=planMeta(m.name,part);
+  if(!t||!t.part||out.some(x=>x.name===m.name))return;
+  out.push({name:m.name,...t,eq:'M',lv:1,reg:true,memo:m.memo||''});
+ });
+ const reg=out.length>0,ok={machine:reg?'W':'MCW',free:reg?'BDPW':'MCBDPW',db:'DW',home:'W'}[o.place];
+ EX_DB.forEach(e=>{
+  const x=PX[e[0]];if(!x)return;
+  const eq=[...x[1]].filter(c=>ok.includes(c)).join('');
+  if(!eq||out.some(y=>sameEx(y.name,e[0])))return;
+  out.push({name:e[0],type:x[0],eq,lv:x[2],risk:x[3]||'',unit:x[4]||'',part:e[1]});
+ });
+ return out.filter(x=>x.lv<=o.level&&!o.pain.some(p=>((PX_RISK[x.type]||'')+' '+(x.risk||'')).split(' ').includes(p)));
+}
+function planWeekSets(){
+ const st=weekStart(),s={};PART_LIST.forEach(p=>s[p]=0);
+ db.training.filter(x=>x.date>=st).forEach(x=>partsOf(x).forEach(p=>{s[p]+=Math.max(0,+x.sets||0)||1}));return s;
+}
+/* 重点部位を決める。戻り値: {f:部位, why:理由, rest:休養がよいか} */
+function planPickFocus(o,pool){
+ const rec=recDays(),fresh=p=>rec[p]==null||rec[p]>=2,fq=parseInt(String(db.profile.frequency||'週3回').replace(/\D/g,''),10)||3;
+ const big=['胸','背中','肩','太もも','お尻'],okBig=big.filter(fresh);
+ if(!db.training.length)return {f:'全身',why:'まだ記録がないので、全身をひととおり動かすメニューにしました。'};
+ if(okBig.length===big.length&&(fq<=2||(fq===3&&o.level===1)))return {f:'全身',why:'週'+fq+'回なら、1回で全身を動かす組み方が続けやすいためです。'};
+ const wk=planWeekSets(),gs=[['胸',['胸']],['背中',['背中']],['脚',['太もも','お尻']],['肩・腕',['肩','腕']]].filter(g=>g[1].every(fresh));
+ const can=gs.filter(g=>pool.some(x=>g[1].includes(x.part)));if(gs.length&&!can.length)return {f:'全身',why:'条件に合う種目を、回復している部位から広く選びました。'};
+ gs.splice(0,gs.length,...can);
+ if(!gs.length)return {f:'お腹・腰',rest:true,why:'大きな部位がどれも2日以内に使われています。今日は休むのがおすすめです。動きたい場合は、お腹まわりを軽めに。'};
+ const old=g=>Math.min(...g[1].map(p=>rec[p]==null?99:rec[p])),av=g=>g[1].reduce((a,p)=>a+wk[p],0)/g[1].length;
+ gs.sort((a,b)=>av(a)-av(b)||old(b)-old(a));const g=gs[0],d=old(g);
+ return {f:g[0],why:'回復済みの部位のうち、今週のセット数が一番少ないためです（'+(d===99?'記録なし':'前回から'+d+'日')+'）。'};
+}
+/* 前回の記録から、今日の重さと回数を決める */
+function planLoad(x,lo,hi,o,cond){
+ const bw=/^[WP]+$/.test(x.eq);
+ if(x.unit.startsWith('sec')){const s=o.level===1?20:o.level===2?30:45;return {txt:(x.unit==='sec2'?'左右それぞれ ':'')+s+'秒キープ',sec:s,why:'余裕が出たら5〜10秒のばします'}}
+ const l=db.training.filter(t=>t.date&&sameEx(t.name,x.name)&&(bw?!(+t.weight>0):+t.weight>0)&&+t.reps>0);
+ const side=x.unit==='side'?'（左右それぞれ）':'';
+ if(!l.length)return bw?{reps:lo,txt:lo+'〜'+hi+'回'+side,why:'きれいな動きでできる回数まで。'+lo+'回できなくても大丈夫です'}:{reps:lo,txt:lo+'〜'+hi+'回'+side,why:'初めての記録です。'+hi+'回やって、あと2〜3回できそうな重さを探してください'};
+ const ds=[...new Set(l.map(t=>t.date))].sort().reverse(),sess=d=>{const y=l.filter(t=>t.date===d),w=Math.max(...y.map(t=>+t.weight||0));return {w,r:Math.max(...y.filter(t=>(+t.weight||0)===w).map(t=>+t.reps))}};
+ const c=sess(ds[0]),gap=daysBetween(ds[0],today()),prev='前回 '+(bw?'':c.w+'kg × ')+c.r+'回';
+ if(bw){
+  let r=c.r>=hi?hi:Math.max(Math.min(c.r+1,hi),Math.min(lo,c.r+1)),why=c.r>=hi?prev+'。上限に届いたので、3秒かけてゆっくり下ろして負荷を上げます':prev+'。1回増やします';
+  if(gap>21){r=Math.max(1,Math.min(c.r,hi)-2);why=prev+'。'+gap+'日ぶりなので少し減らして再開します'}
+  else if(cond==='疲れ気味'){r=Math.max(1,Math.min(c.r,hi)-2);why=prev+'。疲れ気味なので少し減らします'}
+  return {reps:r,txt:r+'回'+side,why};
+ }
+ const inc=c.w>=60?5:c.w>=20?2.5:1;let w=c.w,r,why;
+ if(gap>21){w=Math.max(.5,rw(c.w*(gap>60?.8:.9)));r=lo;why=prev+'。'+gap+'日ぶりなので'+(gap>60?'20':'10')+'%軽くして再開します'}
+ else if(cond==='疲れ気味'){w=Math.max(.5,rw(c.w*.9));r=lo;why=prev+'。疲れ気味なので10%軽くします'}
+ else if(c.r>=hi){w=rw(c.w+inc);r=lo;why=prev+'。'+hi+'回に届いたので'+inc+'kg上げます'}
+ else if(c.r>=lo){r=c.r+1;why=prev+'。同じ重さで1回増やします'}
+ else if(ds[1]&&sess(ds[1]).r<lo&&sess(ds[1]).w>=c.w){w=Math.max(.5,rw(c.w*.9));r=lo;why=prev+'。2回続けて'+lo+'回に届かなかったので10%軽くします'}
+ else{r=lo;why=prev+'。同じ重さで、まず'+lo+'回を目指します'}
+ return {w,reps:r,txt:w+'kg × '+r+'回'+side,why};
+}
+function planTime(it){const work=it.sec?it.sec*(it.unit==='sec2'?2:1):it.unit==='side'?70:40;return it.sets*(work+it.rest)+60}
+function planItem(x,o,cond,light){
+ const big=PX_BIG.includes(x.type),core=PX_CORE.includes(x.type),G=(PLAN_GOAL[db.profile.goal]||PLAN_GOAL['細マッチョ'])[big?0:1];
+ let [sets,lo,hi,rest]=G;const bw=/^[WP]+$/.test(x.eq);
+ if(o.level===1){sets=Math.min(sets,3);if(lo<8){lo=8;hi=Math.max(hi,12)}rest=Math.min(rest,120)}
+ if(core){sets=Math.min(sets,3);lo=10;hi=15;rest=45}
+ else if(bw){const leg=x.type==='squat'||x.type==='calf';lo=leg?10:8;hi=leg?20:15;rest=Math.min(rest,75)}
+ let ld;
+ if((db.progMode||'dp')==='55'&&big&&!bw&&o.level>1&&!light&&cond!=='疲れ気味'){
+  const l=lastEx(x.name),s=l&&daysBetween(l.date,today())<=21?progSug0(x.name):null;
+  if(s){sets=5;rest=180;ld={w:s.w,reps:5,txt:s.w+'kg × 5回',why:s.why}}
+ }
+ if(!ld)ld=planLoad(x,lo,hi,o,light?'疲れ気味':cond);
+ if(cond==='疲れ気味'||light)sets=Math.max(2,sets-1);
+ return {name:x.name,part:x.part,type:x.type,eq:x.eq,unit:x.unit||'',memo:x.memo||'',sets,rest,lo,hi,...ld};
+}
+function planRank(pool,types,used,o,seed){
+ const recent=[...new Set(db.training.map(t=>t.date).filter(d=>d&&d<today()))].sort().reverse()[0];
+ const c=pool.filter(x=>types.includes(x.type)&&!used.some(u=>u===x.name||sameEx(u,x.name))).map(x=>{
+  const big=PX_BIG.includes(x.type),core=PX_CORE.includes(x.type),bw=/^[WP]+$/.test(x.eq);let s=-3*types.indexOf(x.type);
+  if(x.reg)s+=3;if(!core&&bw&&(o.place!=='home'))s-=4;
+  if(o.level===1&&x.eq.includes('M'))s+=1;if(o.place==='free'&&o.level>1&&/[BD]/.test(x.eq))s+=2;
+  if(planAvoid.includes(x.name))s-=8;/* 別の案では、さっきの種目を後回し */
+  if(bw)s+=x.lv*.5;/* 自重は、経験に合った少しきつい方 */
+  const l=lastEx(x.name);if(l){if(big)s+=1.5;else if(l.date===recent)s-=1}
+  return {x,s};
+ }).sort((a,b)=>b.s-a.s);
+ if(!c.length)return null;const top=c.filter(a=>a.s>=c[0].s-4);return top[seed%top.length].x;
+}
+function planSig(){const o=planOpt(),p=db.profile;return JSON.stringify([p.goal,p.duration,p.frequency,db.gym||'',db.progMode||'dp',o,db.machines.filter(m=>m.gym===db.gym).map(m=>m.name+m.part)])}
+/* 途中まで終えているときは、済んだ種目を残して残りだけ組み直す */
+function planBuild(seed){
+ const keep=planValid()?db.plan.items.filter(planDone):[];if(!keep.length)return planBuild0(seed,[]);
+ const all=db.training,t=today();
+ try{db.training=all.filter(x=>x.date!==t||!keep.some(k=>k.name===x.name||sameEx(k.name,x.name)));return planBuild0(seed,keep,db.plan.focus)}finally{db.training=all}
+}
+function planBuild0(seed,keep,oldFocus){
+ const o=planOpt(),cond=planCond,mins=parseInt(planMins||db.profile.duration||'45分',10)||45,notes=[];
+ const pool0=planPool(o),pk=planFocus==='auto'?(oldFocus?{f:oldFocus,why:'済んだ種目は残して、残りを組み直しました。'}:planPickFocus(o,pool0)):{f:planFocus,why:''},f=pk.f,main=PLAN_MAIN[f]||[],rec=recDays(),wk=planWeekSets(),cap={1:12,2:16,3:20}[o.level];
+ const pool=pk.rest?pool0.filter(x=>/^W+$/.test(x.eq)&&x.type!=='lowback'):pool0,warm=mins<=30?4:6,cool=mins<=30?2:4;let left=(mins-warm-cool)*60;
+ const tired=main.filter(p=>rec[p]!=null&&rec[p]<2),light=!!pk.rest||tired.length>0;
+ if(planFocus!=='auto'&&tired.length)notes.push(tired.join('・')+'は2日以内に使っています。軽めにしましたが、別の部位にするか休むのもおすすめです。');
+ const items=[],used=[],skipRec=new Set(),skipCap=new Set(),dayCap=o.level===1?9:12,day={};let max=pk.rest?3:8;const kt=keep.map(k=>k.type);
+ keep.forEach(k=>{items.push(k);used.push(k.name);left-=planTime(k);day[k.part]=(day[k.part]||0)+k.sets;wk[k.part]=(wk[k.part]||0)+k.sets});
+ const slot=(types,i)=>{
+  if(items.length>=max)return;const kd=kt.findIndex(t=>types.includes(t));if(kd>=0){kt.splice(kd,1);return}
+  const usable=pool.filter(x=>{if(main.includes(x.part))return true;if(rec[x.part]!=null&&rec[x.part]<2){if(types.includes(x.type))skipRec.add(x.part);return false}return true});
+  const x=planRank(usable,types,used,o,seed?seed+i:0);if(!x)return;
+  const it=planItem(x,o,cond,light);
+  if(i>0&&wk[x.part]+it.sets>cap){skipCap.add(x.part);return}
+  if((day[x.part]||0)+it.sets>dayCap)return;
+  if(planTime(it)>left&&it.sets>2)it.sets=2;
+  if(planTime(it)>left)return;
+  left-=planTime(it);items.push(it);used.push(x.name);wk[x.part]=(wk[x.part]||0)+it.sets;day[x.part]=(day[x.part]||0)+it.sets;
+ };
+ (PLAN_SLOTS[f]||[]).forEach(slot);
+ const mains=items.filter(x=>main.includes(x.part)).length;
+ /* 重点部位だけでは少ないとき、回復している他の部位で補う */
+ if(f!=='全身'&&!pk.rest&&items.length<4){const b=items.length;max=5;PLAN_SLOTS['全身'].forEach((t,i)=>slot(t,i+1));if(items.length>b)notes.push(mains?f+'の種目が少ないので、回復しているほかの部位も入れました。':'今の条件では'+f+'の種目を組めないため、ほかの部位で組みました。')}
+ /* 時間が余ったら、大きい種目に1セット足す（はじめて・疲れ気味は足さない） */
+ if(o.level>1&&!light&&cond!=='疲れ気味')items.forEach(it=>{if(keep.includes(it))return;const add=planTime({...it,sets:it.sets+1})-planTime(it);if(PX_BIG.includes(it.type)&&it.sets<4&&left>=add&&wk[it.part]<cap&&day[it.part]<Math.min(dayCap,10)){it.sets++;wk[it.part]++;day[it.part]++;left-=add}});
+ const ord=t=>PX_BIG.includes(t)?0:PX_CORE.includes(t)?2:1;
+ items.forEach((it,i)=>it._i=i);items.sort((a,b)=>(keep.includes(b)-keep.includes(a))||(ord(a.type)===2)-(ord(b.type)===2)||(f==='全身'?0:main.includes(b.part)-main.includes(a.part))||ord(a.type)-ord(b.type)||a._i-b._i);items.forEach(it=>delete it._i);
+ if(skipRec.size)notes.push('回復中のため外した部位：'+[...skipRec].join('・'));
+ if(skipCap.size)notes.push('今週すでに十分なため控えた部位：'+[...skipCap].join('・')+'（週'+cap+'セットを目安）');
+ if(o.pain.length)notes.push(o.pain.join('・')+'に負担がかかりやすい種目を外しました。痛みが続くときは、運動の前に医療機関に相談してください。');
+ if(o.place==='home'&&mains&&(f==='背中'||f==='肩・腕'))notes.push('器具なしでは、'+f+'の種目が限られます。');
+ if((o.place==='machine'||o.place==='free')&&!gymMachines(db.gym||'').length)notes.push('ジムのマシンが未登録なので、一般的なマシンで組みました。登録すると、そのジムにあるものだけで組みます。');
+ if(items.length&&left>12*60)notes.push('時間は余りますが、無理に足さなくて大丈夫です。');
+ const total=Math.round(warm+cool+items.reduce((a,i)=>a+planTime(i),0)/60);
+ return {date:today(),focus:f,why:pk.why,rest:!!pk.rest,mins,total,warm,cool,cond,place:o.place,notes,items,seed:seed||0,sig:planSig()};
+}
+function planDone(it){return db.training.some(t=>t.date===today()&&(t.name===it.name||sameEx(t.name,it.name)))}
+function planValid(){return !!(db.plan&&db.plan.date===today()&&Array.isArray(db.plan.items))}
+function planRemake(seed){planMsg='';db.plan=planBuild(seed||0);persist();planShow()}
+function planAnother(){const old=planValid()?db.plan.items.filter(i=>!planDone(i)).map(i=>i.name):[];planAvoid=old;try{planRemake((planValid()?db.plan.seed:0)+1)}finally{planAvoid=[]}
+ if(old.length&&db.plan.items.every(i=>planDone(i)||old.includes(i.name))){planMsg='今の条件では、ほかの組み合わせが見つかりませんでした。「条件を変える」を試してください。';planShow()}}
+function autoWorkout(){
+ if(!planValid()||(db.plan.sig!==planSig()&&!db.plan.items.some(planDone)))planRemake();else planShow();
+}
+function generateWorkout(){planRemake()}
+function planSwap(i){
+ const p=db.plan,it=planValid()&&p.items[i];if(!it)return;const o=planOpt();
+ const rel=(Object.values(PLAN_SLOTS).flat().find(s=>s[0]===it.type)||[it.type]);
+ const c=planPool(o).filter(x=>rel.includes(x.type)&&(x.name===it.name||!p.items.some(y=>sameEx(y.name,x.name)||y.name===x.name))).sort((a,b)=>rel.indexOf(a.type)-rel.indexOf(b.type));
+ if(c.length<2){planMsg='「'+it.name+'」の代わりになる種目が、今の条件では見つかりませんでした。';planShow();return}
+ const k=c.findIndex(x=>x.name===it.name),n=planItem(c[(k+1)%c.length],o,p.cond,p.rest);
+ p.items[i]=n;p.total=Math.round(p.warm+p.cool+p.items.reduce((a,x)=>a+planTime(x),0)/60);planMsg='';persist();planShow();
+}
+function planUse(i){
+ const it=planValid()&&db.plan.items[i];if(!it)return;
+ set('exercise',it.name);set('partSel',it.part);exTipsFor(it.name);
+ set('setsWeight',it.w!=null?String(it.w):'');set('reps',it.sec?'':String(it.reps));set('sets',String(it.sets));set('trainMemo',it.sec?it.sec+'秒':'');
+ const el=document.getElementById('exercise');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'});
+}
+function planRest(i){const it=planValid()&&db.plan.items[i];if(!it)return;timerStart(it.rest);const c=document.getElementById('timerCard');if(c&&c.scrollIntoView)c.scrollIntoView({block:'start'})}
+function planSec(s){return s<60?s+'秒':s%60?Math.floor(s/60)+'分'+s%60+'秒':s/60+'分'}
+function planControls(){
+ const o=planOpt(),el=document.getElementById('planOpts');if(!el)return;
+ const sel=(id,l,opts,cur,fn)=>'<div class="field"><label for="'+id+'">'+l+'</label><select id="'+id+'" onchange="'+fn+'">'+opts.map(a=>'<option value="'+a[0]+'"'+(String(a[0])===String(cur)?' selected':'')+'>'+a[1]+'</option>').join('')+'</select></div>';
+ const du=db.profile.duration||'45分';
+ el.innerHTML='<div class="row">'+sel('focusMuscle','重点部位',[['auto','おまかせ']].concat(Object.keys(PLAN_SLOTS).map(k=>[k,k])),planFocus,'planFocus=this.value;planRemake()')+sel('planMins','今日の時間',[['','いつもの'+du]].concat(['30分','45分','60分','90分'].filter(x=>x!==du).map(x=>[x,x])),planMins,'planMins=this.value;planRemake()')+'</div>'
+ +sel('planPlace','場所と器具',Object.entries(PLAN_PLACE),o.place,"planSetOpt('place',this.value)")
+ +'<div class="row">'+sel('planLv','経験',Object.entries(PLAN_LV),o.level,"planSetOpt('level',+this.value)")+sel('planCond','今日の調子',[['普通','普通'],['疲れ気味','疲れ気味']],planCond,'planCond=this.value;planRemake()')+'</div>'
+ +'<div class="field"><label>痛み・不安がある部位（負担の大きい種目を外します）</label><div class="chips">'+PLAN_PAIN.map(p=>'<button type="button" class="chip'+(o.pain.includes(p)?' selected':'')+'" aria-pressed="'+o.pain.includes(p)+'" onclick="planPain(\''+p+'\')">'+p+'</button>').join('')+'</div></div>';
+}
+let planWho='';
+function planShow(){
+ if(planWho!==KEY){planWho=KEY;planCond='普通';planFocus='auto';planMins='';planMsg=''}
+ planControls();const box=document.getElementById('generatedPlan');if(!box)return;if(!planValid()){box.innerHTML='';return}
+ const p=db.plan;
+ if(!p.items.length){box.innerHTML='<div class="empty">'+(p.notes.some(n=>/^(回復中|今週すでに)/.test(n))?'使える部位が回復中か、今週はもう十分です。今日は休むのがおすすめです。':'今の条件で組める種目がありません。場所・痛みの部位・重点部位を変えてみてください。')+'</div>'+p.notes.map(n=>'<p class="plnote">'+esc(n)+'</p>').join('');return}
+ const dn=p.items.filter(planDone).length,sets=p.items.reduce((a,i)=>a+i.sets,0),f=p.items[0],home=p.place==='home'||p.place==='db';
+ let h='<div class="plhead"><b>'+esc(p.rest?'休養がおすすめ（動くなら'+p.focus+'）':p.focus)+'</b><span>約'+p.total+'分 ・ '+p.items.length+'種目 ・ 計'+sets+'セット'+(dn?' ・ '+dn+'/'+p.items.length+' 済み':'')+'</span></div>';
+ if(p.why)h+='<p class="plnote">'+esc(p.why)+'</p>';
+ let wu=home?'その場で足踏み・肩回し・軽い屈伸':'軽い有酸素運動（ウォーキングなど）と肩・股関節回し';
+ if(f.w>=10)wu+='。1種目めの前に、'+rw(f.w*.5)+'kg × 8回、'+rw(f.w*.75)+'kg × 4回で慣らします';else if(!f.sec)wu+='。1種目めは、軽い負荷で1セット慣らしてから';
+ h+='<div class="plstep"><b>準備 '+p.warm+'分</b><small>'+esc(wu)+'</small></div>';
+ h+=p.items.map((it,i)=>{const d=planDone(it),e=exLoose(it.name);return '<div class="plitem'+(d?' done':'')+'"><div class="pltop"><b>'+(d?'✓ ':(i+1)+'. ')+esc(it.name)+'</b><span>'+esc(it.part)+'</span></div><div class="plmain">'+esc(it.txt)+' × '+esc(it.sets)+'セット</div><small>'+esc(it.why)+'</small>'+(e&&e[3]?'<small>コツ：'+esc(e[3])+'</small>':'')+(it.memo?'<small>メモ：'+esc(it.memo)+'</small>':'')+'<div class="plbtn"><button type="button" class="btn" onclick="planUse('+i+')">記録欄に入れる</button><button type="button" class="btn light" onclick="planRest('+i+')">休憩 '+planSec(it.rest)+'</button><button type="button" class="btn ghost" onclick="planSwap('+i+')"'+(d?' disabled style="opacity:.45"':'')+' aria-label="'+esc(it.name)+'を別の種目に変える">変更</button></div></div>'}).join('');
+ h+='<div class="plstep"><b>仕上げ '+p.cool+'分</b><small>使った部位を、反動をつけずに20〜30秒ずつ伸ばします</small></div>';
+ if(planMsg)h+='<p class="plnote" role="status">'+esc(planMsg)+'</p>';
+ h+=p.notes.map(n=>'<p class="plnote">'+esc(n)+'</p>').join('');
+ h+='<p class="plnote">各セットは、あと2〜3回できる余裕を残して終えます。ちょうどの重さがないときは、近い軽い方で。一般的な目安で、専門家の指導の代わりではありません。痛み・めまい・胸の苦しさが出たら、すぐ中止してください。</p>';
+ box.innerHTML=h;
+}
+function progSug(name){
+ const g=progSug0(name);if(!planValid())return g;
+ const it=db.plan.items.find(x=>x.w!=null&&(x.name===name||sameEx(x.name,name)));
+ return it&&!planDone(it)?{w:it.w,reps:it.reps,sets:it.sets,why:'今日のメニューの目安'}:g;
+}
+
 /* ===== v1.29: AIに相談（実験・端末内。WebLLMを使うときだけ読み込む） ===== */
 let AIW=null,AIE=null,AIID='',aiAbort=false;
 const AI_LIB='https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.84/+esm';
@@ -1369,7 +1618,7 @@ function addWater(n){db.water[today()]=(db.water[today()]||0)+n;save()}
 function sum(a,k){return a.filter(x=>x.date===today()).reduce((s,x)=>s+(+x[k]||0),0)}
 const ROW_KEY={trainingList:'training',foodList:'food',recordList:'records',machineList:'machines'};
 function rows(id,arr,fn){const el=document.getElementById(id),k=ROW_KEY[id];el.innerHTML=arr.length?arr.map((x,i)=>fn(x,i)+(k?'<div class="itemact"><button type="button" onclick="editItem(\''+k+'\','+i+')" aria-label="この記録を編集">編集</button><button type="button" class="del" onclick="delItem(\''+k+'\','+i+')" aria-label="この記録を削除">削除</button></div>':'')).join(''):'<div class="empty">まだ記録がありません。</div>'}
-function render(){try{gymRefresh();progRefresh();wizBannerRefresh();progShow();recRefresh()}catch(e){}
+function render(){try{gymRefresh();progRefresh();wizBannerRefresh();progShow();recRefresh();planShow()}catch(e){}
  const p=db.profile;document.getElementById('heroName').textContent=p.name?p.name+'さんの BODY PROFILE':'BODY PROFILE';document.getElementById('goalText').textContent=p.goal+'を目指して、今日から記録';{const cw=currentWeight();document.getElementById('weightVal').textContent=cw!=null?r1(cw):'--';}document.getElementById('fatVal').textContent=p.fat||'--';document.getElementById('targetVal').textContent=p.target||'--';
  const w=db.water[today()]||0;document.getElementById('waterVal').textContent=w+' ml';document.getElementById('waterBar').style.width=Math.min(100,w/2000*100)+'%';document.getElementById('workoutVal').textContent=db.training.some(x=>x.date===today())?'記録あり':'未記録';
  document.getElementById('calTotal').textContent=sum(db.food,'cal');document.getElementById('pTotal').textContent=sum(db.food,'p')+'g';document.getElementById('fTotal').textContent=sum(db.food,'f')+'g';document.getElementById('cTotal').textContent=sum(db.food,'c')+'g';
