@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef7ff">
-<title>AI BODY PLANNER | MVP v1.32</title>
+<title>AI BODY PLANNER | MVP v1.33</title>
 <style>
 :root{--bg:#f2f8ff;--card:#fff;--ink:#24364b;--muted:#8293a7;--blue:#6daee8;--blue2:#dceeff;--mint:#dff5ed;--pink:#ffe8ef;--line:#e7eef6;--shadow:0 8px 28px #6d91b51a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
@@ -51,7 +51,7 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
 </head>
 <body>
 <div class="app">
-<header><div class="brand">AI BODY PLANNER<small>YOUR BODY, YOUR JOURNEY · MVP 1.32</small></div><div class="avatar">✦</div></header>
+<header><div class="brand">AI BODY PLANNER<small>YOUR BODY, YOUR JOURNEY · MVP 1.33</small></div><div class="avatar">✦</div></header>
 <main>
 <section id="home" class="screen active">
 <div id="wizBanner" style="display:none;margin:0 0 12px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(79,156,240,.15);border:1px solid #cfe1fa"><b>まず設定しましょう</b><div style="color:#5a7391;font-size:13px;margin:4px 0 10px">体重・ジムなどを、1ステップずつ入れていきます（約1分）。</div><button class="btn full" onclick="wizOpen()">ステップで設定する</button></div>
@@ -133,15 +133,6 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
 <div class="field"><label>ジム名</label><input id="gymName" list="gymList" placeholder="ジム名・店舗名" autocomplete="off"></div><div class="field"><label>マシン名</label><input id="machineName" list="exNames" placeholder="例：ラットプルダウン" autocomplete="off"><datalist id="exNames"></datalist></div><div class="field"><label>メモ（任意）</label><input id="machineMemo" placeholder="例：シート位置4、ピン20kg刻み"></div>
 <button class="btn light full" onclick="addMachine()">ジム・マシンを登録</button><button class="btn light full" style="margin-top:8px" onclick="bulkMachines()">マシンを一括登録（チェーン名なら公式の主なマシン）</button><div class="field" style="margin-top:12px"><label>マシン一覧を貼り付けて登録</label><textarea id="machinePaste" placeholder="通っている店舗のホームページの「マシン一覧」をコピーして、ここに貼り付けます（1行に1台。「チェストプレス（胸）」「レッグプレス ×2」のような書き方もOK）" style="width:100%;min-height:90px;padding:10px;border:1px solid #d6e4f7;border-radius:12px;font:inherit"></textarea></div><button class="btn light full" onclick="pasteMachines()">貼り付けた一覧を、上のジム名で登録</button><div id="pasteMsg" class="notice" style="display:none;margin-top:8px" role="status"></div>
 <p class="notice" style="margin-top:8px">ジム名だけ入力して押すと、マシンをまとめて登録します。「コナミスポーツクラブ」「チョコザップ」は各公式サイトのマシン一覧から、それ以外は一般的な標準15種です。店舗によって置いてあるマシンは違うので、ないものは一覧の「削除」で消してください。</p><div id="machineList"></div><p class="notice">現在地検索・ジム施設データ連携は未接続です。ジム名とマシンは最初に1回だけ手動で登録すると、トレーニング記録の「ジム」欄に出ます。</p></div>
-<div class="card" id="aiCard"><div class="card-title">AIに相談 <span class="sub">実験・端末内で動作</span></div>
- <p class="notice">小さなAIがこの端末の中で動き、入力内容は外に送られません。初回は数百MB以上のダウンロードがあります（Wi-Fi・充電中がおすすめ）。iOS 26以降のSafariが必要で、動かない端末もあります。回答は一般的な目安で、専門家の指導の代わりではありません。動かなくても、他の機能には影響しません。</p>
- <div class="field"><label>相談したいこと</label><textarea id="aiQ" style="width:100%;min-height:84px;padding:10px;border:1px solid #d6e4f7;border-radius:12px;font:inherit">今日のトレーニングメニューを5種目、セット数と回数つきで作ってください。</textarea></div>
- <div class="field"><label>モデル</label><select id="aiModel"><option value="">（初回に自動で選びます）</option></select></div>
- <button type="button" class="btn full" id="aiGo" onclick="aiAsk()">AIに聞く</button>
- <button type="button" class="btn light full" id="aiStop" style="margin-top:8px" onclick="aiAbort=true" disabled>止める</button>
- <progress id="aiProg" value="0" max="1" style="display:none;width:100%;height:10px;margin-top:8px"></progress>
- <div id="aiMsg" class="notice" style="margin-top:8px;display:none" role="status"></div>
- <pre id="aiOut" aria-live="polite" style="white-space:pre-wrap;word-break:break-word;background:#f6faff;border-radius:12px;padding:10px;margin:8px 0 0;font:13px/1.6 inherit;display:none"></pre></div>
 <div class="card" id="progCard"><div class="card-title">プログラム <span class="sub">決まった流れで進める</span></div>
  <div class="field"><label>プログラムを選ぶ</label><select id="progSel" onchange="progChoose(this.value)"></select></div>
  <div id="progToday" class="notice">プログラムを選ぶと、今日やる内容が順番に出ます。</div></div>
@@ -215,7 +206,7 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
  <div class="row" style="margin-top:10px"><button class="btn full" onclick="addProfile()">プロフィールを追加</button><button class="btn light full" onclick="renameProfile()">名前を変更</button></div>
  <p class="notice" style="margin-top:8px">プロフィールごとに記録は完全に分かれます。バックアップの書き出し・読み込み・データ削除は、いま使っているプロフィールだけが対象です。</p></div>
 <div class="card" id="backupInfoCard"><div class="card-title">バックアップ <span class="sub">データは端末内にのみ保存されます</span></div><p id="lastBackupInfo" class="notice"></p></div>
-<div class="card" id="versionInfo"><div class="card-title">バージョン情報 <span class="sub">MVP 1.32</span></div><p class="notice"><b>v1.32 の変更点</b><br>・「今日のおすすめメニュー」を作り直しました。目標・時間・場所・経験・調子・痛みのある部位・部位の回復・今週のセット数・前回の記録から、種目、重さ、回数、セット、休憩を決めます<br>・その日のメニューは固定され、記録すると「済み」になります。種目ごとの「変更」、全体の「別の案」もできます<br>・自宅向けの自重種目を7つ追加<br><br><b>v1.31 の変更点</b><br>・マシン登録に「一覧の貼り付け」を追加。通っている店舗のホームページのマシン一覧をコピーして貼ると、まとめて登録されます（部位は自動推定。違えば編集できます）<br>・エニタイム・JOYFITなど、チェーン共通の一覧がないジム向けです<br><br><b>v1.30 の変更点</b><br>・「チョコザップ」と入力して一括登録すると、チョコザップ公式サイトに載っているマシン10種を登録します（店舗により異なります）<br>・エニタイムは公式がメーカー名のみ、JOYFITは店舗ごとの情報のため、標準15種です<br><br><b>v1.29 の変更点</b><br>・トレーニング画面に「AIに相談（実験）」を追加。端末の中で小さなAIが動き、入力内容は外に送られません（初回にモデルのダウンロード。iOS 26以降のSafariが必要）<br>・プロフィール・ジムのマシン・部位の回復度・直近の記録をAIに渡して、メニューを相談できます<br>・動かない端末では案内だけが出て、他の機能には影響しません。回答は一般的な目安です<br><br><b>v1.28 の変更点</b><br>・種目を選ぶと出る「次回の目安」の下に、「目安を入力」「前回と同じ」ボタンを追加（重量・回数・セットがワンタップで入ります）<br>・プログラムを2種追加（お尻・脚を重点的に／肩・腕を伸ばす）<br><br><b>v1.27 の変更点</b><br>・プログラム集を追加（初心者全身／5×5／上下分割／押す・引く・脚／マシン中心／自宅自重）。順番に今日の内容が出ます<br>・部位ごとの回復度をレポートに表示（最後のトレーニングからの経過日数による目安）<br>・今日のメニューの自動作成は、回復済みの部位を優先します<br>・どれも一般的な目安です。体調や痛みを優先してください<br><br><b>v1.26 の変更点</b><br>・はじめての設定をステップ式に（モデル→体重→運動ペース→ジム→完了の5ステップ）<br>・初めて開いたときに自動で出ます。あとでもホームの案内とプロフィール画面の「ステップで設定する」から開けます<br>・すでに記録のある方には自動では出ません<br><br><b>v1.25 の変更点</b><br>・前回の記録から、次回の重量・回数・セット数を自動で提案します（種目を選ぶとコツの下に表示）<br>・方式は2種類：回数が上限（12回）に届いたら重量アップ／5×5<br>・今日のメニューにも、前回→次の目安を表示<br>・提案は一般的な目安です。体調やフォームを優先してください<br><br><b>v1.24 の変更点</b><br>・ジム名の入力欄に、主なチェーンジム名の候補を表示<br>・「コナミスポーツクラブ」は、コナミ公式サイトの「主なマシン」16種を一括登録できます（店舗により導入機種は異なります）<br>・他のチェーンは、公式サイトでマシン一覧を確認できていないため標準15種です。各店舗のマシンの自動取得はできません<br><br><b>v1.23 の変更点</b><br>・食事メニューも、食事画面を開くと自動で表示されます<br>・今日のトレーニングメニューは、運動画面を開くと、今週の負荷が少ない部位で自動作成されます。ジムを選んでいると、そのジムの登録マシンから組みます（前回の重量つき）<br>・ジム名だけ入れて「標準マシン15種を一括登録」で、よくあるマシンをまとめて登録できます（ない機種は削除）<br>・実在のジムのマシン情報は取り込めません。標準マシンは一般的な例です<br><br><b>v1.22 の変更点</b><br>・種目ごとの自己ベスト一覧を追加（最大重量・日付・推定1RMの目安）<br>・記録したとき、自己ベストを更新するとお知らせが出ます<br>・種目の推移グラフの下にも自己ベストを表示<br>・推定1RMは目安式で、実際の限界重量とは異なります<br><br><b>v1.21 の変更点</b><br>・トレーニング記録に「ジム」欄。登録したジム名を選ぶと、そのジムのマシンが出ます<br>・マシンをタップすると種目と部位が入ります。種目を選ぶとそのジムのマシンと前回の重量・回数が出ます<br>・マシン登録にメモ（シート位置など）と部位を追加<br>・ジム・マシンの情報は自分で最初に1回登録する方式です（ジム施設データとの連携はありません）<br><br><b>v1.20 の変更点</b><br>・トレーニング記録に種目検索（41種目。選ぶと部位も自動で入る）<br>・種目ごとのフォームのコツと注意を表示（一般的な目安。専門家の指導の代わりではありません）<br><br><b>v1.19 の変更点</b><br>・食事の記録に食品検索（日本の食品106件。ごはん・肉・魚・卵・大豆・野菜・果物・外食・飲み物など。量の倍率つき）<br>・最近の食事から、ワンタップで再入力<br>・栄養値は手作業でまとめた概算で、食品成分表の全件データではありません<br><br><b>v1.18 の変更点</b><br>・複数プロフィール（家族用）。データ管理で追加・切り替え・名前変更・削除（最大6件。記録は完全に別管理）<br><br><b>v1.17 の変更点</b><br>・トレーニング・食事・身体記録・マシンの各一覧に「編集」「削除」を追加（誤入力を直せます）<br><br><b>v1.16 の変更点</b><br>・バックアップのリマインド（記録があり、7日以上書き出していないとホームに表示。「あとで」で3日間非表示）<br>・設定に前回のバックアップ日を表示<br><br><b>v1.15 の変更点</b><br>・トレーニング画面にセット間タイマー（60秒・90秒・2分・3分、一時停止・リセット、終了時に音と振動）<br><br><b>v1.14 の変更点</b><br>・食事画面の「今日の栄養合計」に、1日の目安に対する残りカロリー・たんぱく質を表示<br><br><b>v1.13 の変更点</b><br>・メニュー提案に「残りの食事」ボタン（「今日の残りで提案」）（今日記録した食事の分を引き、未記録の食事だけ提案）<br>・食事グラフの目安の文字が棒と重なる問題を修正<br><br><b>v1.12 の変更点</b><br>・レポートに水分の週間グラフ（目安2000ml。届いた日は緑）<br><br><b>v1.11 の変更点</b><br>・レポートに体脂肪の推移グラフ<br>・食事の週間集計（日別カロリー、平均、PFCバランス）<br>・日付が日本時間の0〜9時に前日になる不具合を修正（v1.2から存在）<br><br><b>v1.10 の変更点</b><br>・レポートに種目ごとの重量の伸びグラフ（日別の最大重量。2日以上の記録がある種目）<br><br><b>v1.9 の変更点</b><br>・メニュー提案で食べない食材（卵・大豆・魚・豚・鶏・乳製品など）を除外可能。候補も追加<br><br><b>v1.8 の変更点</b><br>・食事画面に1日の食事メニュー提案（目標カロリー・たんぱく質に合わせたルールベース。別の案・ワンタップ記録つき）<br><br><b>v1.7 の変更点</b><br>・部位ごとに最終トレーニング日（何日前）を表示<br>・レポートに体重の推移グラフ（目標体重の線つき）<br><br><b>v1.6 の変更点</b><br>・部位別分析に先週との差（セット数）を表示<br>・今週セット数が少ない部位のおすすめ種目を提案（ルールベース）<br><br><b>v1.5 の変更点</b><br>・人体モデルに今週の負荷を色で表示（「今週の負荷」ボタン。濃いほど今週のセット数が多い）<br><br><b>v1.4 の変更点</b><br>・部位別トレーニング分析（レポート画面。今週のセット数を部位ごとに集計）<br>・トレーニング記録に「部位」を追加（未選択なら種目名から自動判定）<br>・分析の目安は週10セット＝100%（ルールベース。医学的な推奨量ではありません）<br><br><b>v1.3 の変更点</b><br>・男女別の正面・背面専用ボディモデル（SVG）<br>・部位タップ／ボタンでのハイライト（胸・背中・肩・腕・腹部・腰・お尻・太もも・ふくらはぎ）<br>・開始時・現在・目標体重による目標達成進捗率（減量・増量対応）<br>・バージョン表記の更新。既存の記録データはそのまま引き継がれます</p><p class="notice"><b>未実装・外部連携なし</b><br>食事写真のAI認識／現在地ジム検索／マシン画像認識／外部AI接続／Apple Watch・HealthKit／BODY SCANの本格分析／フォームチェック／睡眠・回復管理／冷蔵庫連動／未来の身体シミュレーション／家族共有／クラウド同期・アカウント・課金</p></div>
+<div class="card" id="versionInfo"><div class="card-title">バージョン情報 <span class="sub">MVP 1.33</span></div><p class="notice"><b>v1.33 の変更点</b><br>・「AIに相談（実験）」を外しました。メニュー作りは「今日のおすすめメニュー」が行います<br><br><b>v1.32 の変更点</b><br>・「今日のおすすめメニュー」を作り直しました。目標・時間・場所・経験・調子・痛みのある部位・部位の回復・今週のセット数・前回の記録から、種目、重さ、回数、セット、休憩を決めます<br>・その日のメニューは固定され、記録すると「済み」になります。種目ごとの「変更」、全体の「別の案」もできます<br>・自宅向けの自重種目を7つ追加<br><br><b>v1.31 の変更点</b><br>・マシン登録に「一覧の貼り付け」を追加。通っている店舗のホームページのマシン一覧をコピーして貼ると、まとめて登録されます（部位は自動推定。違えば編集できます）<br>・エニタイム・JOYFITなど、チェーン共通の一覧がないジム向けです<br><br><b>v1.30 の変更点</b><br>・「チョコザップ」と入力して一括登録すると、チョコザップ公式サイトに載っているマシン10種を登録します（店舗により異なります）<br>・エニタイムは公式がメーカー名のみ、JOYFITは店舗ごとの情報のため、標準15種です<br><br><b>v1.29 の変更点</b><br>・トレーニング画面に「AIに相談（実験）」を追加。端末の中で小さなAIが動き、入力内容は外に送られません（初回にモデルのダウンロード。iOS 26以降のSafariが必要）<br>・プロフィール・ジムのマシン・部位の回復度・直近の記録をAIに渡して、メニューを相談できます<br>・動かない端末では案内だけが出て、他の機能には影響しません。回答は一般的な目安です<br><br><b>v1.28 の変更点</b><br>・種目を選ぶと出る「次回の目安」の下に、「目安を入力」「前回と同じ」ボタンを追加（重量・回数・セットがワンタップで入ります）<br>・プログラムを2種追加（お尻・脚を重点的に／肩・腕を伸ばす）<br><br><b>v1.27 の変更点</b><br>・プログラム集を追加（初心者全身／5×5／上下分割／押す・引く・脚／マシン中心／自宅自重）。順番に今日の内容が出ます<br>・部位ごとの回復度をレポートに表示（最後のトレーニングからの経過日数による目安）<br>・今日のメニューの自動作成は、回復済みの部位を優先します<br>・どれも一般的な目安です。体調や痛みを優先してください<br><br><b>v1.26 の変更点</b><br>・はじめての設定をステップ式に（モデル→体重→運動ペース→ジム→完了の5ステップ）<br>・初めて開いたときに自動で出ます。あとでもホームの案内とプロフィール画面の「ステップで設定する」から開けます<br>・すでに記録のある方には自動では出ません<br><br><b>v1.25 の変更点</b><br>・前回の記録から、次回の重量・回数・セット数を自動で提案します（種目を選ぶとコツの下に表示）<br>・方式は2種類：回数が上限（12回）に届いたら重量アップ／5×5<br>・今日のメニューにも、前回→次の目安を表示<br>・提案は一般的な目安です。体調やフォームを優先してください<br><br><b>v1.24 の変更点</b><br>・ジム名の入力欄に、主なチェーンジム名の候補を表示<br>・「コナミスポーツクラブ」は、コナミ公式サイトの「主なマシン」16種を一括登録できます（店舗により導入機種は異なります）<br>・他のチェーンは、公式サイトでマシン一覧を確認できていないため標準15種です。各店舗のマシンの自動取得はできません<br><br><b>v1.23 の変更点</b><br>・食事メニューも、食事画面を開くと自動で表示されます<br>・今日のトレーニングメニューは、運動画面を開くと、今週の負荷が少ない部位で自動作成されます。ジムを選んでいると、そのジムの登録マシンから組みます（前回の重量つき）<br>・ジム名だけ入れて「標準マシン15種を一括登録」で、よくあるマシンをまとめて登録できます（ない機種は削除）<br>・実在のジムのマシン情報は取り込めません。標準マシンは一般的な例です<br><br><b>v1.22 の変更点</b><br>・種目ごとの自己ベスト一覧を追加（最大重量・日付・推定1RMの目安）<br>・記録したとき、自己ベストを更新するとお知らせが出ます<br>・種目の推移グラフの下にも自己ベストを表示<br>・推定1RMは目安式で、実際の限界重量とは異なります<br><br><b>v1.21 の変更点</b><br>・トレーニング記録に「ジム」欄。登録したジム名を選ぶと、そのジムのマシンが出ます<br>・マシンをタップすると種目と部位が入ります。種目を選ぶとそのジムのマシンと前回の重量・回数が出ます<br>・マシン登録にメモ（シート位置など）と部位を追加<br>・ジム・マシンの情報は自分で最初に1回登録する方式です（ジム施設データとの連携はありません）<br><br><b>v1.20 の変更点</b><br>・トレーニング記録に種目検索（41種目。選ぶと部位も自動で入る）<br>・種目ごとのフォームのコツと注意を表示（一般的な目安。専門家の指導の代わりではありません）<br><br><b>v1.19 の変更点</b><br>・食事の記録に食品検索（日本の食品106件。ごはん・肉・魚・卵・大豆・野菜・果物・外食・飲み物など。量の倍率つき）<br>・最近の食事から、ワンタップで再入力<br>・栄養値は手作業でまとめた概算で、食品成分表の全件データではありません<br><br><b>v1.18 の変更点</b><br>・複数プロフィール（家族用）。データ管理で追加・切り替え・名前変更・削除（最大6件。記録は完全に別管理）<br><br><b>v1.17 の変更点</b><br>・トレーニング・食事・身体記録・マシンの各一覧に「編集」「削除」を追加（誤入力を直せます）<br><br><b>v1.16 の変更点</b><br>・バックアップのリマインド（記録があり、7日以上書き出していないとホームに表示。「あとで」で3日間非表示）<br>・設定に前回のバックアップ日を表示<br><br><b>v1.15 の変更点</b><br>・トレーニング画面にセット間タイマー（60秒・90秒・2分・3分、一時停止・リセット、終了時に音と振動）<br><br><b>v1.14 の変更点</b><br>・食事画面の「今日の栄養合計」に、1日の目安に対する残りカロリー・たんぱく質を表示<br><br><b>v1.13 の変更点</b><br>・メニュー提案に「残りの食事」ボタン（「今日の残りで提案」）（今日記録した食事の分を引き、未記録の食事だけ提案）<br>・食事グラフの目安の文字が棒と重なる問題を修正<br><br><b>v1.12 の変更点</b><br>・レポートに水分の週間グラフ（目安2000ml。届いた日は緑）<br><br><b>v1.11 の変更点</b><br>・レポートに体脂肪の推移グラフ<br>・食事の週間集計（日別カロリー、平均、PFCバランス）<br>・日付が日本時間の0〜9時に前日になる不具合を修正（v1.2から存在）<br><br><b>v1.10 の変更点</b><br>・レポートに種目ごとの重量の伸びグラフ（日別の最大重量。2日以上の記録がある種目）<br><br><b>v1.9 の変更点</b><br>・メニュー提案で食べない食材（卵・大豆・魚・豚・鶏・乳製品など）を除外可能。候補も追加<br><br><b>v1.8 の変更点</b><br>・食事画面に1日の食事メニュー提案（目標カロリー・たんぱく質に合わせたルールベース。別の案・ワンタップ記録つき）<br><br><b>v1.7 の変更点</b><br>・部位ごとに最終トレーニング日（何日前）を表示<br>・レポートに体重の推移グラフ（目標体重の線つき）<br><br><b>v1.6 の変更点</b><br>・部位別分析に先週との差（セット数）を表示<br>・今週セット数が少ない部位のおすすめ種目を提案（ルールベース）<br><br><b>v1.5 の変更点</b><br>・人体モデルに今週の負荷を色で表示（「今週の負荷」ボタン。濃いほど今週のセット数が多い）<br><br><b>v1.4 の変更点</b><br>・部位別トレーニング分析（レポート画面。今週のセット数を部位ごとに集計）<br>・トレーニング記録に「部位」を追加（未選択なら種目名から自動判定）<br>・分析の目安は週10セット＝100%（ルールベース。医学的な推奨量ではありません）<br><br><b>v1.3 の変更点</b><br>・男女別の正面・背面専用ボディモデル（SVG）<br>・部位タップ／ボタンでのハイライト（胸・背中・肩・腕・腹部・腰・お尻・太もも・ふくらはぎ）<br>・開始時・現在・目標体重による目標達成進捗率（減量・増量対応）<br>・バージョン表記の更新。既存の記録データはそのまま引き継がれます</p><p class="notice"><b>未実装・外部連携なし</b><br>食事写真のAI認識／現在地ジム検索／マシン画像認識／外部AI接続／Apple Watch・HealthKit／BODY SCANの本格分析／フォームチェック／睡眠・回復管理／冷蔵庫連動／未来の身体シミュレーション／家族共有／クラウド同期・アカウント・課金</p></div>
 </section>
 </main>
 <nav>
@@ -430,7 +421,7 @@ function migrate(){
  if(!Array.isArray(p.goalHistory)){p.goalHistory=[];ch=true}
  if(p.startWeight==null||p.startWeight===''){const w=num(p.weight);if(w!=null){p.startWeight=w;p.startDate=null;p.startWeightMigrated=true;ch=true}}
  else if(typeof p.startWeight!=='number'){p.startWeight=num(p.startWeight);ch=true}
- if(db.appVersion!=='1.32'){db.appVersion='1.32';ch=true}
+ if(db.appVersion!=='1.33'){db.appVersion='1.33';ch=true}
  if(ch&&loadedOk)persist();
 }
 function fillProfileForm(){['name','height','weight','fat','target','startWeight','frequency','duration'].forEach(k=>{if(db.profile[k]!=null)set(k,db.profile[k])});
@@ -1475,62 +1466,6 @@ function progSug(name){
  const g=progSug0(name);if(!planValid())return g;
  const it=db.plan.items.find(x=>x.w!=null&&(x.name===name||sameEx(x.name,name)));
  return it&&!planDone(it)?{w:it.w,reps:it.reps,sets:it.sets,why:'今日のメニューの目安'}:g;
-}
-
-/* ===== v1.29: AIに相談（実験・端末内。WebLLMを使うときだけ読み込む） ===== */
-let AIW=null,AIE=null,AIID='',aiAbort=false;
-const AI_LIB='https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.84/+esm';
-function aiContext(){
- const p=db.profile||{},g=db.gym||'',r=recDays();
- const L=['利用者: '+(p.weight?'体重'+p.weight+'kg':'体重未入力')+(p.target?'、目標'+p.target+'kg':'')+'、'+(p.frequency||'週3回')+'、1回'+(p.duration||'45分')+'、目標の体型は'+(p.goal||'細マッチョ')];
- if(g){const ms=gymMachines(g).map(m=>m.name).slice(0,20);L.push('ジム: '+g+(ms.length?'（使えるマシン: '+ms.join('、')+'）':''))}
- L.push('部位の回復: '+PART_ORDER_REC.map(x=>x+'='+(r[x]==null?'未記録':r[x]<2?'回復中':'回復済み')).join('、'));
- const rc=db.training.slice(0,6).map(x=>(x.date||'')+' '+x.name+(+x.weight>0?' '+x.weight+'kg×'+(x.reps||'-')+'回×'+(x.sets||'-')+'set':''));
- if(rc.length)L.push('直近の記録: '+rc.join(' ／ '));
- return L.join('\n');
-}
-const AI_SYS='あなたは安全第一のトレーニングコーチです。日本語だけで、箇条書きで簡潔に答えます。回復中の部位は避けるよう提案します。マシンの一覧がある場合は、その中から選びます。痛みやしびれがあるときは中止して専門家に相談するよう伝えます。病気や薬など医療の判断はしません。分からないことは分からないと答えます。';
-function aiMsg(t,cls){const m=document.getElementById('aiMsg');if(!m)return;m.style.display=t?'':'none';m.textContent=t||'';m.style.color=cls==='ng'?'#c0392b':''}
-async function aiLoad(){
- if(!navigator.gpu)throw new Error('この端末では WebGPU が使えません（iOS 26以降のSafariが必要です）');
- if(!window.isSecureContext)throw new Error('https のページで開いてください');
- if(!AIW)AIW=await import(AI_LIB);
- const sel=document.getElementById('aiModel');
- if(sel&&sel.options.length<=1){
-  const list=((AIW.prebuiltAppConfig||{}).model_list||[]).filter(m=>m.model_id&&!/embed/i.test(m.model_id)&&m.vram_required_MB&&m.vram_required_MB<=3000).sort((a,b)=>a.vram_required_MB-b.vram_required_MB);
-  if(!list.length)throw new Error('使えるモデルの一覧を取得できませんでした');
-  let saved='';try{saved=localStorage.getItem('ai_body_planner_ai_model')||''}catch(e){}
-  sel.innerHTML=list.map(m=>'<option value="'+esc(m.model_id)+'">'+esc(m.model_id)+'（約'+Math.round(m.vram_required_MB)+'MB）</option>').join('');
-  const pref=list.find(m=>m.model_id===saved)||list.find(m=>/Qwen2\.5-1\.5B/i.test(m.model_id))||list[0];sel.value=pref.model_id;
- }
- const id=sel.value;
- try{localStorage.setItem('ai_body_planner_ai_model',id)}catch(e){}
- if(AIE&&AIID===id)return;
- if(AIE){try{await AIE.unload()}catch(e){}AIE=null}
- const pr=document.getElementById('aiProg');pr.style.display='';pr.value=0;
- AIE=await AIW.CreateMLCEngine(id,{initProgressCallback:p=>{pr.value=p.progress||0;aiMsg(p.text||'読み込み中…')}});
- AIID=id;pr.style.display='none';
-}
-async function aiAsk(){
- const go=document.getElementById('aiGo'),st=document.getElementById('aiStop'),out=document.getElementById('aiOut');
- const q=val('aiQ').trim();if(!q)return aiMsg('相談したいことを入力してください','ng');
- go.disabled=true;aiAbort=false;out.style.display='none';out.textContent='';
- try{
-  aiMsg('AIを準備しています…（初回は時間がかかります）');await aiLoad();
-  aiMsg('考え中…');st.disabled=false;out.style.display='';
-  const s=await AIE.chat.completions.create({messages:[{role:'system',content:AI_SYS},{role:'user',content:aiContext()+'\n\n相談: '+q}],stream:true,temperature:.6,max_tokens:500});
-  let t='';
-  for await(const c of s){
-   if(aiAbort){try{await AIE.interruptGenerate()}catch(e){}break}
-   const d=(c.choices&&c.choices[0]&&c.choices[0].delta&&c.choices[0].delta.content)||'';
-   if(d){t+=d;out.textContent=t}
-  }
-  aiMsg(aiAbort?'止めました。':'以上です。一般的な目安なので、体調に合わせて調整してください。痛みが出たら中止してください。');
- }catch(e){
-  aiMsg('AIを使えませんでした：'+String((e&&e.message)||e)+'（メモリ不足の場合は、小さいモデルを選んでください。ルールベースのメニューは通常どおり使えます）','ng');
-  const pr=document.getElementById('aiProg');if(pr)pr.style.display='none';
- }
- go.disabled=false;st.disabled=true;
 }
 
 /* ===== v1.31: マシン一覧の貼り付け ===== */
