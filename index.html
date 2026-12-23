@@ -4,33 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef7ff">
-<title>AI BODY PLANNER | MVP v1.33</title>
+<title>AI BODY PLANNER | MVP v1.34</title>
 <style>
-:root{--bg:#f2f8ff;--card:#fff;--ink:#24364b;--muted:#8293a7;--blue:#6daee8;--blue2:#dceeff;--mint:#dff5ed;--pink:#ffe8ef;--line:#e7eef6;--shadow:0 8px 28px #6d91b51a}
+:root{--bg:#f2f8ff;--card:#fff;--ink:#24364b;--muted:#5b6e82;--blue:#6daee8;--blue2:#dceeff;--mint:#dff5ed;--pink:#ffe8ef;--line:#e7eef6;--shadow:0 8px 28px #6d91b51a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
 button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:540px;margin:auto;min-height:100vh;padding-bottom:90px;background:var(--bg)}
-header{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;letter-spacing:.04em;font-size:17px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:3px}.avatar{width:38px;height:38px;border-radius:50%;background:var(--blue2);display:grid;place-items:center;color:#5795cc}
+header{padding:22px 20px 12px;display:flex;justify-content:space-between;align-items:center}.brand{font-weight:850;letter-spacing:.04em;font-size:17px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.16em;margin-top:3px}.avatar{width:38px;height:38px;border-radius:50%;background:var(--blue2);display:grid;place-items:center;color:#5795cc}
 main{padding:8px 16px 20px}.screen{display:none}.screen.active{display:block}.hello{font-size:13px;color:var(--muted);margin:4px 4px 6px}.headline{font-size:24px;font-weight:850;margin:0 4px 16px;line-height:1.35}
-.card{background:var(--card);border-radius:22px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow);border:1px solid #ffffff}.card-title{font-size:14px;font-weight:800;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}.sub{font-size:11px;color:var(--muted);font-weight:500}
-.hero{background:linear-gradient(135deg,#e6f3ff,#f4f8ff 58%,#e8f7f2);overflow:hidden;position:relative;padding:18px}.hero-top{display:flex;justify-content:space-between;align-items:flex-start}.hero h2{font-size:18px;margin:0 0 5px}.hero p{font-size:11px;color:#748da7;margin:0}.body-wrap{height:258px;display:flex;justify-content:center;align-items:center;margin-top:2px}
-.body-svg{height:256px;width:180px;overflow:visible}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.metric{background:#ffffffc9;border-radius:14px;padding:10px}.metric b{display:block;font-size:18px}.metric span{font-size:10px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{border-radius:18px;padding:15px;background:#fff;box-shadow:var(--shadow);min-height:104px;text-align:left;color:var(--ink)}.tile .ico{font-size:23px;margin-bottom:8px}.tile b{display:block;font-size:13px}.tile span{font-size:10px;color:var(--muted)}
+.card{background:var(--card);border-radius:22px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow);border:1px solid #ffffff}.card-title{font-size:16px;font-weight:800;margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}.sub{font-size:12px;color:var(--muted);font-weight:500}
+.hero{background:linear-gradient(135deg,#e6f3ff,#f4f8ff 58%,#e8f7f2);overflow:hidden;position:relative;padding:18px}.hero-top{display:flex;justify-content:space-between;align-items:flex-start}.hero h2{font-size:18px;margin:0 0 5px}.hero p{font-size:13px;color:#5b6e82;margin:0}.body-wrap{height:258px;display:flex;justify-content:center;align-items:center;margin-top:2px}
+.body-svg{height:256px;width:180px;overflow:visible}.metric-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.metric{background:#ffffffc9;border-radius:14px;padding:10px}.metric b{display:block;font-size:18px}.metric span{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{border-radius:18px;padding:15px;background:#fff;box-shadow:var(--shadow);min-height:104px;text-align:left;color:var(--ink)}.tile .ico{font-size:23px;margin-bottom:8px}.tile b{display:block;font-size:15px}.tile span{font-size:12px;color:var(--muted)}
 .statline{display:flex;gap:8px}.statline .metric{flex:1}.progress{height:7px;background:#edf2f7;border-radius:9px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:linear-gradient(90deg,#8bc5f2,#91d9c0);border-radius:9px}
-.btn{background:#78b7ec;color:white;border-radius:13px;padding:12px 15px;font-weight:750;font-size:13px}.btn.light{background:#eaf4ff;color:#4d8fc7}.btn.ghost{background:#f3f6fa;color:#64778c}.btn.danger{background:#fff0f0;color:#d46c6c}.btn.full{width:100%}
-.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.field{margin:10px 0}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fbfdff;color:var(--ink);outline:none}.field textarea{min-height:70px;resize:vertical}
-.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:8px 11px;border-radius:99px;background:#f1f6fb;color:#71869b;font-size:11px}.chip.selected{background:#dceeff;color:#4388c4;font-weight:800}
-.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:12px}.item:last-child{border:0}.item small{display:block;color:var(--muted);margin-top:4px}
+.btn{background:#3784cc;color:white;border-radius:13px;padding:12px 15px;font-weight:750;font-size:14px}.btn.light{background:#e4f0fd;color:#24669f}.btn.ghost{background:#eef2f7;color:#4f6478}.btn.danger{background:#fff0f0;color:#d46c6c}.btn.full{width:100%}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.field{margin:10px 0}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:11px;background:#fbfdff;color:var(--ink);outline:none}.field textarea{min-height:70px;resize:vertical}
+.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{padding:8px 11px;border-radius:99px;background:#f1f6fb;color:#4f6478;font-size:13px}.chip.selected{background:#dceeff;color:#4388c4;font-weight:800}
+.item{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:14px}.item:last-child{border:0}.item small{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-top:4px}
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(540px,100%);background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button strong{display:block;font-size:19px;margin-bottom:2px;font-weight:500}nav button.active{color:#4d98d5;font-weight:800}
-.notice{font-size:10px;color:var(--muted);line-height:1.6}.empty{padding:18px;text-align:center;color:var(--muted);font-size:12px}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:6px 3px 12px}.section-head h2{font-size:21px;margin:0}.back{background:none;color:#5795cc;font-size:12px}
-.partrow{display:grid;grid-template-columns:86px 1fr 56px;align-items:center;gap:10px;width:100%;padding:9px 4px;background:none;border:0;border-bottom:1px solid #e3ecf8;font:inherit;color:inherit;text-align:left;cursor:pointer}.partrow:last-child{border-bottom:0}.partrow .pn{font-weight:700;font-size:14px;white-space:nowrap}.partrow .pn small{display:block;font-weight:500;font-size:10px;color:#7a8ca6}.pbar{height:10px;border-radius:6px;background:#e6eefa;overflow:hidden}.pbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#8cc4f7,#4f9cf0)}.partrow .pv{text-align:right;font-weight:800;font-size:14px}.partrow .pv small{display:block;font-weight:500;font-size:10px;color:#7a8ca6}.df{font-style:normal;font-weight:700}.df.up{color:#2f9e6e}.df.dn{color:#d9774a}.df.eq{color:#7a8ca6}.itemact{display:flex;justify-content:flex-end;gap:8px;margin:-4px 0 10px}.itemact button{font:inherit;font-size:12px;padding:4px 12px;border-radius:12px;border:1px solid #cfe2fa;background:#fff;color:#3d86d8;cursor:pointer}.itemact .del{color:#d9774a;border-color:#f3d5c6}#editModal{position:fixed;inset:0;z-index:50;background:rgba(30,50,80,.45);display:flex;align-items:flex-end;justify-content:center}#editModal .sheet{width:100%;max-width:480px;max-height:88vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px 24px}#editModal .sheet h3{margin:0 0 10px;font-size:17px}.bs{fill:#b4c8e2;stroke:none}.ol{fill:none;stroke:#8aa4c8;stroke-width:1.2;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}.sk{fill:#b4c8e2;stroke:#8aa4c8;stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke}.sd{fill:#b9806c;opacity:.16;pointer-events:none}.hr{fill:var(--hair,#6e5c55);stroke:#5a463e;stroke-opacity:.35;stroke-width:1;pointer-events:none}.sh{fill:url(#shade);stroke:none;pointer-events:none}
+nav button{background:none;color:#64768a;font-size:12px;padding:4px 0}nav button strong{display:block;font-size:19px;margin-bottom:2px;font-weight:500}nav button.active{color:#2577bd;font-weight:800}
+.notice{font-size:13px;color:var(--muted);line-height:1.6}.empty{padding:18px;text-align:center;color:var(--muted);font-size:14px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:6px 3px 12px}.section-head h2{font-size:21px;margin:0}.back{background:none;color:#2f74b0;font-size:14px;padding:8px}
+.partrow{display:grid;grid-template-columns:86px 1fr 56px;align-items:center;gap:10px;width:100%;padding:9px 4px;background:none;border:0;border-bottom:1px solid #e3ecf8;font:inherit;color:inherit;text-align:left;cursor:pointer}.partrow:last-child{border-bottom:0}.partrow .pn{font-weight:700;font-size:14px;white-space:nowrap}.partrow .pn small{display:block;font-weight:500;font-size:12px;color:#5b6e82}.pbar{height:10px;border-radius:6px;background:#e6eefa;overflow:hidden}.pbar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#8cc4f7,#4f9cf0)}.partrow .pv{text-align:right;font-weight:800;font-size:14px}.partrow .pv small{display:block;font-weight:500;font-size:12px;color:#5b6e82}.df{font-style:normal;font-weight:700}.df.up{color:#2f9e6e}.df.dn{color:#d9774a}.df.eq{color:#7a8ca6}.itemact{display:flex;justify-content:flex-end;gap:8px;margin:-4px 0 10px}.itemact button{font:inherit;font-size:12px;padding:4px 12px;border-radius:12px;border:1px solid #cfe2fa;background:#fff;color:#3d86d8;cursor:pointer}.itemact .del{color:#d9774a;border-color:#f3d5c6}#editModal{position:fixed;inset:0;z-index:50;background:rgba(30,50,80,.45);display:flex;align-items:flex-end;justify-content:center}#editModal .sheet{width:100%;max-width:480px;max-height:88vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px 24px}#editModal .sheet h3{margin:0 0 10px;font-size:17px}.bs{fill:#b4c8e2;stroke:none}.ol{fill:none;stroke:#8aa4c8;stroke-width:1.2;stroke-linejoin:round;pointer-events:none;vector-effect:non-scaling-stroke}.sk{fill:#b4c8e2;stroke:#8aa4c8;stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke}.sd{fill:#b9806c;opacity:.16;pointer-events:none}.hr{fill:var(--hair,#6e5c55);stroke:#5a463e;stroke-opacity:.35;stroke-width:1;pointer-events:none}.sh{fill:url(#shade);stroke:none;pointer-events:none}
 .cl{fill:#d3e8fb;stroke:#a3c4e8;stroke-width:1;stroke-linejoin:round;pointer-events:none}.clt{fill:none;stroke:#93b9e2;stroke-width:1;stroke-linecap:round;pointer-events:none}
 .cb{fill:#e0f4ec;stroke:#a9d7c5;stroke-width:1;stroke-linejoin:round;pointer-events:none}.cs{fill:none;stroke:#a9d7c5;stroke-width:2.2;stroke-linecap:round;pointer-events:none}.dt{fill:none;stroke:#d1ab9b;stroke-width:1;stroke-linecap:round;opacity:.7;pointer-events:none}
 .rg{cursor:pointer}.rg path{fill:#eef4fc;stroke:#b4c8e2;stroke-width:.9;stroke-linejoin:round;vector-effect:non-scaling-stroke;transition:fill .25s}.rg:hover path{fill:#dbe8f8}.rg.hl path{fill:#4f9cf0;stroke:#3d86d8}
 .progress-card{margin-top:8px}.progress-card b{font-size:22px}.progress-card .ptext{display:block;margin-top:7px;line-height:1.6}
 @media(min-width:540px){body{padding:18px 0}.app{border-radius:28px;overflow:hidden;box-shadow:0 12px 50px #54799a22;min-height:calc(100vh - 36px)}nav{bottom:18px;border-radius:0 0 28px 28px}}
-.plhead b{font-size:17px;display:block}.plhead span{font-size:12px;color:#64778c}.plnote{font-size:12px;line-height:1.6;color:#64778c;margin:8px 0}.plstep{background:#f3f8fe;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px}.plstep small,.plitem small{display:block;font-size:12px;line-height:1.55;color:#64778c;margin-top:3px}.plitem{padding:14px 0;border-bottom:1px solid var(--line)}.pltop{display:flex;justify-content:space-between;gap:8px;font-size:15px}.pltop span{font-size:12px;color:#64778c;white-space:nowrap}.plmain{font-size:18px;font-weight:800;color:#2c6fc0;margin-top:4px}.plbtn{display:flex;gap:8px;margin-top:10px}.plbtn .btn{padding:11px 8px;flex:1;font-size:12px;white-space:nowrap}.plbtn .btn:first-child{flex:1.5}.plitem.done .pltop b,.plitem.done .plmain{color:#2e8a62}.plitem.done .plmain{font-size:14px}
+.plhead b{font-size:20px;display:block}.plhead span{font-size:14px;color:#4f6478}.plnote{font-size:13px;line-height:1.65;color:#4f6478;margin:8px 0}.plmsg{font-size:14px;line-height:1.6;background:#e4f5ec;color:#1f6b49;border-radius:12px;padding:10px 12px;margin:10px 0;font-weight:700}
+.plprog{height:8px;border-radius:6px;background:#e6eefa;overflow:hidden;margin:10px 0 4px}.plprog i{display:block;height:100%;background:#3a9d72;border-radius:6px;transition:width .3s}
+.plstep{background:#f1f6fd;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}.plstep small,.plbody small{display:block;font-size:13px;line-height:1.6;color:#4f6478;margin-top:4px}
+.plitem{border:1px solid var(--line);border-radius:16px;margin:8px 0;background:#fff;overflow:hidden}.plitem.open{border:2px solid #3784cc}.plitem.done{background:#f2faf6}.plrow{display:flex;align-items:center;gap:10px;width:100%;padding:12px;background:none;color:inherit;text-align:left;min-height:56px}
+.plno{flex:none;width:28px;height:28px;border-radius:50%;background:#e4f0fd;color:#24669f;display:grid;place-items:center;font-weight:800;font-size:14px}.plitem.done .plno{background:#3a9d72;color:#fff}.plnm{flex:1;min-width:0}.plnm b{display:block;font-size:16px}.plnm small{display:block;font-size:13px;color:#4f6478;margin-top:2px}.plpt{flex:none;font-size:12px;color:#4f6478}
+.plbody{padding:0 12px 14px}.stps{display:flex;gap:10px;margin:12px 0}.stp{flex:1;min-width:0}.stp label{display:block;font-size:13px;color:#4f6478;margin-bottom:4px;text-align:center}.stp>div{display:flex;align-items:center;border:1px solid #cfdeef;border-radius:14px;overflow:hidden;background:#fbfdff}.stp:first-child:nth-last-child(2){flex:1.25}.stp button{flex:none;width:42px;height:52px;background:#e4f0fd;color:#24669f;font-size:22px;font-weight:700;padding:0}.stp input{flex:1;min-width:0;width:100%;border:0;background:none;text-align:center;font-size:20px;font-weight:800;color:var(--ink);padding:0;height:52px;-moz-appearance:textfield}.stp input::-webkit-inner-spin-button,.stp input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.dots{display:flex;justify-content:center;gap:10px;margin:4px 0 12px}.dots i{font-style:normal;width:32px;height:32px;border-radius:50%;border:2px solid #b9cde3;color:#4f6478;display:grid;place-items:center;font-size:14px;font-weight:700}.dots i.on{background:#3a9d72;border-color:#3a9d72;color:#fff}.btn.plgo{font-size:17px;padding:16px;margin-top:4px}
+.plsub{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:8px 0}.plsub button{background:none;color:#24669f;font-size:14px;font-weight:700;padding:12px 8px}
+#trainTabs{display:flex;gap:4px;background:#e3edf8;border-radius:14px;padding:4px;margin-bottom:13px}#trainTabs button{flex:1;padding:12px 4px;border-radius:11px;background:none;color:#4f6478;font-size:15px;font-weight:700}#trainTabs button.on{background:#fff;color:#2470b3;box-shadow:0 2px 8px #6d91b52e}
+.hpt{font-size:22px;font-weight:850}#versionInfo summary{font-size:14px;font-weight:700;color:#24669f;padding:10px 0;cursor:pointer}
+#tmBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));width:min(508px,calc(100% - 24px));background:#1f4568;color:#fff;border-radius:18px;padding:10px 12px;z-index:6;box-shadow:0 10px 30px #1f456855}#tmBar.end{background:#1f7a52}.tmr{display:flex;align-items:center;gap:8px}.tmr>div{flex:1}.tmr small{display:block;font-size:12px;opacity:.9}.tmr b{font-size:24px;font-variant-numeric:tabular-nums}.tmr button{background:#ffffff26;color:#fff;border-radius:12px;padding:13px 12px;font-size:14px;font-weight:700;white-space:nowrap}.tml{height:4px;background:#ffffff33;border-radius:4px;margin-top:8px;overflow:hidden}.tml i{display:block;height:100%;background:#fff}
+.app{padding-bottom:170px}@media(min-width:540px){#tmBar{bottom:88px}}@media(max-width:359px){.stps{flex-direction:column}.plsub button{padding:10px 5px;font-size:13px}}
+#gymMachines summary{font-size:14px;font-weight:700;color:#24669f;padding:10px 0;cursor:pointer}#gymMachines .item{color:var(--ink)}
 </style>
 <meta name="theme-color" content="#eef7ff">
 <meta name="theme-color" content="#eef7ff">
@@ -51,12 +63,13 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
 </head>
 <body>
 <div class="app">
-<header><div class="brand">AI BODY PLANNER<small>YOUR BODY, YOUR JOURNEY · MVP 1.33</small></div><div class="avatar">✦</div></header>
+<header><div class="brand">AI BODY PLANNER<small>YOUR BODY, YOUR JOURNEY · MVP 1.34</small></div><div class="avatar">✦</div></header>
 <main>
 <section id="home" class="screen active">
 <div id="wizBanner" style="display:none;margin:0 0 12px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(79,156,240,.15);border:1px solid #cfe1fa"><b>まず設定しましょう</b><div style="color:#5a7391;font-size:13px;margin:4px 0 10px">体重・ジムなどを、1ステップずつ入れていきます（約1分）。</div><button class="btn full" onclick="wizOpen()">ステップで設定する</button></div>
 <div id="profChip" style="display:none;margin:0 0 8px"></div>
 <div id="backupBanner" style="display:none;margin:0 0 12px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(79,156,240,.15);border:1px solid #cfe2fa;font-size:14px"></div>
+<div class="card" id="homePlan" style="display:none"></div>
 <div class="hello" id="greeting">今日も一歩ずつ。</div><h1 class="headline">理想の自分に、<br>近づこう。</h1>
 <div class="card hero">
  <div class="hero-top"><div><h2 id="heroName">BODY PROFILE</h2><p id="goalText">目標を設定して、変化を記録しよう</p></div><button class="btn light" onclick="show('profile')">編集</button></div>
@@ -109,18 +122,13 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
 </section>
 <section id="training" class="screen">
 <div class="section-head"><h2>トレーニング</h2><button class="back" onclick="show('home')">戻る</button></div>
-<div class="card" id="planCard"><div class="card-title">今日のおすすめメニュー <span class="sub">記録と条件から自動で作成</span></div>
+<div id="trainTabs" role="tablist"><button type="button" role="tab" data-t="today" onclick="trainTabGo('today')">今日</button><button type="button" role="tab" data-t="rec" onclick="trainTabGo('rec')">記録</button><button type="button" role="tab" data-t="gym" onclick="trainTabGo('gym')">ジム</button></div>
+<div class="card" id="planCard" data-tab="today"><div class="card-title">今日のおすすめメニュー <span class="sub">自動で作成</span></div>
  <div id="generatedPlan"></div>
  <button type="button" class="btn light full" style="margin-top:12px" onclick="planAnother()">別の案を見る</button>
- <details style="margin-top:12px" id="planDet"><summary style="font-size:13px;font-weight:700;color:#4d8fc7;cursor:pointer;padding:8px 0">条件を変える（場所・時間・調子など）</summary><div id="planOpts"></div></details>
+ <details style="margin-top:12px" id="planDet"><summary style="font-size:13px;font-weight:700;color:#24669f;cursor:pointer;padding:8px 0">条件を変える（場所・時間・調子など）</summary><div id="planOpts"></div></details>
  </div>
-<div class="card" id="timerCard"><div class="card-title">セット間タイマー <span class="sub">休憩の目安</span></div>
- <div id="timerDisp" role="timer" aria-live="off" style="text-align:center;font-size:44px;font-weight:800;letter-spacing:1px;color:#2c6fc0;padding:4px 0">1:30</div>
- <div id="timerBar" style="height:8px;border-radius:5px;background:#e6eefa;overflow:hidden;margin:2px 0 12px"><i style="display:block;height:100%;width:0;background:#4f9cf0;border-radius:5px"></i></div>
- <div class="row" id="timerPresets" style="gap:8px"><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(60)">60秒</button><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(90)">90秒</button><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(120)">2分</button><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(180)">3分</button></div>
- <div class="row" style="margin-top:8px"><button class="btn full" id="timerBtn" onclick="timerToggle()">スタート</button><button class="btn light full" onclick="timerReset()">リセット</button></div>
- <small id="timerNote" style="display:block;margin-top:8px;color:#7a8ca6">終わると音と振動でお知らせします（端末の設定によっては鳴らない場合があります）。</small></div>
-<div class="card"><div class="card-title">トレーニングを記録</div>
+<div class="card" data-tab="rec"><div class="card-title">トレーニングを記録</div>
 <div class="field"><label>ジム</label><input id="gymSel" list="gymList" placeholder="登録したジム名（例：エニタイム渋谷）" oninput="gymPick(this.value)" autocomplete="off"><datalist id="gymList"></datalist><div id="gymMachines" style="margin-top:8px"></div></div>
 <div class="field"><label>種目を検索</label><input id="exSearch" type="search" placeholder="例：胸、スクワット、背中" oninput="exSearchRun()" autocomplete="off"><div id="exResults" style="margin-top:8px"></div></div>
 <div class="field"><label>種目</label><input id="exercise" placeholder="例：チェストプレス" oninput="exTipsFor(this.value)"></div>
@@ -129,15 +137,21 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
 <div class="row"><div class="field"><label>重量 kg</label><input id="setsWeight" type="number" step=".5" placeholder="30"></div><div class="field"><label>回数</label><input id="reps" type="number" placeholder="10"></div><div class="field"><label>セット</label><input id="sets" type="number" placeholder="3"></div></div>
 <div class="field"><label>メモ</label><input id="trainMemo" placeholder="フォーム・疲労感など"></div>
 <div id="prMsg" class="notice" style="display:none;margin-bottom:8px"></div><button class="btn full" onclick="addTraining()">記録する</button></div>
-<div class="card"><div class="card-title">ジム・マシン登録 <span class="sub">複数店舗対応</span></div>
+<div class="card" id="timerCard" data-tab="rec"><div class="card-title">セット間タイマー <span class="sub">休憩の目安</span></div>
+ <div id="timerDisp" role="timer" aria-live="off" style="text-align:center;font-size:44px;font-weight:800;letter-spacing:1px;color:#2c6fc0;padding:4px 0">1:30</div>
+ <div id="timerBar" style="height:8px;border-radius:5px;background:#e6eefa;overflow:hidden;margin:2px 0 12px"><i style="display:block;height:100%;width:0;background:#4f9cf0;border-radius:5px"></i></div>
+ <div class="row" id="timerPresets" style="gap:8px"><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(60)">60秒</button><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(90)">90秒</button><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(120)">2分</button><button class="btn light full" style="padding-left:4px;padding-right:4px" onclick="timerStart(180)">3分</button></div>
+ <div class="row" style="margin-top:8px"><button class="btn full" id="timerBtn" onclick="timerToggle()">スタート</button><button class="btn light full" onclick="timerReset()">リセット</button></div>
+ <small id="timerNote" style="display:block;margin-top:8px;color:#5b6e82">終わると音と振動でお知らせします（端末の設定によっては鳴らない場合があります）。</small></div>
+<div class="card" data-tab="gym"><div class="card-title">ジム・マシン登録 <span class="sub">複数店舗対応</span></div>
 <div class="field"><label>ジム名</label><input id="gymName" list="gymList" placeholder="ジム名・店舗名" autocomplete="off"></div><div class="field"><label>マシン名</label><input id="machineName" list="exNames" placeholder="例：ラットプルダウン" autocomplete="off"><datalist id="exNames"></datalist></div><div class="field"><label>メモ（任意）</label><input id="machineMemo" placeholder="例：シート位置4、ピン20kg刻み"></div>
 <button class="btn light full" onclick="addMachine()">ジム・マシンを登録</button><button class="btn light full" style="margin-top:8px" onclick="bulkMachines()">マシンを一括登録（チェーン名なら公式の主なマシン）</button><div class="field" style="margin-top:12px"><label>マシン一覧を貼り付けて登録</label><textarea id="machinePaste" placeholder="通っている店舗のホームページの「マシン一覧」をコピーして、ここに貼り付けます（1行に1台。「チェストプレス（胸）」「レッグプレス ×2」のような書き方もOK）" style="width:100%;min-height:90px;padding:10px;border:1px solid #d6e4f7;border-radius:12px;font:inherit"></textarea></div><button class="btn light full" onclick="pasteMachines()">貼り付けた一覧を、上のジム名で登録</button><div id="pasteMsg" class="notice" style="display:none;margin-top:8px" role="status"></div>
 <p class="notice" style="margin-top:8px">ジム名だけ入力して押すと、マシンをまとめて登録します。「コナミスポーツクラブ」「チョコザップ」は各公式サイトのマシン一覧から、それ以外は一般的な標準15種です。店舗によって置いてあるマシンは違うので、ないものは一覧の「削除」で消してください。</p><div id="machineList"></div><p class="notice">現在地検索・ジム施設データ連携は未接続です。ジム名とマシンは最初に1回だけ手動で登録すると、トレーニング記録の「ジム」欄に出ます。</p></div>
-<div class="card" id="progCard"><div class="card-title">プログラム <span class="sub">決まった流れで進める</span></div>
+<div class="card" id="progCard" data-tab="today"><div class="card-title">プログラム <span class="sub">決まった流れで進める</span></div>
  <div class="field"><label>プログラムを選ぶ</label><select id="progSel" onchange="progChoose(this.value)"></select></div>
  <div id="progToday" class="notice">プログラムを選ぶと、今日やる内容が順番に出ます。</div></div>
-<div class="card"><div class="card-title">次回の負荷目安</div><div class="field"><label>重量の提案方式</label><select id="progMode" onchange="setProgMode(this.value)"><option value="dp">回数が上限に届いたら重量アップ（8〜12回）</option><option value="55">5×5（5回×5セットできたら重量アップ）</option></select></div><div id="progressionHint" class="notice">トレーニングを記録すると、同じ種目の前回実績から次回の目安を表示します。</div></div>
- <div class="card"><div class="card-title">クイックメニュー <span class="sub">種目を選んで入力欄へ</span></div>
+<div class="card" data-tab="rec"><div class="card-title">次回の負荷目安</div><div class="field"><label>重量の提案方式</label><select id="progMode" onchange="setProgMode(this.value)"><option value="dp">回数が上限に届いたら重量アップ（8〜12回）</option><option value="55">5×5（5回×5セットできたら重量アップ）</option></select></div><div id="progressionHint" class="notice">トレーニングを記録すると、同じ種目の前回実績から次回の目安を表示します。</div></div>
+ <div class="card" data-tab="rec"><div class="card-title">クイックメニュー <span class="sub">種目を選んで入力欄へ</span></div>
  <div class="chips">
  <button class="chip" onclick="quickExercise('チェストプレス')">チェストプレス</button>
  <button class="chip" onclick="quickExercise('ラットプルダウン')">ラットプルダウン</button>
@@ -146,13 +160,13 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
  <button class="chip" onclick="quickExercise('アブドミナル')">アブドミナル</button>
  <button class="chip" onclick="quickExercise('ダンベルカール')">ダンベルカール</button>
  </div></div>
- <div class="card"><div class="card-title">記録履歴</div><div id="trainingList" class="empty">まだ記録がありません。</div></div>
+ <div class="card" data-tab="rec"><div class="card-title">記録履歴</div><div id="trainingList" class="empty">まだ記録がありません。</div></div>
 </section>
 <section id="food" class="screen">
 <div class="section-head"><h2>食事・栄養</h2><button class="back" onclick="show('home')">戻る</button></div>
 <div class="card"><div class="card-title">食事を記録</div>
 <div class="field"><label>食事区分</label><select id="meal"><option>朝食</option><option>昼食</option><option>夕食</option><option>間食</option></select></div>
-<div class="field"><label>食品を検索して入力</label><input id="foodSearch" type="search" placeholder="例：鶏むね、納豆、ごはん" oninput="foodSearchRun()" autocomplete="off"><div id="foodResults" style="margin-top:8px"></div><div id="foodMult" style="display:none;margin-top:8px"></div><small id="foodSrcNote" style="display:block;margin-top:6px;color:#7a8ca6">栄養値は食品成分表をもとにした概算の目安です（外食・市販品は特に幅があります）。入力後に数値は直せます。</small></div>
+<div class="field"><label>食品を検索して入力</label><input id="foodSearch" type="search" placeholder="例：鶏むね、納豆、ごはん" oninput="foodSearchRun()" autocomplete="off"><div id="foodResults" style="margin-top:8px"></div><div id="foodMult" style="display:none;margin-top:8px"></div><small id="foodSrcNote" style="display:block;margin-top:6px;color:#5b6e82">栄養値は食品成分表をもとにした概算の目安です（外食・市販品は特に幅があります）。入力後に数値は直せます。</small></div>
 <div class="field"><label>食べたもの</label><input id="foodName" placeholder="例：鶏むね肉、白米"></div>
 <div class="row"><div class="field"><label>カロリー kcal</label><input id="calories" type="number" placeholder="550"></div><div class="field"><label>たんぱく質 g</label><input id="protein" type="number" placeholder="35"></div></div>
 <div class="row"><div class="field"><label>脂質 g</label><input id="fatFood" type="number" placeholder="15"></div><div class="field"><label>炭水化物 g</label><input id="carbs" type="number" placeholder="65"></div></div>
@@ -206,9 +220,10 @@ nav button{background:none;color:#9aa9b8;font-size:9px;padding:4px 0}nav button 
  <div class="row" style="margin-top:10px"><button class="btn full" onclick="addProfile()">プロフィールを追加</button><button class="btn light full" onclick="renameProfile()">名前を変更</button></div>
  <p class="notice" style="margin-top:8px">プロフィールごとに記録は完全に分かれます。バックアップの書き出し・読み込み・データ削除は、いま使っているプロフィールだけが対象です。</p></div>
 <div class="card" id="backupInfoCard"><div class="card-title">バックアップ <span class="sub">データは端末内にのみ保存されます</span></div><p id="lastBackupInfo" class="notice"></p></div>
-<div class="card" id="versionInfo"><div class="card-title">バージョン情報 <span class="sub">MVP 1.33</span></div><p class="notice"><b>v1.33 の変更点</b><br>・「AIに相談（実験）」を外しました。メニュー作りは「今日のおすすめメニュー」が行います<br><br><b>v1.32 の変更点</b><br>・「今日のおすすめメニュー」を作り直しました。目標・時間・場所・経験・調子・痛みのある部位・部位の回復・今週のセット数・前回の記録から、種目、重さ、回数、セット、休憩を決めます<br>・その日のメニューは固定され、記録すると「済み」になります。種目ごとの「変更」、全体の「別の案」もできます<br>・自宅向けの自重種目を7つ追加<br><br><b>v1.31 の変更点</b><br>・マシン登録に「一覧の貼り付け」を追加。通っている店舗のホームページのマシン一覧をコピーして貼ると、まとめて登録されます（部位は自動推定。違えば編集できます）<br>・エニタイム・JOYFITなど、チェーン共通の一覧がないジム向けです<br><br><b>v1.30 の変更点</b><br>・「チョコザップ」と入力して一括登録すると、チョコザップ公式サイトに載っているマシン10種を登録します（店舗により異なります）<br>・エニタイムは公式がメーカー名のみ、JOYFITは店舗ごとの情報のため、標準15種です<br><br><b>v1.29 の変更点</b><br>・トレーニング画面に「AIに相談（実験）」を追加。端末の中で小さなAIが動き、入力内容は外に送られません（初回にモデルのダウンロード。iOS 26以降のSafariが必要）<br>・プロフィール・ジムのマシン・部位の回復度・直近の記録をAIに渡して、メニューを相談できます<br>・動かない端末では案内だけが出て、他の機能には影響しません。回答は一般的な目安です<br><br><b>v1.28 の変更点</b><br>・種目を選ぶと出る「次回の目安」の下に、「目安を入力」「前回と同じ」ボタンを追加（重量・回数・セットがワンタップで入ります）<br>・プログラムを2種追加（お尻・脚を重点的に／肩・腕を伸ばす）<br><br><b>v1.27 の変更点</b><br>・プログラム集を追加（初心者全身／5×5／上下分割／押す・引く・脚／マシン中心／自宅自重）。順番に今日の内容が出ます<br>・部位ごとの回復度をレポートに表示（最後のトレーニングからの経過日数による目安）<br>・今日のメニューの自動作成は、回復済みの部位を優先します<br>・どれも一般的な目安です。体調や痛みを優先してください<br><br><b>v1.26 の変更点</b><br>・はじめての設定をステップ式に（モデル→体重→運動ペース→ジム→完了の5ステップ）<br>・初めて開いたときに自動で出ます。あとでもホームの案内とプロフィール画面の「ステップで設定する」から開けます<br>・すでに記録のある方には自動では出ません<br><br><b>v1.25 の変更点</b><br>・前回の記録から、次回の重量・回数・セット数を自動で提案します（種目を選ぶとコツの下に表示）<br>・方式は2種類：回数が上限（12回）に届いたら重量アップ／5×5<br>・今日のメニューにも、前回→次の目安を表示<br>・提案は一般的な目安です。体調やフォームを優先してください<br><br><b>v1.24 の変更点</b><br>・ジム名の入力欄に、主なチェーンジム名の候補を表示<br>・「コナミスポーツクラブ」は、コナミ公式サイトの「主なマシン」16種を一括登録できます（店舗により導入機種は異なります）<br>・他のチェーンは、公式サイトでマシン一覧を確認できていないため標準15種です。各店舗のマシンの自動取得はできません<br><br><b>v1.23 の変更点</b><br>・食事メニューも、食事画面を開くと自動で表示されます<br>・今日のトレーニングメニューは、運動画面を開くと、今週の負荷が少ない部位で自動作成されます。ジムを選んでいると、そのジムの登録マシンから組みます（前回の重量つき）<br>・ジム名だけ入れて「標準マシン15種を一括登録」で、よくあるマシンをまとめて登録できます（ない機種は削除）<br>・実在のジムのマシン情報は取り込めません。標準マシンは一般的な例です<br><br><b>v1.22 の変更点</b><br>・種目ごとの自己ベスト一覧を追加（最大重量・日付・推定1RMの目安）<br>・記録したとき、自己ベストを更新するとお知らせが出ます<br>・種目の推移グラフの下にも自己ベストを表示<br>・推定1RMは目安式で、実際の限界重量とは異なります<br><br><b>v1.21 の変更点</b><br>・トレーニング記録に「ジム」欄。登録したジム名を選ぶと、そのジムのマシンが出ます<br>・マシンをタップすると種目と部位が入ります。種目を選ぶとそのジムのマシンと前回の重量・回数が出ます<br>・マシン登録にメモ（シート位置など）と部位を追加<br>・ジム・マシンの情報は自分で最初に1回登録する方式です（ジム施設データとの連携はありません）<br><br><b>v1.20 の変更点</b><br>・トレーニング記録に種目検索（41種目。選ぶと部位も自動で入る）<br>・種目ごとのフォームのコツと注意を表示（一般的な目安。専門家の指導の代わりではありません）<br><br><b>v1.19 の変更点</b><br>・食事の記録に食品検索（日本の食品106件。ごはん・肉・魚・卵・大豆・野菜・果物・外食・飲み物など。量の倍率つき）<br>・最近の食事から、ワンタップで再入力<br>・栄養値は手作業でまとめた概算で、食品成分表の全件データではありません<br><br><b>v1.18 の変更点</b><br>・複数プロフィール（家族用）。データ管理で追加・切り替え・名前変更・削除（最大6件。記録は完全に別管理）<br><br><b>v1.17 の変更点</b><br>・トレーニング・食事・身体記録・マシンの各一覧に「編集」「削除」を追加（誤入力を直せます）<br><br><b>v1.16 の変更点</b><br>・バックアップのリマインド（記録があり、7日以上書き出していないとホームに表示。「あとで」で3日間非表示）<br>・設定に前回のバックアップ日を表示<br><br><b>v1.15 の変更点</b><br>・トレーニング画面にセット間タイマー（60秒・90秒・2分・3分、一時停止・リセット、終了時に音と振動）<br><br><b>v1.14 の変更点</b><br>・食事画面の「今日の栄養合計」に、1日の目安に対する残りカロリー・たんぱく質を表示<br><br><b>v1.13 の変更点</b><br>・メニュー提案に「残りの食事」ボタン（「今日の残りで提案」）（今日記録した食事の分を引き、未記録の食事だけ提案）<br>・食事グラフの目安の文字が棒と重なる問題を修正<br><br><b>v1.12 の変更点</b><br>・レポートに水分の週間グラフ（目安2000ml。届いた日は緑）<br><br><b>v1.11 の変更点</b><br>・レポートに体脂肪の推移グラフ<br>・食事の週間集計（日別カロリー、平均、PFCバランス）<br>・日付が日本時間の0〜9時に前日になる不具合を修正（v1.2から存在）<br><br><b>v1.10 の変更点</b><br>・レポートに種目ごとの重量の伸びグラフ（日別の最大重量。2日以上の記録がある種目）<br><br><b>v1.9 の変更点</b><br>・メニュー提案で食べない食材（卵・大豆・魚・豚・鶏・乳製品など）を除外可能。候補も追加<br><br><b>v1.8 の変更点</b><br>・食事画面に1日の食事メニュー提案（目標カロリー・たんぱく質に合わせたルールベース。別の案・ワンタップ記録つき）<br><br><b>v1.7 の変更点</b><br>・部位ごとに最終トレーニング日（何日前）を表示<br>・レポートに体重の推移グラフ（目標体重の線つき）<br><br><b>v1.6 の変更点</b><br>・部位別分析に先週との差（セット数）を表示<br>・今週セット数が少ない部位のおすすめ種目を提案（ルールベース）<br><br><b>v1.5 の変更点</b><br>・人体モデルに今週の負荷を色で表示（「今週の負荷」ボタン。濃いほど今週のセット数が多い）<br><br><b>v1.4 の変更点</b><br>・部位別トレーニング分析（レポート画面。今週のセット数を部位ごとに集計）<br>・トレーニング記録に「部位」を追加（未選択なら種目名から自動判定）<br>・分析の目安は週10セット＝100%（ルールベース。医学的な推奨量ではありません）<br><br><b>v1.3 の変更点</b><br>・男女別の正面・背面専用ボディモデル（SVG）<br>・部位タップ／ボタンでのハイライト（胸・背中・肩・腕・腹部・腰・お尻・太もも・ふくらはぎ）<br>・開始時・現在・目標体重による目標達成進捗率（減量・増量対応）<br>・バージョン表記の更新。既存の記録データはそのまま引き継がれます</p><p class="notice"><b>未実装・外部連携なし</b><br>食事写真のAI認識／現在地ジム検索／マシン画像認識／外部AI接続／Apple Watch・HealthKit／BODY SCANの本格分析／フォームチェック／睡眠・回復管理／冷蔵庫連動／未来の身体シミュレーション／家族共有／クラウド同期・アカウント・課金</p></div>
+<div class="card" id="versionInfo"><div class="card-title">バージョン情報 <span class="sub">MVP 1.34</span></div><p class="notice"><b>v1.34 の変更点</b><br>・メニューの中で、セットごとに「できた」を押すだけで記録できます。重さと回数は＋−で直せます<br>・セットを終えると休憩タイマーが自動で始まり、残り時間が画面の下に出ます<br>・「運動」を「今日」「記録」「ジム」の3つのタブに分けました<br>・ホームの一番上から、今日のメニューを始められます<br>・文字を大きく、濃くしました</p><details><summary>これまでの変更点</summary><p class="notice"><b>v1.33 の変更点</b><br>・「AIに相談（実験）」を外しました。メニュー作りは「今日のおすすめメニュー」が行います<br><br><b>v1.32 の変更点</b><br>・「今日のおすすめメニュー」を作り直しました。目標・時間・場所・経験・調子・痛みのある部位・部位の回復・今週のセット数・前回の記録から、種目、重さ、回数、セット、休憩を決めます<br>・その日のメニューは固定され、記録すると「済み」になります。種目ごとの「変更」、全体の「別の案」もできます<br>・自宅向けの自重種目を7つ追加<br><br><b>v1.31 の変更点</b><br>・マシン登録に「一覧の貼り付け」を追加。通っている店舗のホームページのマシン一覧をコピーして貼ると、まとめて登録されます（部位は自動推定。違えば編集できます）<br>・エニタイム・JOYFITなど、チェーン共通の一覧がないジム向けです<br><br><b>v1.30 の変更点</b><br>・「チョコザップ」と入力して一括登録すると、チョコザップ公式サイトに載っているマシン10種を登録します（店舗により異なります）<br>・エニタイムは公式がメーカー名のみ、JOYFITは店舗ごとの情報のため、標準15種です<br><br><b>v1.29 の変更点</b><br>・トレーニング画面に「AIに相談（実験）」を追加。端末の中で小さなAIが動き、入力内容は外に送られません（初回にモデルのダウンロード。iOS 26以降のSafariが必要）<br>・プロフィール・ジムのマシン・部位の回復度・直近の記録をAIに渡して、メニューを相談できます<br>・動かない端末では案内だけが出て、他の機能には影響しません。回答は一般的な目安です<br><br><b>v1.28 の変更点</b><br>・種目を選ぶと出る「次回の目安」の下に、「目安を入力」「前回と同じ」ボタンを追加（重量・回数・セットがワンタップで入ります）<br>・プログラムを2種追加（お尻・脚を重点的に／肩・腕を伸ばす）<br><br><b>v1.27 の変更点</b><br>・プログラム集を追加（初心者全身／5×5／上下分割／押す・引く・脚／マシン中心／自宅自重）。順番に今日の内容が出ます<br>・部位ごとの回復度をレポートに表示（最後のトレーニングからの経過日数による目安）<br>・今日のメニューの自動作成は、回復済みの部位を優先します<br>・どれも一般的な目安です。体調や痛みを優先してください<br><br><b>v1.26 の変更点</b><br>・はじめての設定をステップ式に（モデル→体重→運動ペース→ジム→完了の5ステップ）<br>・初めて開いたときに自動で出ます。あとでもホームの案内とプロフィール画面の「ステップで設定する」から開けます<br>・すでに記録のある方には自動では出ません<br><br><b>v1.25 の変更点</b><br>・前回の記録から、次回の重量・回数・セット数を自動で提案します（種目を選ぶとコツの下に表示）<br>・方式は2種類：回数が上限（12回）に届いたら重量アップ／5×5<br>・今日のメニューにも、前回→次の目安を表示<br>・提案は一般的な目安です。体調やフォームを優先してください<br><br><b>v1.24 の変更点</b><br>・ジム名の入力欄に、主なチェーンジム名の候補を表示<br>・「コナミスポーツクラブ」は、コナミ公式サイトの「主なマシン」16種を一括登録できます（店舗により導入機種は異なります）<br>・他のチェーンは、公式サイトでマシン一覧を確認できていないため標準15種です。各店舗のマシンの自動取得はできません<br><br><b>v1.23 の変更点</b><br>・食事メニューも、食事画面を開くと自動で表示されます<br>・今日のトレーニングメニューは、運動画面を開くと、今週の負荷が少ない部位で自動作成されます。ジムを選んでいると、そのジムの登録マシンから組みます（前回の重量つき）<br>・ジム名だけ入れて「標準マシン15種を一括登録」で、よくあるマシンをまとめて登録できます（ない機種は削除）<br>・実在のジムのマシン情報は取り込めません。標準マシンは一般的な例です<br><br><b>v1.22 の変更点</b><br>・種目ごとの自己ベスト一覧を追加（最大重量・日付・推定1RMの目安）<br>・記録したとき、自己ベストを更新するとお知らせが出ます<br>・種目の推移グラフの下にも自己ベストを表示<br>・推定1RMは目安式で、実際の限界重量とは異なります<br><br><b>v1.21 の変更点</b><br>・トレーニング記録に「ジム」欄。登録したジム名を選ぶと、そのジムのマシンが出ます<br>・マシンをタップすると種目と部位が入ります。種目を選ぶとそのジムのマシンと前回の重量・回数が出ます<br>・マシン登録にメモ（シート位置など）と部位を追加<br>・ジム・マシンの情報は自分で最初に1回登録する方式です（ジム施設データとの連携はありません）<br><br><b>v1.20 の変更点</b><br>・トレーニング記録に種目検索（41種目。選ぶと部位も自動で入る）<br>・種目ごとのフォームのコツと注意を表示（一般的な目安。専門家の指導の代わりではありません）<br><br><b>v1.19 の変更点</b><br>・食事の記録に食品検索（日本の食品106件。ごはん・肉・魚・卵・大豆・野菜・果物・外食・飲み物など。量の倍率つき）<br>・最近の食事から、ワンタップで再入力<br>・栄養値は手作業でまとめた概算で、食品成分表の全件データではありません<br><br><b>v1.18 の変更点</b><br>・複数プロフィール（家族用）。データ管理で追加・切り替え・名前変更・削除（最大6件。記録は完全に別管理）<br><br><b>v1.17 の変更点</b><br>・トレーニング・食事・身体記録・マシンの各一覧に「編集」「削除」を追加（誤入力を直せます）<br><br><b>v1.16 の変更点</b><br>・バックアップのリマインド（記録があり、7日以上書き出していないとホームに表示。「あとで」で3日間非表示）<br>・設定に前回のバックアップ日を表示<br><br><b>v1.15 の変更点</b><br>・トレーニング画面にセット間タイマー（60秒・90秒・2分・3分、一時停止・リセット、終了時に音と振動）<br><br><b>v1.14 の変更点</b><br>・食事画面の「今日の栄養合計」に、1日の目安に対する残りカロリー・たんぱく質を表示<br><br><b>v1.13 の変更点</b><br>・メニュー提案に「残りの食事」ボタン（「今日の残りで提案」）（今日記録した食事の分を引き、未記録の食事だけ提案）<br>・食事グラフの目安の文字が棒と重なる問題を修正<br><br><b>v1.12 の変更点</b><br>・レポートに水分の週間グラフ（目安2000ml。届いた日は緑）<br><br><b>v1.11 の変更点</b><br>・レポートに体脂肪の推移グラフ<br>・食事の週間集計（日別カロリー、平均、PFCバランス）<br>・日付が日本時間の0〜9時に前日になる不具合を修正（v1.2から存在）<br><br><b>v1.10 の変更点</b><br>・レポートに種目ごとの重量の伸びグラフ（日別の最大重量。2日以上の記録がある種目）<br><br><b>v1.9 の変更点</b><br>・メニュー提案で食べない食材（卵・大豆・魚・豚・鶏・乳製品など）を除外可能。候補も追加<br><br><b>v1.8 の変更点</b><br>・食事画面に1日の食事メニュー提案（目標カロリー・たんぱく質に合わせたルールベース。別の案・ワンタップ記録つき）<br><br><b>v1.7 の変更点</b><br>・部位ごとに最終トレーニング日（何日前）を表示<br>・レポートに体重の推移グラフ（目標体重の線つき）<br><br><b>v1.6 の変更点</b><br>・部位別分析に先週との差（セット数）を表示<br>・今週セット数が少ない部位のおすすめ種目を提案（ルールベース）<br><br><b>v1.5 の変更点</b><br>・人体モデルに今週の負荷を色で表示（「今週の負荷」ボタン。濃いほど今週のセット数が多い）<br><br><b>v1.4 の変更点</b><br>・部位別トレーニング分析（レポート画面。今週のセット数を部位ごとに集計）<br>・トレーニング記録に「部位」を追加（未選択なら種目名から自動判定）<br>・分析の目安は週10セット＝100%（ルールベース。医学的な推奨量ではありません）<br><br><b>v1.3 の変更点</b><br>・男女別の正面・背面専用ボディモデル（SVG）<br>・部位タップ／ボタンでのハイライト（胸・背中・肩・腕・腹部・腰・お尻・太もも・ふくらはぎ）<br>・開始時・現在・目標体重による目標達成進捗率（減量・増量対応）<br>・バージョン表記の更新。既存の記録データはそのまま引き継がれます</p><p class="notice"><b>未実装・外部連携なし</b><br>食事写真のAI認識／現在地ジム検索／マシン画像認識／外部AI接続／Apple Watch・HealthKit／BODY SCANの本格分析／フォームチェック／睡眠・回復管理／冷蔵庫連動／未来の身体シミュレーション／家族共有／クラウド同期・アカウント・課金</p></details></div>
 </section>
 </main>
+<div id="tmBar" style="display:none" role="timer"><div class="tmr"><div><small id="tmBarL"></small><b id="tmBarT"></b></div><button type="button" onclick="timerPlus()">＋30秒</button><button type="button" onclick="timerClose()">終わる</button></div><div class="tml"><i id="tmBarI"></i></div></div>
 <nav>
 <button class="active" data-screen="home" onclick="show('home')"><strong>⌂</strong>ホーム</button>
 <button data-screen="training" onclick="show('training')"><strong>♧</strong>運動</button>
@@ -421,7 +436,7 @@ function migrate(){
  if(!Array.isArray(p.goalHistory)){p.goalHistory=[];ch=true}
  if(p.startWeight==null||p.startWeight===''){const w=num(p.weight);if(w!=null){p.startWeight=w;p.startDate=null;p.startWeightMigrated=true;ch=true}}
  else if(typeof p.startWeight!=='number'){p.startWeight=num(p.startWeight);ch=true}
- if(db.appVersion!=='1.33'){db.appVersion='1.33';ch=true}
+ if(db.appVersion!=='1.34'){db.appVersion='1.34';ch=true}
  if(ch&&loadedOk)persist();
 }
 function fillProfileForm(){['name','height','weight','fat','target','startWeight','frequency','duration'].forEach(k=>{if(db.profile[k]!=null)set(k,db.profile[k])});
@@ -672,19 +687,19 @@ function dayTargets(){
 function renderNutriRest(){
  const el=document.getElementById('nutriRest');if(!el)return;
  const t=dayTargets();
- if(!t){el.innerHTML='<small style="color:#7a8ca6">プロフィールで体重を入力すると、1日の目安と残りが表示されます。</small>';return}
+ if(!t){el.innerHTML='<small style="color:#5b6e82">プロフィールで体重を入力すると、1日の目安と残りが表示されます。</small>';return}
  const ek=sum(db.food,'cal'),ep=sum(db.food,'p'),pk=Math.min(100,Math.round(ek/t.k*100)),pp=Math.min(100,Math.round(ep/t.p*100));
  const restK=t.k-ek,restP=t.p-ep;
  const bar=(pc,col)=>'<div style="height:8px;border-radius:5px;background:#e6eefa;overflow:hidden;margin:4px 0 8px"><i style="display:block;height:100%;width:'+pc+'%;background:'+col+';border-radius:5px"></i></div>';
  el.innerHTML='<div style="display:flex;justify-content:space-between;font-size:13px"><span>カロリー '+ek+' / '+t.k+'kcal</span><b>'+(restK>0?'残り '+restK+'kcal':'目安に到達')+'</b></div>'+bar(pk,restK<0?'#d9774a':'#4f9cf0')
   +'<div style="display:flex;justify-content:space-between;font-size:13px"><span>たんぱく質 '+ep+' / '+t.p+'g</span><b>'+(restP>0?'あと '+restP+'g':'目安に到達')+'</b></div>'+bar(pp,'#2f9e6e')
-  +'<small style="color:#7a8ca6">'+(restK>150?'下の「1日の食事メニュー提案」の「残りの食事」で、残りに合う提案が出せます。':restK<-150?'目安を超えています。次の食事で調整しましょう。':'')+'</small>';
+  +'<small style="color:#5b6e82">'+(restK>150?'下の「1日の食事メニュー提案」の「残りの食事」で、残りに合う提案が出せます。':restK<-150?'目安を超えています。次の食事で調整しましょう。':'')+'</small>';
 }
 
 /* ===== v1.15: セット間タイマー（終了時刻ベースなので画面が止まってもずれにくい）===== */
 let tmTotal=90,tmEnd=0,tmLeft=90,tmRun=false,tmId=null;
 function tmFmt(sec){sec=Math.max(0,Math.ceil(sec));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
-function tmDraw(){
+function tmDraw0(){
  const d=document.getElementById('timerDisp');if(!d)return;
  d.textContent=tmFmt(tmLeft);
  const b=document.querySelector('#timerBar i');if(b)b.style.width=Math.min(100,Math.max(0,(1-tmLeft/tmTotal)*100))+'%';
@@ -697,12 +712,12 @@ function tmTick(){
  tmDraw();
 }
 function tmStop(){tmRun=false;if(tmId){clearInterval(tmId);tmId=null}}
-function tmAlert(){
+function tmAlert0(){
  try{if(navigator.vibrate)navigator.vibrate([300,150,300])}catch(e){}
  try{const C=window.AudioContext||window.webkitAudioContext;if(C){const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start();o.stop(c.currentTime+.5);setTimeout(()=>{try{c.close()}catch(e){}},900)}}catch(e){}
  const n=document.getElementById('timerNote');if(n)n.textContent='休憩おわり。次のセットへ！';
 }
-function timerStart(sec){tmStop();tmTotal=sec;tmLeft=sec;tmEnd=Date.now()+sec*1000;tmRun=true;tmId=setInterval(tmTick,250);tmDraw();const n=document.getElementById('timerNote');if(n)n.textContent=tmFmt(sec)+' の休憩を開始しました。'}
+function timerStart0(sec){tmStop();tmTotal=sec;tmLeft=sec;tmEnd=Date.now()+sec*1000;tmRun=true;tmId=setInterval(tmTick,250);tmDraw();const n=document.getElementById('timerNote');if(n)n.textContent=tmFmt(sec)+' の休憩を開始しました。'}
 function timerToggle(){
  if(tmRun){tmLeft=Math.max(0,(tmEnd-Date.now())/1000);tmStop();tmDraw();return}
  if(tmLeft<=0)tmLeft=tmTotal;
@@ -824,7 +839,7 @@ function foodSearchRun(){
  if(!q){
   const seen=new Set(),rc=[];
   db.food.forEach(x=>{const n=String(x.name||'').trim();if(n&&!seen.has(n)&&rc.length<8){seen.add(n);rc.push(x)}});
-  box.innerHTML=rc.length?'<small style="color:#7a8ca6">最近の食事</small><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+rc.map((x,i)=>'<button type="button" class="chip" onclick="pickRecent('+db.food.indexOf(x)+')">'+esc(String(x.name).slice(0,14))+'</button>').join('')+'</div>':'';
+  box.innerHTML=rc.length?'<small style="color:#5b6e82">最近の食事</small><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+rc.map((x,i)=>'<button type="button" class="chip" onclick="pickRecent('+db.food.indexOf(x)+')">'+esc(String(x.name).slice(0,14))+'</button>').join('')+'</div>':'';
   return;
  }
  const terms=q.split(/\s+/).filter(Boolean);
@@ -841,7 +856,7 @@ function pickFood(i){
  const f=FOOD_DB[i];
  document.getElementById('foodResults').innerHTML='<div class="notice"><b>'+esc(f[0])+'</b>（'+esc(f[1])+'）を入力欄に入れました。量を変えるときは下のボタンを押してください。</div>';
  const mu=document.getElementById('foodMult');mu.style.display='';
- mu.innerHTML='<small style="color:#7a8ca6">量</small><div style="display:flex;gap:6px;margin-top:6px">'+[.5,1,1.5,2,3].map(m=>'<button type="button" class="chip'+(m===1?' selected':'')+'" onclick="setMult('+m+',this)">×'+m+'</button>').join('')+'</div>';
+ mu.innerHTML='<small style="color:#5b6e82">量</small><div style="display:flex;gap:6px;margin-top:6px">'+[.5,1,1.5,2,3].map(m=>'<button type="button" class="chip'+(m===1?' selected':'')+'" onclick="setMult('+m+',this)">×'+m+'</button>').join('')+'</div>';
 }
 function setMult(m,b){foodMul=m;foodFill();document.querySelectorAll('#foodMult .chip').forEach(c=>c.classList.toggle('selected',c===b))}
 function pickRecent(i){
@@ -899,7 +914,7 @@ function gymShow(){
  const g=db.gym||'';
  if(!g){box.innerHTML='';return}
  const ms=db.machines.map((m,i)=>({m,i})).filter(o=>o.m.gym===g);
- box.innerHTML=ms.length?'<small style="display:block;margin-bottom:4px;opacity:.75">'+esc(g)+'のマシン（タップで種目に入ります）</small>'+ms.map(o=>'<button type="button" class="item" style="width:100%;text-align:left;font:inherit;cursor:pointer;background:none;border:0;border-bottom:1px solid #e3ecf8" onclick="pickMachine('+o.i+')"><div><b>'+esc(o.m.name)+'</b><small>'+esc(o.m.part||'')+(o.m.memo?(o.m.part?' ・ ':'')+esc(o.m.memo):'')+'</small></div></button>').join(''):'<div class="empty">「'+esc(g)+'」のマシンはまだ未登録です。<button type="button" class="btn light" style="margin-top:8px;width:100%" onclick="bulkMachines(db.gym)">マシンを一括登録する</button><br><small>ない機種は後で削除できます。1台ずつ登録するときは、下の「ジム・マシン登録」から。</small></div>';
+ box.innerHTML=ms.length?'<details><summary>'+esc(g)+'のマシンから選ぶ（'+ms.length+'台）</summary>'+ms.map(o=>'<button type="button" class="item" style="width:100%;text-align:left;font:inherit;cursor:pointer;background:none;border:0;border-bottom:1px solid #e3ecf8" onclick="pickMachine('+o.i+')"><div><b>'+esc(o.m.name)+'</b><small>'+esc(o.m.part||'')+(o.m.memo?(o.m.part?' ・ ':'')+esc(o.m.memo):'')+'</small></div></button>').join('')+'</details>':'<div class="empty">「'+esc(g)+'」のマシンはまだ未登録です。<button type="button" class="btn light" style="margin-top:8px;width:100%" onclick="bulkMachines(db.gym)">マシンを一括登録する</button><br><small>ない機種は後で削除できます。1台ずつ登録するときは、下の「ジム・マシン登録」から。</small></div>';
 }
 function pickMachine(i){
  const m=db.machines[i];if(!m)return;
@@ -957,7 +972,7 @@ function addTraining(){
 let workoutManual=false;
 function show(id){
  show0(id);
- if(id==='training')autoWorkout();
+ if(id==='training'){trainTab('today');autoWorkout()}
  if(id==='food')autoMenu();
  if(id==='report'){try{recRefresh()}catch(e){}}
  if(id==='training'){try{progShow()}catch(e){}}
@@ -1094,7 +1109,7 @@ function wizDraw(){
  if(s===4){const g=db.gym||'',n=g?db.machines.filter(m=>m.gym===g).length:0;body='<div class="card" style="margin:0 0 12px"><div class="item"><div><b>モデル・目標</b><small>'+esc(p.gender||'')+' ／ '+esc(p.goal||'')+'</small></div></div><div class="item"><div><b>体重</b><small>'+esc(p.weight||'未入力')+'kg'+(p.target?' → 目標 '+esc(p.target)+'kg':'')+'</small></div></div><div class="item"><div><b>運動</b><small>'+esc(p.frequency||'')+' ・ '+esc(p.duration||'')+'</small></div></div><div class="item"><div><b>ジム</b><small>'+(g?esc(g)+'（マシン'+n+'台）':'未設定')+'</small></div></div></div><button class="btn full" onclick="wizClose(\'done\');show(\'training\')">今日のメニューを見る</button>'}
  const dots='<div style="display:flex;gap:6px;margin:0 0 6px">'+Array.from({length:N},(_,i)=>'<i style="flex:1;height:6px;border-radius:3px;background:'+(i<=s?'#4f9cf0':'#d6e4f7')+'"></i>').join('')+'</div>';
  const nav=(s>0?'<button class="btn light full" onclick="wizBack()">戻る</button>':'')+(s<3?'<button class="btn full" onclick="wizNext()">次へ</button>':'');
- o.innerHTML='<div style="max-width:480px;margin:0 auto">'+dots+'<div style="color:#7a8ca6;font-size:12px;margin-bottom:4px">ステップ '+(s+1)+' / '+N+'</div><h2 style="margin:0 0 12px">'+titles[s]+'</h2>'+body+(wz.err?'<div class="notice" role="alert" style="margin-top:10px;color:#c0392b">'+esc(wz.err)+'</div>':'')+'<div class="row" style="margin-top:14px;gap:8px">'+nav+'</div>'+(s<4?'<button type="button" style="display:block;margin:18px auto 0;background:none;border:0;color:#7a8ca6;text-decoration:underline;font:inherit;cursor:pointer" onclick="wizClose(\'skip\')">あとで設定する</button>':'')+'</div>';
+ o.innerHTML='<div style="max-width:480px;margin:0 auto">'+dots+'<div style="color:#5b6e82;font-size:12px;margin-bottom:4px">ステップ '+(s+1)+' / '+N+'</div><h2 style="margin:0 0 12px">'+titles[s]+'</h2>'+body+(wz.err?'<div class="notice" role="alert" style="margin-top:10px;color:#c0392b">'+esc(wz.err)+'</div>':'')+'<div class="row" style="margin-top:14px;gap:8px">'+nav+'</div>'+(s<4?'<button type="button" style="display:block;margin:18px auto 0;background:none;border:0;color:#5b6e82;text-decoration:underline;font:inherit;cursor:pointer" onclick="wizClose(\'skip\')">あとで設定する</button>':'')+'</div>';
 }
 function wizBack(){wz.err='';if(wz.s>0)wz.s--;wizDraw()}
 function wizNext(){
@@ -1188,7 +1203,7 @@ function progShow(){
  h+='<small style="display:block;margin-top:8px">種目名をタップすると記録欄に入ります。一般的なプログラム例です。体調に合わせて調整してください。</small><button type="button" class="btn light full" style="margin-top:8px" onclick="progReset()">最初からやり直す</button>';
  box.className='';box.innerHTML=h;
 }
-function progPick(di,i){
+function progPick0(di,i){
  const p=db.prog&&progById(db.prog.id);if(!p)return;const e=(p.days[di]||{ex:[]}).ex[i];if(!e)return;
  const x=exLoose(e[0]);set('exercise',e[0]);set('partSel',x?x[1]:'');exTipsFor(e[0]);
  const el=document.getElementById('exercise');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'});
@@ -1316,7 +1331,9 @@ function planPickFocus(o,pool){
 /* 前回の記録から、今日の重さと回数を決める */
 function planLoad(x,lo,hi,o,cond){
  const bw=/^[WP]+$/.test(x.eq);
- if(x.unit.startsWith('sec')){const s=o.level===1?20:o.level===2?30:45;return {txt:(x.unit==='sec2'?'左右それぞれ ':'')+s+'秒キープ',sec:s,why:'余裕が出たら5〜10秒のばします'}}
+ if(x.unit.startsWith('sec')){let s=o.level===1?20:o.level===2?30:45,why='余裕が出たら5〜10秒のばします';const l=db.training.filter(t=>t.date&&sameEx(t.name,x.name)&&/\d+秒/.test(t.memo||'')).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
+  if(l){const v=Math.min(...String(l.memo).match(/[\d・]+(?=秒)/)[0].split('・').filter(Boolean).map(Number)),ease=cond==='疲れ気味'||daysBetween(l.date,today())>21;if(v>=5&&v<=300){s=ease?Math.max(10,v-5):v>=60?v:v+5;why='前回 '+v+'秒。'+(ease?'無理せず少し短めにします':v>=60?'60秒できていれば十分です':'5秒のばします')}}
+  return {txt:(x.unit==='sec2'?'左右それぞれ ':'')+s+'秒キープ',sec:s,why}}
  const l=db.training.filter(t=>t.date&&sameEx(t.name,x.name)&&(bw?!(+t.weight>0):+t.weight>0)&&+t.reps>0);
  const side=x.unit==='side'?'（左右それぞれ）':'';
  if(!l.length)return bw?{reps:lo,txt:lo+'〜'+hi+'回'+side,why:'きれいな動きでできる回数まで。'+lo+'回できなくても大丈夫です'}:{reps:lo,txt:lo+'〜'+hi+'回'+side,why:'初めての記録です。'+hi+'回やって、あと2〜3回できそうな重さを探してください'};
@@ -1369,7 +1386,7 @@ function planRank(pool,types,used,o,seed){
 function planSig(){const o=planOpt(),p=db.profile;return JSON.stringify([p.goal,p.duration,p.frequency,db.gym||'',db.progMode||'dp',o,db.machines.filter(m=>m.gym===db.gym).map(m=>m.name+m.part)])}
 /* 途中まで終えているときは、済んだ種目を残して残りだけ組み直す */
 function planBuild(seed){
- const keep=planValid()?db.plan.items.filter(planDone):[];if(!keep.length)return planBuild0(seed,[]);
+ const keep=planValid()?db.plan.items.filter(planStarted):[];if(!keep.length)return planBuild0(seed,[]);
  const all=db.training,t=today();
  try{db.training=all.filter(x=>x.date!==t||!keep.some(k=>k.name===x.name||sameEx(k.name,x.name)));return planBuild0(seed,keep,db.plan.focus)}finally{db.training=all}
 }
@@ -1411,28 +1428,18 @@ function planBuild0(seed,keep,oldFocus){
 }
 function planDone(it){return db.training.some(t=>t.date===today()&&(t.name===it.name||sameEx(t.name,it.name)))}
 function planValid(){return !!(db.plan&&db.plan.date===today()&&Array.isArray(db.plan.items))}
-function planRemake(seed){planMsg='';db.plan=planBuild(seed||0);persist();planShow()}
-function planAnother(){const old=planValid()?db.plan.items.filter(i=>!planDone(i)).map(i=>i.name):[];planAvoid=old;try{planRemake((planValid()?db.plan.seed:0)+1)}finally{planAvoid=[]}
- if(old.length&&db.plan.items.every(i=>planDone(i)||old.includes(i.name))){planMsg='今の条件では、ほかの組み合わせが見つかりませんでした。「条件を変える」を試してください。';planShow()}}
-function autoWorkout(){
- if(!planValid()||(db.plan.sig!==planSig()&&!db.plan.items.some(planDone)))planRemake();else planShow();
-}
+function planRemake(seed){planMsg='';planOpen=-1;db.plan=planBuild(seed||0);persist();planShow()}
+function planAnother(){const old=planValid()?db.plan.items.filter(i=>!planStarted(i)).map(i=>i.name):[];planAvoid=old;try{planRemake((planValid()?db.plan.seed:0)+1)}finally{planAvoid=[]}
+ if(old.length&&db.plan.items.every(i=>planStarted(i)||old.includes(i.name))){planMsg='今の条件では、ほかの組み合わせが見つかりませんでした。「条件を変える」を試してください。';planShow()}}
 function generateWorkout(){planRemake()}
 function planSwap(i){
- const p=db.plan,it=planValid()&&p.items[i];if(!it)return;const o=planOpt();
+ const p=db.plan,it=planValid()&&p.items[i];if(!it||planStarted(it))return;const o=planOpt();
  const rel=(Object.values(PLAN_SLOTS).flat().find(s=>s[0]===it.type)||[it.type]);
  const c=planPool(o).filter(x=>rel.includes(x.type)&&(x.name===it.name||!p.items.some(y=>sameEx(y.name,x.name)||y.name===x.name))).sort((a,b)=>rel.indexOf(a.type)-rel.indexOf(b.type));
  if(c.length<2){planMsg='「'+it.name+'」の代わりになる種目が、今の条件では見つかりませんでした。';planShow();return}
  const k=c.findIndex(x=>x.name===it.name),n=planItem(c[(k+1)%c.length],o,p.cond,p.rest);
- p.items[i]=n;p.total=Math.round(p.warm+p.cool+p.items.reduce((a,x)=>a+planTime(x),0)/60);planMsg='';persist();planShow();
+ planOpen=i;p.items[i]=n;p.total=Math.round(p.warm+p.cool+p.items.reduce((a,x)=>a+planTime(x),0)/60);planMsg='';persist();planShow();
 }
-function planUse(i){
- const it=planValid()&&db.plan.items[i];if(!it)return;
- set('exercise',it.name);set('partSel',it.part);exTipsFor(it.name);
- set('setsWeight',it.w!=null?String(it.w):'');set('reps',it.sec?'':String(it.reps));set('sets',String(it.sets));set('trainMemo',it.sec?it.sec+'秒':'');
- const el=document.getElementById('exercise');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'});
-}
-function planRest(i){const it=planValid()&&db.plan.items[i];if(!it)return;timerStart(it.rest);const c=document.getElementById('timerCard');if(c&&c.scrollIntoView)c.scrollIntoView({block:'start'})}
 function planSec(s){return s<60?s+'秒':s%60?Math.floor(s/60)+'分'+s%60+'秒':s/60+'分'}
 function planControls(){
  const o=planOpt(),el=document.getElementById('planOpts');if(!el)return;
@@ -1444,29 +1451,154 @@ function planControls(){
  +'<div class="field"><label>痛み・不安がある部位（負担の大きい種目を外します）</label><div class="chips">'+PLAN_PAIN.map(p=>'<button type="button" class="chip'+(o.pain.includes(p)?' selected':'')+'" aria-pressed="'+o.pain.includes(p)+'" onclick="planPain(\''+p+'\')">'+p+'</button>').join('')+'</div></div>';
 }
 let planWho='';
-function planShow(){
- if(planWho!==KEY){planWho=KEY;planCond='普通';planFocus='auto';planMins='';planMsg=''}
- planControls();const box=document.getElementById('generatedPlan');if(!box)return;if(!planValid()){box.innerHTML='';return}
- const p=db.plan;
- if(!p.items.length){box.innerHTML='<div class="empty">'+(p.notes.some(n=>/^(回復中|今週すでに)/.test(n))?'使える部位が回復中か、今週はもう十分です。今日は休むのがおすすめです。':'今の条件で組める種目がありません。場所・痛みの部位・重点部位を変えてみてください。')+'</div>'+p.notes.map(n=>'<p class="plnote">'+esc(n)+'</p>').join('');return}
- const dn=p.items.filter(planDone).length,sets=p.items.reduce((a,i)=>a+i.sets,0),f=p.items[0],home=p.place==='home'||p.place==='db';
- let h='<div class="plhead"><b>'+esc(p.rest?'休養がおすすめ（動くなら'+p.focus+'）':p.focus)+'</b><span>約'+p.total+'分 ・ '+p.items.length+'種目 ・ 計'+sets+'セット'+(dn?' ・ '+dn+'/'+p.items.length+' 済み':'')+'</span></div>';
- if(p.why)h+='<p class="plnote">'+esc(p.why)+'</p>';
- let wu=home?'その場で足踏み・肩回し・軽い屈伸':'軽い有酸素運動（ウォーキングなど）と肩・股関節回し';
- if(f.w>=10)wu+='。1種目めの前に、'+rw(f.w*.5)+'kg × 8回、'+rw(f.w*.75)+'kg × 4回で慣らします';else if(!f.sec)wu+='。1種目めは、軽い負荷で1セット慣らしてから';
- h+='<div class="plstep"><b>準備 '+p.warm+'分</b><small>'+esc(wu)+'</small></div>';
- h+=p.items.map((it,i)=>{const d=planDone(it),e=exLoose(it.name);return '<div class="plitem'+(d?' done':'')+'"><div class="pltop"><b>'+(d?'✓ ':(i+1)+'. ')+esc(it.name)+'</b><span>'+esc(it.part)+'</span></div><div class="plmain">'+esc(it.txt)+' × '+esc(it.sets)+'セット</div><small>'+esc(it.why)+'</small>'+(e&&e[3]?'<small>コツ：'+esc(e[3])+'</small>':'')+(it.memo?'<small>メモ：'+esc(it.memo)+'</small>':'')+'<div class="plbtn"><button type="button" class="btn" onclick="planUse('+i+')">記録欄に入れる</button><button type="button" class="btn light" onclick="planRest('+i+')">休憩 '+planSec(it.rest)+'</button><button type="button" class="btn ghost" onclick="planSwap('+i+')"'+(d?' disabled style="opacity:.45"':'')+' aria-label="'+esc(it.name)+'を別の種目に変える">変更</button></div></div>'}).join('');
- h+='<div class="plstep"><b>仕上げ '+p.cool+'分</b><small>使った部位を、反動をつけずに20〜30秒ずつ伸ばします</small></div>';
- if(planMsg)h+='<p class="plnote" role="status">'+esc(planMsg)+'</p>';
- h+=p.notes.map(n=>'<p class="plnote">'+esc(n)+'</p>').join('');
- h+='<p class="plnote">各セットは、あと2〜3回できる余裕を残して終えます。ちょうどの重さがないときは、近い軽い方で。一般的な目安で、専門家の指導の代わりではありません。痛み・めまい・胸の苦しさが出たら、すぐ中止してください。</p>';
- box.innerHTML=h;
-}
 function progSug(name){
  const g=progSug0(name);if(!planValid())return g;
  const it=db.plan.items.find(x=>x.w!=null&&(x.name===name||sameEx(x.name,name)));
  return it&&!planDone(it)?{w:it.w,reps:it.reps,sets:it.sets,why:'今日のメニューの目安'}:g;
 }
+
+/* ===== v1.34: メニュー内で記録・自動タイマー・タブ・ホームの開始ボタン ===== */
+let planOpen=-1,tmBarOn=false,tmBarHide=null,tmAC=null,tmWake=null,trainTabCur='today';
+function planStarted(it){return !!(it.log&&it.log.length)||planDone(it)}
+function planEnsure(){
+ if(!planValid()||(db.plan.sig!==planSig()&&!db.plan.items.some(planStarted))){planMsg='';planOpen=-1;db.plan=planBuild(0);persist()}
+}
+function autoWorkout(){planEnsure();planShow()}
+function planRes(it){const l=it.log,w=[...new Set(l.map(s=>s.w).filter(x=>x!=null))];return '記録：'+(w.length?w.join('・')+'kg × ':'')+[...new Set(l.map(s=>it.sec?s.sec:s.reps))].join('・')+(it.sec?'秒':'回')+' × '+l.length+'セット'}
+function planNext(){return db.plan.items.findIndex(i=>!planDone(i))}
+function planLoaded(it){return !/^[WP]+$/.test(it.eq)}
+function planCur(it){
+ if(!it.cur){it.cur=it.sec?{sec:it.sec}:{w:it.w!=null?it.w:null,reps:it.reps};}
+ return it.cur;
+}
+function planStep(i,k,dir){
+ const it=planValid()&&db.plan.items[i];if(!it)return;const c=planCur(it),v=num(c[k]);
+ if(k==='w'){const st=v!=null&&v>=20?2.5:1;c.w=v==null?(dir>0?5:null):Math.max(0,rw(v+dir*st));if(c.w===0)c.w=null}
+ else if(k==='sec')c.sec=Math.max(5,(v||0)+dir*5);
+ else c.reps=Math.max(1,(v||0)+dir);
+ persist();const el=document.getElementById('st_'+k+'_'+i);if(el)el.value=c[k]==null?'':c[k];
+}
+function planType(i,k,v){
+ const it=planValid()&&db.plan.items[i];if(!it)return;const c=planCur(it),n=num(v);
+ if(k==='w')c.w=n!=null&&n>0&&n<=500?n:null;else if(n!=null&&n>=1&&n<=600)c[k]=Math.round(n);
+ persist();const el=document.getElementById('st_'+k+'_'+i);if(el)el.value=c[k]==null?'':c[k];
+}
+function planSetDone(i){
+ const it=planValid()&&db.plan.items[i];if(!it||planDone(it))return;
+ it.log=it.log||[];it.log.push({...planCur(it)});planMsg='';
+ if(it.log.length>=it.sets){planCommit(i);return}
+ if(planLoaded(it)&&it.cur.w==null)planMsg='重さも入れておくと、次回の重さを自動で決められます。';
+ persist();timerStart(it.rest);planShow();
+}
+function planUndoSet(i){const it=planValid()&&db.plan.items[i];if(!it||!it.log||!it.log.length)return;it.log.pop();planMsg='';persist();planShow()}
+function planAllDone(i){
+ const it=planValid()&&db.plan.items[i];if(!it||planDone(it))return;
+ it.log=it.log||[];while(it.log.length<it.sets)it.log.push({...planCur(it)});planCommit(i);
+}
+/* 終えたセットを、重さごとにまとめて記録する */
+function planCommit(i){
+ const it=planValid()&&db.plan.items[i];if(!it||!it.log||!it.log.length||planDone(it))return;
+ const best=planLoaded(it)?bestEx(it.name):null,pid='p'+Date.now()+'_'+i,gs=[];
+ it.log.forEach(s=>{const k=it.sec?'':String(s.w==null?'':s.w);let g=gs.find(x=>x.k===k);if(!g)gs.push(g={k,r:[]});g.r.push(it.sec?s.sec:s.reps)});
+ const u=it.sec?'秒':'回';
+ gs.forEach(g=>{const mn=Math.min(...g.r),same=g.r.every(x=>x===mn);
+  db.training.unshift({date:today(),name:it.name,weight:g.k,reps:it.sec?'':String(mn),sets:String(g.r.length),memo:it.sec||!same?g.r.join('・')+u:'',part:it.part,gym:(db.plan.place==='machine'||db.plan.place==='free')?(db.gym||''):'',pid})});
+ it.pid=pid;planOpen=-1;
+ const top=Math.max(0,...gs.map(g=>+g.k||0)),nx=planNext();
+ planMsg=(top>0&&best!=null&&top>best?'自己ベスト更新！「'+it.name+'」'+r1(top)+'kg（これまで '+r1(best)+'kg）。':'「'+it.name+'」を記録しました。')+(nx<0?'今日のメニューは全部終わりです。おつかれさまでした！':'次は「'+db.plan.items[nx].name+'」です。');
+ if(nx>=0)timerStart(it.rest);else timerClose();
+ save();planScroll(nx<0?0:nx);
+}
+function planUndo(i){
+ const it=planValid()&&db.plan.items[i];if(!it||!it.pid)return;
+ db.training=db.training.filter(x=>x.pid!==it.pid);it.pid=null;it.log=[];planOpen=i;planMsg='「'+it.name+'」の記録を取り消しました。';save();
+}
+function planToggle(i){planOpen=planOpen===i?-2:i;planMsg='';planShow()}
+function planScroll(i){const el=document.getElementById('plMsg')||document.getElementById('pl_'+i);if(el)window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+window.scrollY-90),behavior:'smooth'})}
+function planShow(){
+ if(planWho!==KEY){planWho=KEY;planCond='普通';planFocus='auto';planMins='';planMsg='';planOpen=-1}
+ planControls();
+ const box=document.getElementById('generatedPlan');if(!box)return;if(!planValid()){box.innerHTML='';homeShow();return}
+ const p=db.plan;
+ /* 履歴から記録が消されたら、メニューも未完了に戻す */
+ p.items.forEach(it=>{if(it.pid&&!db.training.some(x=>x.pid===it.pid&&x.date===today())){it.pid=null;it.log=[]}});
+ if(!p.items.length){box.innerHTML='<div class="empty">'+(p.notes.some(n=>/^(回復中|今週すでに)/.test(n))?'使える部位が回復中か、今週はもう十分です。今日は休むのがおすすめです。':'今の条件で組める種目がありません。場所・痛みの部位・重点部位を変えてみてください。')+'</div>'+p.notes.map(n=>'<p class="plnote">'+esc(n)+'</p>').join('');homeShow();return}
+ const N=p.items.length,dn=p.items.filter(planDone).length,nx=planNext(),op=planOpen>=0&&planOpen<N?planOpen:planOpen===-2?-1:nx,home=p.place==='home'||p.place==='db',f=p.items[0];
+ let h='<div class="plhead"><b>'+esc(p.rest?'休養がおすすめ（動くなら'+p.focus+'）':p.focus)+'</b><span>約'+esc(p.total)+'分 ・ '+N+'種目'+(dn?' ・ '+dn+'種目 終了':'')+'</span></div>'+(dn?'<div class="plprog" role="img" aria-label="'+N+'種目中'+dn+'種目が終了"><i style="width:'+Math.round(dn/N*100)+'%"></i></div>':'');
+ if(p.why&&!dn)h+='<p class="plnote">'+esc(p.why)+'</p>';
+ const msg=planMsg?'<p class="plmsg" id="plMsg" role="status">'+esc(planMsg)+'</p>':'';if(op<0)h+=msg;
+ if(!p.items.some(planStarted)){
+  let wu=home?'その場で足踏み・肩回し・軽い屈伸':'軽い有酸素運動（ウォーキングなど）と肩・股関節回し';
+  if(f.w>=10)wu+='。1種目めの前に、'+rw(f.w*.5)+'kg × 8回、'+rw(f.w*.75)+'kg × 4回で慣らします';else if(!f.sec)wu+='。1種目めは、軽い負荷で1セット慣らしてから';
+  h+='<div class="plstep"><b>準備 '+esc(p.warm)+'分</b><small>'+esc(wu)+'</small></div>';
+ }
+ h+=p.items.map((it,i)=>{
+  const d=planDone(it),n=(it.log||[]).length,o=i===op,e=exLoose(it.name);
+  let r=(o?msg:'')+'<div class="plitem'+(d?' done':'')+(o?' open':'')+'" id="pl_'+i+'"><button type="button" class="plrow" onclick="planToggle('+i+')" aria-expanded="'+o+'"><span class="plno">'+(d?'✓':i+1)+'</span><span class="plnm"><b>'+esc(it.name)+'</b><small>'+esc(d&&n?planRes(it):it.txt+' × '+it.sets+'セット')+(!d&&n&&!o?'<br>'+n+'セット済み':'')+'</small></span><span class="plpt">'+esc(it.part)+'</span></button>';
+  if(!o)return r+'</div>';
+  if(d)return r+'<div class="plbody"><small>記録済みです。</small>'+(it.pid&&db.training.some(x=>x.pid===it.pid)?'<div class="plsub"><button type="button" onclick="planUndo('+i+')">記録を取り消す</button></div>':'')+'</div></div>';
+  const c=planCur(it),st=(k,l,un,md)=>'<div class="stp"><label for="st_'+k+'_'+i+'">'+l+'</label><div><button type="button" onclick="planStep('+i+',\''+k+'\',-1)" aria-label="'+l+'を減らす">−</button><input id="st_'+k+'_'+i+'" type="number" inputmode="'+md+'" step="any" value="'+esc(c[k]==null?'':c[k])+'" placeholder="–" onchange="planType('+i+',\''+k+'\',this.value)"><button type="button" onclick="planStep('+i+',\''+k+'\',1)" aria-label="'+l+'を増やす">＋</button></div></div>';
+  r+='<div class="plbody"><small>'+esc(it.why)+'</small><div class="stps">'+(it.sec?st('sec','秒','秒','numeric'):(planLoaded(it)?st('w','重さ kg','kg','decimal'):'')+st('reps','回数'+(it.unit==='side'?'（片側）':''),'回','numeric'))+'</div>'
+  +'<div class="dots" aria-label="'+esc(it.sets)+'セット中'+n+'セット終了">'+Array.from({length:it.sets},(_,k)=>'<i class="'+(k<n?'on':'')+'">'+(k<n?'✓':k+1)+'</i>').join('')+'</div>'
+  +'<button type="button" class="btn full plgo" onclick="planSetDone('+i+')">'+(n+1)+'セット目 できた'+(n+1>=it.sets?'（記録する）':'')+'</button>'
+  +'<div class="plsub">'+(n?'<button type="button" onclick="planUndoSet('+i+')">1つ戻す</button><button type="button" onclick="planCommit('+i+')">ここまでで記録</button>':'<button type="button" onclick="planAllDone('+i+')">まとめて記録</button><button type="button" onclick="planSwap('+i+')">種目を変更</button>')+'<button type="button" onclick="planUse('+i+')">細かく記録</button></div>'
+  +(e&&e[3]?'<small><b>コツ</b> '+esc(e[3])+'</small>':'')+(e&&e[4]?'<small><b>注意</b> '+esc(e[4])+'</small>':'')+(it.memo?'<small><b>メモ</b> '+esc(it.memo)+'</small>':'')+'<small>休憩の目安 '+planSec(it.rest)+'（終えると自動で始まります）</small></div></div>';
+  return r}).join('');
+ if(nx<0)h+='<div class="plstep"><b>仕上げ '+esc(p.cool)+'分</b><small>使った部位を、反動をつけずに20〜30秒ずつ伸ばします</small></div>';
+ h+=p.notes.map(n=>'<p class="plnote">'+esc(n)+'</p>').join('');
+ h+='<p class="plnote">各セットは、あと2〜3回できる余裕を残して終えます。ちょうどの重さがないときは、近い軽い方で。一般的な目安で、専門家の指導の代わりではありません。痛み・めまい・胸の苦しさが出たら、すぐ中止してください。</p>';
+ box.innerHTML=h;homeShow();
+}
+function planUse(i){
+ const it=planValid()&&db.plan.items[i];if(!it)return;const c=planCur(it),n=(it.log||[]).length;trainTab('rec');
+ set('exercise',it.name);set('partSel',it.part);exTipsFor(it.name);
+ set('setsWeight',c.w!=null?String(c.w):'');set('reps',it.sec?'':String(c.reps));set('sets',String(n||it.sets));set('trainMemo',it.sec?c.sec+'秒':'');
+ const el=document.getElementById('exercise');if(el&&el.scrollIntoView)el.scrollIntoView({block:'center'});
+}
+function progPick(di,i){trainTab('rec');progPick0(di,i)}
+/* 運動画面のタブ */
+function trainTab(t){
+ trainTabCur=t;
+ document.querySelectorAll('#training [data-tab]').forEach(e=>{e.style.display=e.dataset.tab===t?'':'none'});
+ document.querySelectorAll('#trainTabs button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+}
+function trainTabGo(t){trainTab(t);window.scrollTo(0,0)}
+/* ホームの「今日のメニュー」 */
+function homeShow(){
+ const el=document.getElementById('homePlan');if(!el)return;
+ if(wizIsNew()){el.style.display='none';return}
+ planEnsure();el.style.display='';const p=db.plan,N=p.items.length,dn=p.items.filter(planDone).length,nx=planNext(),sd=p.items.some(planStarted);
+ if(!N){el.innerHTML='<div class="card-title">今日のメニュー</div><p class="plnote">今日は休むのがおすすめです。</p><button type="button" class="btn light full" onclick="show(\'training\')">条件を変えて見てみる</button>';return}
+ el.innerHTML='<div class="card-title">今日のメニュー <span class="sub">約'+esc(p.total)+'分 ・ '+N+'種目</span></div><div class="hpt">'+esc(p.rest?'今日は休養がおすすめ':nx<0?'今日の分は終わりました':p.focus)+'</div><p class="plnote">'+esc(nx<0?'おつかれさまでした！':(sd?'次は「'+p.items[nx].name+'」':p.items.slice(0,3).map(i=>i.name).join('・')+(N>3?' ほか'+(N-3)+'種目':'')))+'</p>'+(sd?'<div class="plprog"><i style="width:'+Math.round(dn/N*100)+'%"></i></div>':'')+'<button type="button" class="btn '+(p.rest||nx<0?'light ':'')+'full plgo" onclick="homeStart()">'+(nx<0?'記録を見る':sd?'続きから（'+dn+'/'+N+' 終了）':p.rest?'軽めのメニューを見る':'始める')+'</button>';
+}
+function homeStart(){show('training');const nx=planValid()?planNext():-1;if(nx>=0&&db.plan.items.some(planStarted))planScroll(nx)}
+/* 画面下に出し続ける休憩タイマー */
+function tmDraw(){
+ tmDraw0();const b=document.getElementById('tmBar');if(!b)return;b.style.display=tmBarOn?'':'none';if(!tmBarOn)return;
+ const end=tmLeft<=0;b.classList.toggle('end',end);
+ document.getElementById('tmBarT').textContent=end?'次のセットへ！':tmFmt(tmLeft);
+ document.getElementById('tmBarL').textContent=end?'休憩おわり':tmRun?'休憩中':'停止中';
+ document.getElementById('tmBarI').style.width=Math.min(100,Math.max(0,tmLeft/tmTotal*100))+'%';
+}
+function timerStart(sec){
+ clearTimeout(tmBarHide);tmBarOn=true;
+ /* iPhoneでは、押したときに音の準備をしておかないと鳴らない */
+ try{const C=window.AudioContext||window.webkitAudioContext;if(C){if(!tmAC)tmAC=new C();if(tmAC.state!=='running')tmAC.resume()}}catch(e){}
+ timerStart0(sec);tmWakeOn();
+}
+function tmAlert(){
+ try{if(navigator.vibrate)navigator.vibrate([300,150,300])}catch(e){}
+ try{if(tmAC)[0,.35,.7].forEach(t=>{const o=tmAC.createOscillator(),g=tmAC.createGain(),s=tmAC.currentTime+t;o.connect(g);g.connect(tmAC.destination);o.frequency.value=880;g.gain.value=.15;o.start(s);o.stop(s+.2)})}catch(e){}
+ const n=document.getElementById('timerNote');if(n)n.textContent='休憩おわり。次のセットへ！';
+ tmWakeOff();clearTimeout(tmBarHide);tmBarHide=setTimeout(()=>{if(!tmRun){tmBarOn=false;tmDraw()}},15000);
+}
+function timerClose(){clearTimeout(tmBarHide);tmBarOn=false;tmStop();tmLeft=tmTotal;tmDraw();tmWakeOff()}
+function timerPlus(){
+ if(tmRun){tmEnd+=30000;tmLeft=(tmEnd-Date.now())/1000;tmTotal=Math.max(tmTotal,tmLeft);tmDraw()}else timerStart(30);
+}
+async function tmWakeOn(){try{if(navigator.wakeLock&&!tmWake){tmWake=await navigator.wakeLock.request('screen');tmWake.addEventListener('release',()=>{tmWake=null});if(!tmRun)tmWakeOff()}}catch(e){tmWake=null}}
+function tmWakeOff(){try{if(tmWake)tmWake.release()}catch(e){}tmWake=null}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(tmRun)tmWakeOn();if(db.plan&&db.plan.date!==today())render()}});
 
 /* ===== v1.31: マシン一覧の貼り付け ===== */
 const PASTE_SKIP=/トレッドミル|ランニング|エアロバイク|バイク|クロストレーナー|クライマー|ステッパー|ステアマスター|ローイングマシン|エルゴ/;
@@ -1572,7 +1704,7 @@ function clearData(){if(confirm('保存したすべてのデータを削除し�
 load();migrate();
 chipSetup('genderChips','gender');chipSetup('goalChips','goal');
 fillProfileForm();
-render();
+trainTab('today');render();
 try{wizAuto()}catch(e){}
 </script>
 <script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
