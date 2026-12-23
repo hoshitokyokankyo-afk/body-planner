@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef7ff">
-<title>AI BODY PLANNER | MVP v1.34</title>
+<title>AI BODY PLANNER | MVP v1.35</title>
 <style>
 :root{--bg:#f2f8ff;--card:#fff;--ink:#24364b;--muted:#5b6e82;--blue:#6daee8;--blue2:#dceeff;--mint:#dff5ed;--pink:#ffe8ef;--line:#e7eef6;--shadow:0 8px 28px #6d91b51a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
@@ -43,6 +43,9 @@ nav button{background:none;color:#64768a;font-size:12px;padding:4px 0}nav button
 #tmBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom));width:min(508px,calc(100% - 24px));background:#1f4568;color:#fff;border-radius:18px;padding:10px 12px;z-index:6;box-shadow:0 10px 30px #1f456855}#tmBar.end{background:#1f7a52}.tmr{display:flex;align-items:center;gap:8px}.tmr>div{flex:1}.tmr small{display:block;font-size:12px;opacity:.9}.tmr b{font-size:24px;font-variant-numeric:tabular-nums}.tmr button{background:#ffffff26;color:#fff;border-radius:12px;padding:13px 12px;font-size:14px;font-weight:700;white-space:nowrap}.tml{height:4px;background:#ffffff33;border-radius:4px;margin-top:8px;overflow:hidden}.tml i{display:block;height:100%;background:#fff}
 .app{padding-bottom:170px}@media(min-width:540px){#tmBar{bottom:88px}}@media(max-width:359px){.stps{flex-direction:column}.plsub button{padding:10px 5px;font-size:13px}}
 #gymMachines summary{font-size:14px;font-weight:700;color:#24669f;padding:10px 0;cursor:pointer}#gymMachines .item{color:var(--ink)}
+.hdl{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:15px}.hdl span{font-size:13px;color:#4f6478;text-align:right}.hds{margin-top:8px}.hds span:first-child{text-align:left;color:var(--ink)}.hw{display:flex;gap:10px;margin-top:8px}.hw .stp{flex:1}.hw>.btn{flex:none;min-width:84px;font-size:16px}
+.qf{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qf button{background:#e4f0fd;border-radius:14px;padding:11px 12px;text-align:left;color:var(--ink);min-width:0}.qf b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.4;word-break:break-all}.qf small{display:block;font-size:12px;color:#4f6478;margin-top:3px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(74px + env(safe-area-inset-bottom));width:min(508px,calc(100% - 24px));background:#24364b;color:#fff;border-radius:14px;padding:12px 14px;z-index:7;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;line-height:1.5}#toast.up{bottom:calc(164px + env(safe-area-inset-bottom))}#toast button{flex:none;background:#ffffff26;color:#fff;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700}
 </style>
 <meta name="theme-color" content="#eef7ff">
 <meta name="theme-color" content="#eef7ff">
@@ -63,13 +66,15 @@ nav button{background:none;color:#64768a;font-size:12px;padding:4px 0}nav button
 </head>
 <body>
 <div class="app">
-<header><div class="brand">AI BODY PLANNER<small>YOUR BODY, YOUR JOURNEY · MVP 1.34</small></div><div class="avatar">✦</div></header>
+<header><div class="brand">AI BODY PLANNER<small>YOUR BODY, YOUR JOURNEY · MVP 1.35</small></div><div class="avatar">✦</div></header>
 <main>
 <section id="home" class="screen active">
 <div id="wizBanner" style="display:none;margin:0 0 12px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(79,156,240,.15);border:1px solid #cfe1fa"><b>まず設定しましょう</b><div style="color:#5a7391;font-size:13px;margin:4px 0 10px">体重・ジムなどを、1ステップずつ入れていきます（約1分）。</div><button class="btn full" onclick="wizOpen()">ステップで設定する</button></div>
 <div id="profChip" style="display:none;margin:0 0 8px"></div>
-<div id="backupBanner" style="display:none;margin:0 0 12px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(79,156,240,.15);border:1px solid #cfe2fa;font-size:14px"></div>
+
 <div class="card" id="homePlan" style="display:none"></div>
+<div class="card" id="homeDaily" style="display:none"></div>
+<div id="backupBanner" style="display:none;margin:0 0 12px;padding:14px 16px;border-radius:20px;background:#fff;box-shadow:0 6px 18px rgba(79,156,240,.15);border:1px solid #cfe2fa;font-size:14px"></div>
 <div class="hello" id="greeting">今日も一歩ずつ。</div><h1 class="headline">理想の自分に、<br>近づこう。</h1>
 <div class="card hero">
  <div class="hero-top"><div><h2 id="heroName">BODY PROFILE</h2><p id="goalText">目標を設定して、変化を記録しよう</p></div><button class="btn light" onclick="show('profile')">編集</button></div>
@@ -97,7 +102,7 @@ nav button{background:none;color:#64768a;font-size:12px;padding:4px 0}nav button
  <div class="metric-row"><div class="metric"><b id="weightVal">--</b><span>体重 kg</span></div><div class="metric"><b id="fatVal">--</b><span>体脂肪 %</span></div><div class="metric"><b id="targetVal">--</b><span>目標体重 kg</span></div></div>
  <div class="metric progress-card" id="progressCard"><span id="progressLabel">目標達成進捗</span><b id="progressVal">--</b><div class="progress"><i id="progressBar" style="width:0%"></i></div><span class="ptext" id="progressText"></span><button class="btn light" id="goalBtn" style="display:none;margin-top:8px" onclick="show('profile')">目標を設定</button></div>
 </div>
-<div class="card"><div class="card-title">今日のコンディション <span class="sub">DAILY CHECK</span></div><div class="statline"><div class="metric"><b id="waterVal">0 ml</b><span>水分摂取</span><div class="progress"><i id="waterBar" style="width:0%"></i></div></div><div class="metric"><b id="workoutVal">未記録</b><span>トレーニング</span></div></div></div>
+<div class="card" style="display:none"><div class="card-title">今日のコンディション <span class="sub">DAILY CHECK</span></div><div class="statline"><div class="metric"><b id="waterVal">0 ml</b><span>水分摂取</span><div class="progress"><i id="waterBar" style="width:0%"></i></div></div><div class="metric"><b id="workoutVal">未記録</b><span>トレーニング</span></div></div></div>
 <div class="grid2">
 <button class="tile" onclick="show('training')"><div class="ico">🏋️</div><b>トレーニング</b><span>メニュー・重量・回数を記録</span></button>
 <button class="tile" onclick="show('food')"><div class="ico">🥗</div><b>食事・栄養</b><span>食事とPFCを記録</span></button>
@@ -146,7 +151,7 @@ nav button{background:none;color:#64768a;font-size:12px;padding:4px 0}nav button
 <div class="card" data-tab="gym"><div class="card-title">ジム・マシン登録 <span class="sub">複数店舗対応</span></div>
 <div class="field"><label>ジム名</label><input id="gymName" list="gymList" placeholder="ジム名・店舗名" autocomplete="off"></div><div class="field"><label>マシン名</label><input id="machineName" list="exNames" placeholder="例：ラットプルダウン" autocomplete="off"><datalist id="exNames"></datalist></div><div class="field"><label>メモ（任意）</label><input id="machineMemo" placeholder="例：シート位置4、ピン20kg刻み"></div>
 <button class="btn light full" onclick="addMachine()">ジム・マシンを登録</button><button class="btn light full" style="margin-top:8px" onclick="bulkMachines()">マシンを一括登録（チェーン名なら公式の主なマシン）</button><div class="field" style="margin-top:12px"><label>マシン一覧を貼り付けて登録</label><textarea id="machinePaste" placeholder="通っている店舗のホームページの「マシン一覧」をコピーして、ここに貼り付けます（1行に1台。「チェストプレス（胸）」「レッグプレス ×2」のような書き方もOK）" style="width:100%;min-height:90px;padding:10px;border:1px solid #d6e4f7;border-radius:12px;font:inherit"></textarea></div><button class="btn light full" onclick="pasteMachines()">貼り付けた一覧を、上のジム名で登録</button><div id="pasteMsg" class="notice" style="display:none;margin-top:8px" role="status"></div>
-<p class="notice" style="margin-top:8px">ジム名だけ入力して押すと、マシンをまとめて登録します。「コナミスポーツクラブ」「チョコザップ」は各公式サイトのマシン一覧から、それ以外は一般的な標準15種です。店舗によって置いてあるマシンは違うので、ないものは一覧の「削除」で消してください。</p><div id="machineList"></div><p class="notice">現在地検索・ジム施設データ連携は未接続です。ジム名とマシンは最初に1回だけ手動で登録すると、トレーニング記録の「ジム」欄に出ます。</p></div>
+<p class="notice" style="margin-top:8px">ジム名だけ入力して押すと、マシンをまとめて登録します。「セントラル月島」「コナミスポーツクラブ」「チョコザップ」は各公式サイトの情報から、それ以外は一般的な標準15種です。店舗によって置いてあるマシンは違うので、ないものは一覧の「削除」で消してください。</p><div id="machineList"></div><p class="notice">現在地検索・ジム施設データ連携は未接続です。ジム名とマシンは最初に1回だけ手動で登録すると、トレーニング記録の「ジム」欄に出ます。</p></div>
 <div class="card" id="progCard" data-tab="today"><div class="card-title">プログラム <span class="sub">決まった流れで進める</span></div>
  <div class="field"><label>プログラムを選ぶ</label><select id="progSel" onchange="progChoose(this.value)"></select></div>
  <div id="progToday" class="notice">プログラムを選ぶと、今日やる内容が順番に出ます。</div></div>
@@ -164,8 +169,9 @@ nav button{background:none;color:#64768a;font-size:12px;padding:4px 0}nav button
 </section>
 <section id="food" class="screen">
 <div class="section-head"><h2>食事・栄養</h2><button class="back" onclick="show('home')">戻る</button></div>
-<div class="card"><div class="card-title">食事を記録</div>
-<div class="field"><label>食事区分</label><select id="meal"><option>朝食</option><option>昼食</option><option>夕食</option><option>間食</option></select></div>
+<div class="card" id="quickFood"></div>
+<div class="card"><div class="card-title">食事を入力</div>
+<div class="field"><label>食事区分</label><select id="meal" onchange="quickFood()"><option>朝食</option><option>昼食</option><option>夕食</option><option>間食</option></select></div>
 <div class="field"><label>食品を検索して入力</label><input id="foodSearch" type="search" placeholder="例：鶏むね、納豆、ごはん" oninput="foodSearchRun()" autocomplete="off"><div id="foodResults" style="margin-top:8px"></div><div id="foodMult" style="display:none;margin-top:8px"></div><small id="foodSrcNote" style="display:block;margin-top:6px;color:#5b6e82">栄養値は食品成分表をもとにした概算の目安です（外食・市販品は特に幅があります）。入力後に数値は直せます。</small></div>
 <div class="field"><label>食べたもの</label><input id="foodName" placeholder="例：鶏むね肉、白米"></div>
 <div class="row"><div class="field"><label>カロリー kcal</label><input id="calories" type="number" placeholder="550"></div><div class="field"><label>たんぱく質 g</label><input id="protein" type="number" placeholder="35"></div></div>
@@ -198,7 +204,7 @@ nav button{background:none;color:#64768a;font-size:12px;padding:4px 0}nav button
 <div class="card"><div class="card-title">種目ごとの重量の伸び <span class="sub">日別の最大重量</span></div><div class="field"><select id="exSel" onchange="renderExChart()"></select></div><div id="exChart"></div><div id="exNote" class="notice" style="margin-top:8px;display:none"></div></div>
 <div class="card" id="recCard"><div class="card-title">部位の回復度 <span class="sub">目安：48〜72時間</span></div><div id="recList"></div><p class="notice">最後にトレーニングした日からの経過日数で出す目安です。個人差があります。強い筋肉痛や痛みがあるときは休んでください。</p></div>
 <div class="card" id="prCard"><div class="card-title">自己ベスト <span class="sub">種目ごとの最大重量</span></div><div id="prList"></div><p class="notice">推定1RMは「重量×(1＋回数÷30)」の目安式で、回数10回以下の記録だけから計算します。実際の限界重量とは異なります。無理な挑戦は避けてください。</p></div>
-<div class="card"><div class="card-title">体重の推移 <span class="sub">直近14回</span></div><div id="weightChart"></div></div>
+<div class="card"><div class="card-title">体重の推移 <span class="sub">直近30回</span></div><div id="weightChart"></div></div>
 <div class="card"><div class="card-title">体脂肪の推移 <span class="sub">直近14回</span></div><div id="fatChart"></div></div>
 <div class="card"><div class="card-title">食事の週間集計 <span class="sub">月曜〜今日・緑の点線＝目安</span></div><div id="foodWeek"></div><div id="foodWeekNote" class="notice" style="margin-top:8px;display:none"></div></div>
 <div class="card"><div class="card-title">水分の週間記録 <span class="sub">月曜〜今日・目安2000ml</span></div><div id="waterWeek"></div><div id="waterWeekNote" class="notice" style="margin-top:8px;display:none"></div></div>
@@ -212,7 +218,7 @@ nav button{background:none;color:#64768a;font-size:12px;padding:4px 0}nav button
 </section>
 <section id="settings" class="screen">
 <div class="section-head"><h2>データ管理</h2><button class="back" onclick="show('home')">戻る</button></div>
-<div class="card"><div class="card-title">バックアップ</div><p class="notice">記録データをJSON形式で書き出せます。機種変更や保存用にご利用ください。</p><button class="btn full" onclick="exportData()">JSONを書き出す</button><div class="field"><label>バックアップファイルを読み込む</label><input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)"></div></div>
+<div class="card"><div class="card-title">バックアップ</div><p class="notice">記録は、このスマホの中だけにあります。週に1回を目安に、「ファイル」アプリやiCloudに保存してください。機種変更のときは、そのファイルを読み込むと元に戻せます。</p><button class="btn full" onclick="exportData()">バックアップを保存する</button><div class="field"><label>バックアップファイルを読み込む</label><input type="file" id="importFile" accept=".json,application/json" onchange="importData(event)"></div></div>
 <div class="card"><div class="card-title">水分摂取</div><p class="notice">ホーム画面の水分摂取量に追加します。</p><button class="btn light" onclick="addWater(250)">+250ml</button> <button class="btn light" onclick="addWater(500)">+500ml</button></div>
 <div class="card"><div class="card-title">データ削除</div><p class="notice">この端末に保存したプロフィール・記録をすべて削除します。</p><button class="btn danger full" onclick="clearData()">すべてのデータを削除</button></div>
 <div class="card" id="profileCard"><div class="card-title">プロフィールの切り替え <span class="sub">家族などで分けて使えます</span></div>
@@ -220,9 +226,10 @@ nav button{background:none;color:#64768a;font-size:12px;padding:4px 0}nav button
  <div class="row" style="margin-top:10px"><button class="btn full" onclick="addProfile()">プロフィールを追加</button><button class="btn light full" onclick="renameProfile()">名前を変更</button></div>
  <p class="notice" style="margin-top:8px">プロフィールごとに記録は完全に分かれます。バックアップの書き出し・読み込み・データ削除は、いま使っているプロフィールだけが対象です。</p></div>
 <div class="card" id="backupInfoCard"><div class="card-title">バックアップ <span class="sub">データは端末内にのみ保存されます</span></div><p id="lastBackupInfo" class="notice"></p></div>
-<div class="card" id="versionInfo"><div class="card-title">バージョン情報 <span class="sub">MVP 1.34</span></div><p class="notice"><b>v1.34 の変更点</b><br>・メニューの中で、セットごとに「できた」を押すだけで記録できます。重さと回数は＋−で直せます<br>・セットを終えると休憩タイマーが自動で始まり、残り時間が画面の下に出ます<br>・「運動」を「今日」「記録」「ジム」の3つのタブに分けました<br>・ホームの一番上から、今日のメニューを始められます<br>・文字を大きく、濃くしました</p><details><summary>これまでの変更点</summary><p class="notice"><b>v1.33 の変更点</b><br>・「AIに相談（実験）」を外しました。メニュー作りは「今日のおすすめメニュー」が行います<br><br><b>v1.32 の変更点</b><br>・「今日のおすすめメニュー」を作り直しました。目標・時間・場所・経験・調子・痛みのある部位・部位の回復・今週のセット数・前回の記録から、種目、重さ、回数、セット、休憩を決めます<br>・その日のメニューは固定され、記録すると「済み」になります。種目ごとの「変更」、全体の「別の案」もできます<br>・自宅向けの自重種目を7つ追加<br><br><b>v1.31 の変更点</b><br>・マシン登録に「一覧の貼り付け」を追加。通っている店舗のホームページのマシン一覧をコピーして貼ると、まとめて登録されます（部位は自動推定。違えば編集できます）<br>・エニタイム・JOYFITなど、チェーン共通の一覧がないジム向けです<br><br><b>v1.30 の変更点</b><br>・「チョコザップ」と入力して一括登録すると、チョコザップ公式サイトに載っているマシン10種を登録します（店舗により異なります）<br>・エニタイムは公式がメーカー名のみ、JOYFITは店舗ごとの情報のため、標準15種です<br><br><b>v1.29 の変更点</b><br>・トレーニング画面に「AIに相談（実験）」を追加。端末の中で小さなAIが動き、入力内容は外に送られません（初回にモデルのダウンロード。iOS 26以降のSafariが必要）<br>・プロフィール・ジムのマシン・部位の回復度・直近の記録をAIに渡して、メニューを相談できます<br>・動かない端末では案内だけが出て、他の機能には影響しません。回答は一般的な目安です<br><br><b>v1.28 の変更点</b><br>・種目を選ぶと出る「次回の目安」の下に、「目安を入力」「前回と同じ」ボタンを追加（重量・回数・セットがワンタップで入ります）<br>・プログラムを2種追加（お尻・脚を重点的に／肩・腕を伸ばす）<br><br><b>v1.27 の変更点</b><br>・プログラム集を追加（初心者全身／5×5／上下分割／押す・引く・脚／マシン中心／自宅自重）。順番に今日の内容が出ます<br>・部位ごとの回復度をレポートに表示（最後のトレーニングからの経過日数による目安）<br>・今日のメニューの自動作成は、回復済みの部位を優先します<br>・どれも一般的な目安です。体調や痛みを優先してください<br><br><b>v1.26 の変更点</b><br>・はじめての設定をステップ式に（モデル→体重→運動ペース→ジム→完了の5ステップ）<br>・初めて開いたときに自動で出ます。あとでもホームの案内とプロフィール画面の「ステップで設定する」から開けます<br>・すでに記録のある方には自動では出ません<br><br><b>v1.25 の変更点</b><br>・前回の記録から、次回の重量・回数・セット数を自動で提案します（種目を選ぶとコツの下に表示）<br>・方式は2種類：回数が上限（12回）に届いたら重量アップ／5×5<br>・今日のメニューにも、前回→次の目安を表示<br>・提案は一般的な目安です。体調やフォームを優先してください<br><br><b>v1.24 の変更点</b><br>・ジム名の入力欄に、主なチェーンジム名の候補を表示<br>・「コナミスポーツクラブ」は、コナミ公式サイトの「主なマシン」16種を一括登録できます（店舗により導入機種は異なります）<br>・他のチェーンは、公式サイトでマシン一覧を確認できていないため標準15種です。各店舗のマシンの自動取得はできません<br><br><b>v1.23 の変更点</b><br>・食事メニューも、食事画面を開くと自動で表示されます<br>・今日のトレーニングメニューは、運動画面を開くと、今週の負荷が少ない部位で自動作成されます。ジムを選んでいると、そのジムの登録マシンから組みます（前回の重量つき）<br>・ジム名だけ入れて「標準マシン15種を一括登録」で、よくあるマシンをまとめて登録できます（ない機種は削除）<br>・実在のジムのマシン情報は取り込めません。標準マシンは一般的な例です<br><br><b>v1.22 の変更点</b><br>・種目ごとの自己ベスト一覧を追加（最大重量・日付・推定1RMの目安）<br>・記録したとき、自己ベストを更新するとお知らせが出ます<br>・種目の推移グラフの下にも自己ベストを表示<br>・推定1RMは目安式で、実際の限界重量とは異なります<br><br><b>v1.21 の変更点</b><br>・トレーニング記録に「ジム」欄。登録したジム名を選ぶと、そのジムのマシンが出ます<br>・マシンをタップすると種目と部位が入ります。種目を選ぶとそのジムのマシンと前回の重量・回数が出ます<br>・マシン登録にメモ（シート位置など）と部位を追加<br>・ジム・マシンの情報は自分で最初に1回登録する方式です（ジム施設データとの連携はありません）<br><br><b>v1.20 の変更点</b><br>・トレーニング記録に種目検索（41種目。選ぶと部位も自動で入る）<br>・種目ごとのフォームのコツと注意を表示（一般的な目安。専門家の指導の代わりではありません）<br><br><b>v1.19 の変更点</b><br>・食事の記録に食品検索（日本の食品106件。ごはん・肉・魚・卵・大豆・野菜・果物・外食・飲み物など。量の倍率つき）<br>・最近の食事から、ワンタップで再入力<br>・栄養値は手作業でまとめた概算で、食品成分表の全件データではありません<br><br><b>v1.18 の変更点</b><br>・複数プロフィール（家族用）。データ管理で追加・切り替え・名前変更・削除（最大6件。記録は完全に別管理）<br><br><b>v1.17 の変更点</b><br>・トレーニング・食事・身体記録・マシンの各一覧に「編集」「削除」を追加（誤入力を直せます）<br><br><b>v1.16 の変更点</b><br>・バックアップのリマインド（記録があり、7日以上書き出していないとホームに表示。「あとで」で3日間非表示）<br>・設定に前回のバックアップ日を表示<br><br><b>v1.15 の変更点</b><br>・トレーニング画面にセット間タイマー（60秒・90秒・2分・3分、一時停止・リセット、終了時に音と振動）<br><br><b>v1.14 の変更点</b><br>・食事画面の「今日の栄養合計」に、1日の目安に対する残りカロリー・たんぱく質を表示<br><br><b>v1.13 の変更点</b><br>・メニュー提案に「残りの食事」ボタン（「今日の残りで提案」）（今日記録した食事の分を引き、未記録の食事だけ提案）<br>・食事グラフの目安の文字が棒と重なる問題を修正<br><br><b>v1.12 の変更点</b><br>・レポートに水分の週間グラフ（目安2000ml。届いた日は緑）<br><br><b>v1.11 の変更点</b><br>・レポートに体脂肪の推移グラフ<br>・食事の週間集計（日別カロリー、平均、PFCバランス）<br>・日付が日本時間の0〜9時に前日になる不具合を修正（v1.2から存在）<br><br><b>v1.10 の変更点</b><br>・レポートに種目ごとの重量の伸びグラフ（日別の最大重量。2日以上の記録がある種目）<br><br><b>v1.9 の変更点</b><br>・メニュー提案で食べない食材（卵・大豆・魚・豚・鶏・乳製品など）を除外可能。候補も追加<br><br><b>v1.8 の変更点</b><br>・食事画面に1日の食事メニュー提案（目標カロリー・たんぱく質に合わせたルールベース。別の案・ワンタップ記録つき）<br><br><b>v1.7 の変更点</b><br>・部位ごとに最終トレーニング日（何日前）を表示<br>・レポートに体重の推移グラフ（目標体重の線つき）<br><br><b>v1.6 の変更点</b><br>・部位別分析に先週との差（セット数）を表示<br>・今週セット数が少ない部位のおすすめ種目を提案（ルールベース）<br><br><b>v1.5 の変更点</b><br>・人体モデルに今週の負荷を色で表示（「今週の負荷」ボタン。濃いほど今週のセット数が多い）<br><br><b>v1.4 の変更点</b><br>・部位別トレーニング分析（レポート画面。今週のセット数を部位ごとに集計）<br>・トレーニング記録に「部位」を追加（未選択なら種目名から自動判定）<br>・分析の目安は週10セット＝100%（ルールベース。医学的な推奨量ではありません）<br><br><b>v1.3 の変更点</b><br>・男女別の正面・背面専用ボディモデル（SVG）<br>・部位タップ／ボタンでのハイライト（胸・背中・肩・腕・腹部・腰・お尻・太もも・ふくらはぎ）<br>・開始時・現在・目標体重による目標達成進捗率（減量・増量対応）<br>・バージョン表記の更新。既存の記録データはそのまま引き継がれます</p><p class="notice"><b>未実装・外部連携なし</b><br>食事写真のAI認識／現在地ジム検索／マシン画像認識／外部AI接続／Apple Watch・HealthKit／BODY SCANの本格分析／フォームチェック／睡眠・回復管理／冷蔵庫連動／未来の身体シミュレーション／家族共有／クラウド同期・アカウント・課金</p></details></div>
+<div class="card" id="versionInfo"><div class="card-title">バージョン情報 <span class="sub">MVP 1.35</span></div><p class="notice"><b>v1.35 の変更点</b><br>・ホームから体重・水分を記録でき、食事の残りの目安も見えます<br>・よく食べるものを1タップで追加、昨日と同じ食事のコピーができます。間違えたら「取り消す」で戻せます<br>・体重のグラフに7日平均を追加<br>・バックアップを、共有画面から「ファイル」やiCloudに保存できます<br>・「セントラル月島」のマシン一覧を追加し、マシンの部位の自動判定を直しました</p><details><summary>これまでの変更点</summary><p class="notice"><b>v1.34 の変更点</b><br>・メニューの中で、セットごとに「できた」を押すだけで記録できます。重さと回数は＋−で直せます<br>・セットを終えると休憩タイマーが自動で始まり、残り時間が画面の下に出ます<br>・「運動」を「今日」「記録」「ジム」の3つのタブに分けました<br>・ホームの一番上から、今日のメニューを始められます<br>・文字を大きく、濃くしました<br><br><b>v1.33 の変更点</b><br>・「AIに相談（実験）」を外しました。メニュー作りは「今日のおすすめメニュー」が行います<br><br><b>v1.32 の変更点</b><br>・「今日のおすすめメニュー」を作り直しました。目標・時間・場所・経験・調子・痛みのある部位・部位の回復・今週のセット数・前回の記録から、種目、重さ、回数、セット、休憩を決めます<br>・その日のメニューは固定され、記録すると「済み」になります。種目ごとの「変更」、全体の「別の案」もできます<br>・自宅向けの自重種目を7つ追加<br><br><b>v1.31 の変更点</b><br>・マシン登録に「一覧の貼り付け」を追加。通っている店舗のホームページのマシン一覧をコピーして貼ると、まとめて登録されます（部位は自動推定。違えば編集できます）<br>・エニタイム・JOYFITなど、チェーン共通の一覧がないジム向けです<br><br><b>v1.30 の変更点</b><br>・「チョコザップ」と入力して一括登録すると、チョコザップ公式サイトに載っているマシン10種を登録します（店舗により異なります）<br>・エニタイムは公式がメーカー名のみ、JOYFITは店舗ごとの情報のため、標準15種です<br><br><b>v1.29 の変更点</b><br>・トレーニング画面に「AIに相談（実験）」を追加。端末の中で小さなAIが動き、入力内容は外に送られません（初回にモデルのダウンロード。iOS 26以降のSafariが必要）<br>・プロフィール・ジムのマシン・部位の回復度・直近の記録をAIに渡して、メニューを相談できます<br>・動かない端末では案内だけが出て、他の機能には影響しません。回答は一般的な目安です<br><br><b>v1.28 の変更点</b><br>・種目を選ぶと出る「次回の目安」の下に、「目安を入力」「前回と同じ」ボタンを追加（重量・回数・セットがワンタップで入ります）<br>・プログラムを2種追加（お尻・脚を重点的に／肩・腕を伸ばす）<br><br><b>v1.27 の変更点</b><br>・プログラム集を追加（初心者全身／5×5／上下分割／押す・引く・脚／マシン中心／自宅自重）。順番に今日の内容が出ます<br>・部位ごとの回復度をレポートに表示（最後のトレーニングからの経過日数による目安）<br>・今日のメニューの自動作成は、回復済みの部位を優先します<br>・どれも一般的な目安です。体調や痛みを優先してください<br><br><b>v1.26 の変更点</b><br>・はじめての設定をステップ式に（モデル→体重→運動ペース→ジム→完了の5ステップ）<br>・初めて開いたときに自動で出ます。あとでもホームの案内とプロフィール画面の「ステップで設定する」から開けます<br>・すでに記録のある方には自動では出ません<br><br><b>v1.25 の変更点</b><br>・前回の記録から、次回の重量・回数・セット数を自動で提案します（種目を選ぶとコツの下に表示）<br>・方式は2種類：回数が上限（12回）に届いたら重量アップ／5×5<br>・今日のメニューにも、前回→次の目安を表示<br>・提案は一般的な目安です。体調やフォームを優先してください<br><br><b>v1.24 の変更点</b><br>・ジム名の入力欄に、主なチェーンジム名の候補を表示<br>・「コナミスポーツクラブ」は、コナミ公式サイトの「主なマシン」16種を一括登録できます（店舗により導入機種は異なります）<br>・他のチェーンは、公式サイトでマシン一覧を確認できていないため標準15種です。各店舗のマシンの自動取得はできません<br><br><b>v1.23 の変更点</b><br>・食事メニューも、食事画面を開くと自動で表示されます<br>・今日のトレーニングメニューは、運動画面を開くと、今週の負荷が少ない部位で自動作成されます。ジムを選んでいると、そのジムの登録マシンから組みます（前回の重量つき）<br>・ジム名だけ入れて「標準マシン15種を一括登録」で、よくあるマシンをまとめて登録できます（ない機種は削除）<br>・実在のジムのマシン情報は取り込めません。標準マシンは一般的な例です<br><br><b>v1.22 の変更点</b><br>・種目ごとの自己ベスト一覧を追加（最大重量・日付・推定1RMの目安）<br>・記録したとき、自己ベストを更新するとお知らせが出ます<br>・種目の推移グラフの下にも自己ベストを表示<br>・推定1RMは目安式で、実際の限界重量とは異なります<br><br><b>v1.21 の変更点</b><br>・トレーニング記録に「ジム」欄。登録したジム名を選ぶと、そのジムのマシンが出ます<br>・マシンをタップすると種目と部位が入ります。種目を選ぶとそのジムのマシンと前回の重量・回数が出ます<br>・マシン登録にメモ（シート位置など）と部位を追加<br>・ジム・マシンの情報は自分で最初に1回登録する方式です（ジム施設データとの連携はありません）<br><br><b>v1.20 の変更点</b><br>・トレーニング記録に種目検索（41種目。選ぶと部位も自動で入る）<br>・種目ごとのフォームのコツと注意を表示（一般的な目安。専門家の指導の代わりではありません）<br><br><b>v1.19 の変更点</b><br>・食事の記録に食品検索（日本の食品106件。ごはん・肉・魚・卵・大豆・野菜・果物・外食・飲み物など。量の倍率つき）<br>・最近の食事から、ワンタップで再入力<br>・栄養値は手作業でまとめた概算で、食品成分表の全件データではありません<br><br><b>v1.18 の変更点</b><br>・複数プロフィール（家族用）。データ管理で追加・切り替え・名前変更・削除（最大6件。記録は完全に別管理）<br><br><b>v1.17 の変更点</b><br>・トレーニング・食事・身体記録・マシンの各一覧に「編集」「削除」を追加（誤入力を直せます）<br><br><b>v1.16 の変更点</b><br>・バックアップのリマインド（記録があり、7日以上書き出していないとホームに表示。「あとで」で3日間非表示）<br>・設定に前回のバックアップ日を表示<br><br><b>v1.15 の変更点</b><br>・トレーニング画面にセット間タイマー（60秒・90秒・2分・3分、一時停止・リセット、終了時に音と振動）<br><br><b>v1.14 の変更点</b><br>・食事画面の「今日の栄養合計」に、1日の目安に対する残りカロリー・たんぱく質を表示<br><br><b>v1.13 の変更点</b><br>・メニュー提案に「残りの食事」ボタン（「今日の残りで提案」）（今日記録した食事の分を引き、未記録の食事だけ提案）<br>・食事グラフの目安の文字が棒と重なる問題を修正<br><br><b>v1.12 の変更点</b><br>・レポートに水分の週間グラフ（目安2000ml。届いた日は緑）<br><br><b>v1.11 の変更点</b><br>・レポートに体脂肪の推移グラフ<br>・食事の週間集計（日別カロリー、平均、PFCバランス）<br>・日付が日本時間の0〜9時に前日になる不具合を修正（v1.2から存在）<br><br><b>v1.10 の変更点</b><br>・レポートに種目ごとの重量の伸びグラフ（日別の最大重量。2日以上の記録がある種目）<br><br><b>v1.9 の変更点</b><br>・メニュー提案で食べない食材（卵・大豆・魚・豚・鶏・乳製品など）を除外可能。候補も追加<br><br><b>v1.8 の変更点</b><br>・食事画面に1日の食事メニュー提案（目標カロリー・たんぱく質に合わせたルールベース。別の案・ワンタップ記録つき）<br><br><b>v1.7 の変更点</b><br>・部位ごとに最終トレーニング日（何日前）を表示<br>・レポートに体重の推移グラフ（目標体重の線つき）<br><br><b>v1.6 の変更点</b><br>・部位別分析に先週との差（セット数）を表示<br>・今週セット数が少ない部位のおすすめ種目を提案（ルールベース）<br><br><b>v1.5 の変更点</b><br>・人体モデルに今週の負荷を色で表示（「今週の負荷」ボタン。濃いほど今週のセット数が多い）<br><br><b>v1.4 の変更点</b><br>・部位別トレーニング分析（レポート画面。今週のセット数を部位ごとに集計）<br>・トレーニング記録に「部位」を追加（未選択なら種目名から自動判定）<br>・分析の目安は週10セット＝100%（ルールベース。医学的な推奨量ではありません）<br><br><b>v1.3 の変更点</b><br>・男女別の正面・背面専用ボディモデル（SVG）<br>・部位タップ／ボタンでのハイライト（胸・背中・肩・腕・腹部・腰・お尻・太もも・ふくらはぎ）<br>・開始時・現在・目標体重による目標達成進捗率（減量・増量対応）<br>・バージョン表記の更新。既存の記録データはそのまま引き継がれます</p><p class="notice"><b>未実装・外部連携なし</b><br>食事写真のAI認識／現在地ジム検索／マシン画像認識／外部AI接続／Apple Watch・HealthKit／BODY SCANの本格分析／フォームチェック／睡眠・回復管理／冷蔵庫連動／未来の身体シミュレーション／家族共有／クラウド同期・アカウント・課金</p></details></div>
 </section>
 </main>
+<div id="toast" style="display:none" role="status"></div>
 <div id="tmBar" style="display:none" role="timer"><div class="tmr"><div><small id="tmBarL"></small><b id="tmBarT"></b></div><button type="button" onclick="timerPlus()">＋30秒</button><button type="button" onclick="timerClose()">終わる</button></div><div class="tml"><i id="tmBarI"></i></div></div>
 <nav>
 <button class="active" data-screen="home" onclick="show('home')"><strong>⌂</strong>ホーム</button>
@@ -436,7 +443,8 @@ function migrate(){
  if(!Array.isArray(p.goalHistory)){p.goalHistory=[];ch=true}
  if(p.startWeight==null||p.startWeight===''){const w=num(p.weight);if(w!=null){p.startWeight=w;p.startDate=null;p.startWeightMigrated=true;ch=true}}
  else if(typeof p.startWeight!=='number'){p.startWeight=num(p.startWeight);ch=true}
- if(db.appVersion!=='1.34'){db.appVersion='1.34';ch=true}
+ if(db.appVersion!=='1.35'){db.appVersion='1.35';ch=true}
+ db.machines.forEach(m=>{if(/アブダク/.test(m.name||'')&&m.part==='腹部'){m.part='お尻';ch=true}});
  if(ch&&loadedOk)persist();
 }
 function fillProfileForm(){['name','height','weight','fat','target','startWeight','frequency','duration'].forEach(k=>{if(db.profile[k]!=null)set(k,db.profile[k])});
@@ -505,7 +513,7 @@ let menuRest=false;
 function makeMenu(next,rest){
  if(rest!==undefined)menuRest=!!rest;
  const out=document.getElementById('menuOut');renderAvoid();
- const wt=+db.profile.weight||0;
+ const wt=+currentWeight()||0;
  if(!wt){out.innerHTML='<div class="empty">プロフィールで体重を入力すると提案できます。</div>';return}
  let total=Math.round(wt*30*1.4/50)*50;const tg=+db.profile.target||0;
  if(tg&&tg<wt)total-=300;else if(tg&&tg>wt)total+=300;
@@ -530,13 +538,13 @@ function logMenu(i){
  save();alert(m.meal+'を記録しました');
 }
 function updateMacroTargets(){
- const wt=+db.profile.weight||0;
+ const wt=+currentWeight()||0;
  const cal=wt?Math.round(wt*30*1.4/50)*50:0;
  const protein=wt?Math.round(wt*1.6):0, fat=wt?Math.round(wt*.8):0;
  document.getElementById('targetCal').textContent=cal?cal.toLocaleString():'--';
  document.getElementById('targetP').textContent=protein||'--';
  document.getElementById('targetF').textContent=fat||'--';
- document.getElementById('macroNote').textContent=wt?'体重 '+wt+'kgを基にした概算です。活動量・年齢・目的で調整してください。炭水化物は残りのエネルギー量を目安にします。':'プロフィールで体重を入力すると目安を表示します。';
+ document.getElementById('macroNote').textContent=wt?'体重 '+r1(wt)+'kgを基にした概算です。活動量・年齢・目的で調整してください。炭水化物は残りのエネルギー量を目安にします。':'プロフィールで体重を入力すると目安を表示します。';
 }
 function weekStart(){const d=new Date();d.setHours(0,0,0,0);const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return ymd(d)}
 function report(){
@@ -559,6 +567,10 @@ function report(){
 /* ===== v1.4: 部位別トレーニング分析（ルールベース・端末内処理）===== */
 const PART_LIST=['胸', '背中', '肩', '腕', '腹部', '腰', 'お尻', '太もも', 'ふくらはぎ'];
 const PART_RULES=[
+ [/アブダク|アウターサイ|マルチヒップ/,['お尻']],
+ [/アダク|インナーサイ/,['太もも']],
+ [/ローワーバック/,['腰']],
+ [/ティーバー|[TＴ]\s*[-ー]?\s*バー|ロー$/,['背中']],
  [/チェスト|ベンチ|プッシュアップ|腕立て|フライ|ペック|ディップ/,['胸']],
  [/ラット|プルダウン|懸垂|チンニング|ロウ|ローイング|デッドリフト|プルオーバー/,['背中']],
  [/ショルダー|サイドレイズ|ラテラル|フロントレイズ|リアレイズ|アップライト|OHP|オーバーヘッド/,['肩']],
@@ -643,7 +655,7 @@ function renderFoodWeek(){
  const sum=days.map(d=>{const f=db.food.filter(x=>x.date===d);return{d,k:f.reduce((a,x)=>a+(+x.cal||0),0),p:f.reduce((a,x)=>a+(+x.p||0),0),f:f.reduce((a,x)=>a+(+x.f||0),0),c:f.reduce((a,x)=>a+(+x.c||0),0),n:f.length}});
  const rec=sum.filter(x=>x.n>0);
  if(!rec.length){el.innerHTML='<div class="empty">今週の食事記録がまだありません。</div>';note.style.display='none';return}
- const wt=+db.profile.weight||0,tk=wt?Math.round(wt*30*1.4/50)*50:0,tp=wt?Math.round(wt*1.6):0;
+ const wt=+currentWeight()||0,tk=wt?Math.round(wt*30*1.4/50)*50:0,tp=wt?Math.round(wt*1.6):0;
  const W=320,H=140,L=8,R=8,T=14,B=22,mx=Math.max(tk,...sum.map(x=>x.k),1)*1.1,bw=(W-L-R)/7*.62,wk=['日','月','火','水','木','金','土'];
  const X=i=>L+(W-L-R)/7*(i+.5),Y=v=>T+(H-T-B)*(1-v/mx);
  let g='';
@@ -679,7 +691,7 @@ function renderWaterWeek(){
 
 /* ===== v1.14: 今日の目安と残り ===== */
 function dayTargets(){
- const wt=+db.profile.weight||0;if(!wt)return null;
+ const wt=+currentWeight()||0;if(!wt)return null;
  let k=Math.round(wt*30*1.4/50)*50;const tg=+db.profile.target||0;
  if(tg&&tg<wt)k-=300;else if(tg&&tg>wt)k+=300;
  return {k,p:Math.round(wt*1.6)};
@@ -689,7 +701,7 @@ function renderNutriRest(){
  const t=dayTargets();
  if(!t){el.innerHTML='<small style="color:#5b6e82">プロフィールで体重を入力すると、1日の目安と残りが表示されます。</small>';return}
  const ek=sum(db.food,'cal'),ep=sum(db.food,'p'),pk=Math.min(100,Math.round(ek/t.k*100)),pp=Math.min(100,Math.round(ep/t.p*100));
- const restK=t.k-ek,restP=t.p-ep;
+ const restK=Math.round(t.k-ek),restP=r1(t.p-ep);
  const bar=(pc,col)=>'<div style="height:8px;border-radius:5px;background:#e6eefa;overflow:hidden;margin:4px 0 8px"><i style="display:block;height:100%;width:'+pc+'%;background:'+col+';border-radius:5px"></i></div>';
  el.innerHTML='<div style="display:flex;justify-content:space-between;font-size:13px"><span>カロリー '+ek+' / '+t.k+'kcal</span><b>'+(restK>0?'残り '+restK+'kcal':'目安に到達')+'</b></div>'+bar(pk,restK<0?'#d9774a':'#4f9cf0')
   +'<div style="display:flex;justify-content:space-between;font-size:13px"><span>たんぱく質 '+ep+' / '+t.p+'g</span><b>'+(restP>0?'あと '+restP+'g':'目安に到達')+'</b></div>'+bar(pp,'#2f9e6e')
@@ -738,7 +750,7 @@ function renderBackupBanner(){
  const need=hasData()&&(ds==null||ds>=7)&&!(sn!=null&&sn<3);
  if(!need){el.style.display='none';el.innerHTML='';return}
  el.style.display='';
- el.innerHTML='<b>バックアップのお願い</b><br>'+(ds==null?'まだバックアップしていません。':ds+'日間バックアップしていません。')+'<div class="row" style="margin-top:8px"><button class="btn full" onclick="exportData()">今すぐ書き出す</button><button class="btn light full" onclick="snoozeBackup()">あとで</button></div>';
+ el.innerHTML='<b>バックアップのお願い</b><br>'+(ds==null?'まだバックアップしていません。':ds+'日間バックアップしていません。')+'<div class="row" style="margin-top:8px"><button class="btn full" onclick="exportData()">今すぐ保存する</button><button class="btn light full" onclick="snoozeBackup()">あとで</button></div>';
 }
 function snoozeBackup(){db.backupSnooze=today();persist();renderBackupBanner()}
 
@@ -839,7 +851,7 @@ function foodSearchRun(){
  if(!q){
   const seen=new Set(),rc=[];
   db.food.forEach(x=>{const n=String(x.name||'').trim();if(n&&!seen.has(n)&&rc.length<8){seen.add(n);rc.push(x)}});
-  box.innerHTML=rc.length?'<small style="color:#5b6e82">最近の食事</small><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+rc.map((x,i)=>'<button type="button" class="chip" onclick="pickRecent('+db.food.indexOf(x)+')">'+esc(String(x.name).slice(0,14))+'</button>').join('')+'</div>':'';
+  box.innerHTML=rc.length?'<small style="color:#5b6e82">最近の食事（量を変えたいとき。入力欄に入ります）</small><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">'+rc.map((x,i)=>'<button type="button" class="chip" onclick="pickRecent('+db.food.indexOf(x)+')">'+esc(String(x.name).slice(0,14))+'</button>').join('')+'</div>':'';
   return;
  }
  const terms=q.split(/\s+/).filter(Boolean);
@@ -973,7 +985,7 @@ let workoutManual=false;
 function show(id){
  show0(id);
  if(id==='training'){trainTab('today');autoWorkout()}
- if(id==='food')autoMenu();
+ if(id==='food'){set('meal',mealNow());quickFood();autoMenu()}
  if(id==='report'){try{recRefresh()}catch(e){}}
  if(id==='training'){try{progShow()}catch(e){}}
 }
@@ -1030,19 +1042,21 @@ const CHAIN_MACHINES={
  'コナミスポーツクラブ':{alias:['コナミ','コナミスポーツ','konami'],src:'コナミスポーツクラブ公式サイトの「主なマシン」',list:[['チェストプレス','胸'],['ペクトラル','胸'],['ラットプルダウン','背中'],['ローロー','背中'],['バックエクステンション','腰'],['ローワーバック','腰'],['トータルアブドミナル','腹部'],['ロータリートーソ','腹部'],['クランチベンチ','腹部'],['ショルダープレス','肩'],['レッグプレス','太もも'],['レッグエクステンション','太もも'],['レッグカール','太もも'],['アブダクター','お尻'],['アダクター','太もも'],['マルチヒップ','お尻']]}
 };
 CHAIN_MACHINES['チョコザップ']={alias:['chocozap','チョコ zap'],src:'チョコザップ公式サイト「トレーニングマシン」ページ',list:[['ショルダープレス','肩'],['チェストプレス','胸'],['ラットプルダウン','背中'],['バイセップスカール','腕'],['ディップス','腕'],['アブドミナルトレーナー','腹部'],['アブベンチ','腹部'],['レッグプレス','太もも'],['アダクション','太もも'],['アブダクション','お尻']]};
+CHAIN_MACHINES['セントラル月島']={alias:[],test:k=>k.includes(kana('セントラル'))&&/月島|佃/.test(k),src:'セントラルフィットネスクラブ24月島・佃の公式サイト「施設紹介」の説明と写真',list:[['チェストプレス','胸'],['ペックフライ','胸',1],['ショルダープレス','肩',1],['ラットプルダウン','背中',1],['ティーバーロウ','背中'],['シーテッドレッグプレス','太もも'],['レッグエクステンション','太もも'],['シーテッドレッグカール','太もも'],['ヒップアダクター','太もも'],['ヒップアブダクション','お尻'],['ヒップスラスト','お尻'],['アブドミナルクランチ','腹部',1],['トライセップスプレスダウン','腕',2],['フェイスプル','肩',2]].map(e=>[e[0],e[1],e[2]===1?'写真からの推定。なければ削除してください':e[2]===2?'ケーブルマシンで行います':''])};
+CHAINS.unshift('セントラル月島');
 function gymsAll(){const g=gyms();return g.concat(CHAINS.filter(c=>!g.includes(c)))}
 function chainFor(g){
  const k=kana(g);
- for(const n in CHAIN_MACHINES){const c=CHAIN_MACHINES[n];if([n].concat(c.alias).some(a=>k.includes(kana(a))))return {name:n,c}}
+ for(const n in CHAIN_MACHINES){const c=CHAIN_MACHINES[n];if(c.test?c.test(k):[n].concat(c.alias).some(a=>k.includes(kana(a))))return {name:n,c}}
  return null;
 }
 function bulkMachines(g){
  g=String(typeof g==='string'?g:(val('gymName')||db.gym||'')).trim();
  if(!g)return alert('先にジム名を入力してください');
  const ch=chainFor(g);
- const list=ch?ch.c.list:EX_DB.filter(e=>e[2].includes('マシン')).map(e=>[e[0],e[1]]);
+ const list=ch?ch.c.list:EX_DB.filter(e=>e[2].includes('マシン')).map(e=>[e[0],e[1]]);/* 3つ目はメモ */
  let n=0;
- list.forEach(e=>{if(!db.machines.some(m=>m.gym===g&&sameEx(m.name,e[0])||m.gym===g&&kana(m.name)===kana(e[0]))){db.machines.push({gym:g,name:e[0],memo:'',part:e[1]});n++}});
+ list.forEach(e=>{if(!db.machines.some(m=>m.gym===g&&sameEx(m.name,e[0])||m.gym===g&&kana(m.name)===kana(e[0]))){db.machines.push({gym:g,name:e[0],memo:e[2]||'',part:e[1]});n++}});
  db.gym=g;save();
  alert(n?n+'台を登録しました。'+(ch?'（'+ch.c.src+'をもとにしています。店舗によって導入機種は異なります）':'（一般的な標準マシンです。実際の店舗の一覧ではありません）')+'ないマシンは一覧の「削除」で消せます。':'マシンはすべて登録済みです。');
 }
@@ -1262,7 +1276,7 @@ const PX={
 const PX_RISK={hpush:'肩 手首・肘',incline:'肩 手首・肘',fly:'肩',vpush:'肩 手首・肘',lat:'肩',rear:'肩',vpull:'肩',hpull:'手首・肘',prone:'肩 腰',curl:'手首・肘',tri:'手首・肘',squat:'膝',lunge:'膝',quad:'膝',ham:'膝',hinge:'',lowback:'腰',glute:'',calf:'',absflex:'腰',absstab:''};
 const PX_BIG=['hpush','incline','vpull','hpull','vpush','squat','lunge','hinge'],PX_CORE=['absflex','absstab','lowback'];
 /* 登録マシンの名前から動きの型を推定（上から順に判定） */
-const PX_NAME=[[/アブダク|アウターサイ|マルチヒップ|グルート/,'glute'],[/アダク|インナーサイ/,'add'],[/レッグカール|ハムストリング/,'ham'],[/レッグエクステンション/,'quad'],[/レッグプレス|スクワット/,'squat'],[/カーフ/,'calf'],[/ローワーバック|バックエクステンション/,'lowback'],[/アブ|クランチ|トーソ|腹筋/,'absflex'],[/インクライン/,'incline'],[/ペク|ペック|フライ/,'fly'],[/リア|フェイスプル/,'rear'],[/チェスト|ベンチプレス/,'hpush'],[/ラット|プルダウン|チンニング|懸垂/,'vpull'],[/ロウ|ローイング|ローロー|シーテッドロー/,'hpull'],[/ショルダー|オーバーヘッド/,'vpush'],[/ラテラル|サイドレイズ/,'lat'],[/カール|バイセップ/,'curl'],[/トライセ|プレスダウン|アームエクステンション|ディップ/,'tri']];
+const PX_NAME=[[/アブダク|アウターサイ|マルチヒップ|グルート/,'glute'],[/アダク|インナーサイ/,'add'],[/レッグカール|ハムストリング/,'ham'],[/レッグエクステンション/,'quad'],[/レッグプレス|スクワット/,'squat'],[/カーフ/,'calf'],[/ローワーバック|バックエクステンション/,'lowback'],[/アブ|クランチ|トーソ|腹筋/,'absflex'],[/インクライン/,'incline'],[/ペク|ペック|フライ/,'fly'],[/リア|フェイスプル/,'rear'],[/チェスト|ベンチプレス/,'hpush'],[/ラット|プルダウン|チンニング|懸垂/,'vpull'],[/ロウ|ローイング|ティーバー|[TＴ]\s*[-ー]?\s*バー|ロー$/,'hpull'],[/ショルダー|オーバーヘッド/,'vpush'],[/ラテラル|サイドレイズ/,'lat'],[/カール|バイセップ/,'curl'],[/トライセ|プレスダウン|アームエクステンション|ディップ/,'tri']];
 const PX_PART={'胸':'hpush','背中':'hpull','肩':'vpush','腕':'curl','腹部':'absflex','腰':'lowback','お尻':'glute','太もも':'quad','ふくらはぎ':'calf'};
 const PLAN_SLOTS={
  '全身':[['squat','lunge','quad'],['hpush','incline','fly'],['vpull','hpull','prone'],['ham','hinge','glute'],['vpush','lat'],['absstab','absflex'],['hpull','vpull'],['calf'],['curl'],['tri']],
@@ -1600,18 +1614,102 @@ async function tmWakeOn(){try{if(navigator.wakeLock&&!tmWake){tmWake=await navig
 function tmWakeOff(){try{if(tmWake)tmWake.release()}catch(e){}tmWake=null}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(tmRun)tmWakeOn();if(db.plan&&db.plan.date!==today())render()}});
 
+/* ===== v1.35: 毎日の記録を1タップで（食事・体重・水分・バックアップ） ===== */
+let toastUndo=null,toastT=null;
+function toast(msg,undo){
+ const el=document.getElementById('toast');if(!el)return;toastUndo=undo||null;
+ el.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button type="button" onclick="toastBack()">取り消す</button>':'');
+ el.classList.toggle('up',tmBarOn);el.style.display='';clearTimeout(toastT);toastT=setTimeout(toastHide,6000);
+}
+function toastHide(){const el=document.getElementById('toast');if(el)el.style.display='none';toastUndo=null}
+function toastBack(){const f=toastUndo;toastHide();if(f){f();toast('取り消しました')}}
+function mealNow(){const h=new Date().getHours();return h>=4&&h<10?'朝食':h>=10&&h<15?'昼食':h>=15&&h<17?'間食':'夕食'}
+function dayBefore(n){const d=new Date();d.setDate(d.getDate()-n);return ymd(d)}
+/* 食事をまとめて追加（取り消しつき） */
+function foodAdd(list,meal,label){
+ if(!list.length)return;
+ const add=list.map(x=>({date:today(),meal:meal||x.meal||'間食',name:x.name,cal:+x.cal||0,p:+x.p||0,f:+x.f||0,c:+x.c||0}));
+ db.food=add.concat(db.food);save();quickFood();
+ toast(label+'を追加しました',()=>{db.food=db.food.filter(x=>!add.includes(x));save();quickFood()});
+}
+let qfList=[];
+function quickFood(){
+ const el=document.getElementById('quickFood');if(!el)return;const meal=val('meal')||mealNow(),since=dayBefore(60),m={};
+ db.food.forEach(x=>{const n=String(x.name||'').trim();if(!n||!x.date||x.date<since)return;const o=m[n]||(m[n]={x,n:0,s:0});o.n++;if(x.meal===meal)o.s++});
+ qfList=Object.values(m).sort((a,b)=>b.s-a.s||b.n-a.n||String(b.x.date).localeCompare(String(a.x.date))).slice(0,8).map(o=>o.x);
+ const y=db.food.filter(x=>x.date===dayBefore(1)),ym=y.filter(x=>x.meal===meal),k=l=>Math.round(l.reduce((a,x)=>a+(+x.cal||0),0));
+ let h='<div class="card-title">すぐ追加 <span class="sub">'+esc(meal)+'として記録</span></div>';
+ if(!qfList.length)h+='<p class="plnote">一度記録した食事が、ここに出ます。次からは1タップで追加できます。</p>';
+ else h+='<div class="qf">'+qfList.map((x,i)=>'<button type="button" onclick="quickAdd('+i+')"><b>'+esc(x.name)+'</b><small>'+esc(Math.round(+x.cal||0))+'kcal ・ P'+esc(r1(+x.p||0))+'g</small></button>').join('')+'</div>';
+ if(ym.length)h+='<button type="button" class="btn light full" style="margin-top:10px" onclick="copyYesterday(true)">昨日の'+esc(meal)+'と同じ（'+ym.length+'品 ・ '+k(ym)+'kcal）</button>';
+ if(y.length>ym.length)h+='<button type="button" class="btn ghost full" style="margin-top:8px" onclick="copyYesterday(false)">昨日の1日分をコピー（'+y.length+'品 ・ '+k(y)+'kcal）</button>';
+ el.innerHTML=h;
+}
+function quickAdd(i){const x=qfList[i];if(x)foodAdd([x],val('meal')||mealNow(),'「'+x.name+'」')}
+function copyYesterday(one){
+ const meal=val('meal')||mealNow(),l=db.food.filter(x=>x.date===dayBefore(1)&&(!one||x.meal===meal));
+ foodAdd(l,one?meal:'','昨日の'+(one?meal:'1日分'));
+}
+/* 体重：日ごとの値と7日平均 */
+function weightDays(){const m={};(db.records||[]).slice().reverse().forEach(r=>{const w=num(r.weight);if(w>0&&r.date)m[r.date]=w});return m}
+function avg7(end,m){m=m||weightDays();const v=[];for(const d in m){const k=daysBetween(d,end);if(k>=0&&k<7)v.push(m[d])}return v.length?{a:v.reduce((x,y)=>x+y,0)/v.length,n:v.length}:null}
+let hwVal=null,hwKey='';
+function hwInit(){
+ const k=KEY+today(),r=db.records.find(x=>x.date===today()&&num(x.weight)>0);
+ if(hwKey!==k){hwKey=k;hwVal=null}
+ return hwVal!=null?hwVal:r?num(r.weight):currentWeight();
+}
+function hwStep(d){const v=hwInit();hwVal=Math.min(300,Math.max(20,r1((v==null?60:v)+d)));const e=document.getElementById('hwIn');if(e)e.value=hwVal.toFixed(1)}
+function hwType(v){const n=num(v);if(n!=null)hwVal=r1(n)}
+function hwSave(){
+ const e=document.getElementById('hwIn'),w=num(e?e.value:null);
+ if(!(w>=20&&w<=300))return toast('体重を20〜300の数字で入れてください');
+ const r=db.records.find(x=>x.date===today()),old=r?r.weight:null,nw=r||{date:today(),weight:'',fat:'',waist:'',hip:'',memo:''};
+ nw.weight=String(r1(w));if(!r)db.records.unshift(nw);hwVal=null;save();
+ toast('体重 '+r1(w)+'kg を記録しました',()=>{if(r)r.weight=old;else db.records=db.records.filter(x=>x!==nw);hwVal=null;save()});
+}
+function homeDaily(){
+ const el=document.getElementById('homeDaily');if(!el)return;if(wizIsNew()){el.style.display='none';return}el.style.display='';
+ if(document.activeElement&&document.activeElement.id==='hwIn')return;
+ const v=hwInit(),done=db.records.some(x=>x.date===today()&&num(x.weight)>0),m=weightDays(),a=avg7(today(),m),b=avg7(dayBefore(7),m),t=dayTargets(),ek=Math.round(sum(db.food,'cal')),ep=r1(sum(db.food,'p')),w=db.water[today()]||0;
+ const bar=(p,c)=>'<div class="plprog" style="margin:4px 0 10px"><i style="width:'+Math.min(100,Math.max(0,p))+'%;background:'+c+'"></i></div>';
+ let s='';if(a&&a.n>=2){s='7日平均 '+r1(a.a).toFixed(1)+'kg';if(b&&b.n>=2){const d=r1(a.a-b.a);s+='（前の週より '+(d>0?'＋':d<0?'−':'±')+Math.abs(d).toFixed(1)+'kg）'}}
+ let h='<div class="card-title">今日の記録</div><div class="hdl"><b>体重</b><span>'+(done?'✓ 記録済み':'まだ記録していません')+'</span></div><div class="hw"><div class="stp"><div><button type="button" onclick="hwStep(-.1)" aria-label="体重を0.1kg減らす">−</button><input id="hwIn" type="number" inputmode="decimal" step="any" aria-label="体重 kg" placeholder="体重 kg" value="'+(v==null?'':esc(Number(v).toFixed(1)))+'" onchange="hwType(this.value)"><button type="button" onclick="hwStep(.1)" aria-label="体重を0.1kg増やす">＋</button></div></div><button type="button" class="btn" onclick="hwSave()">'+(done?'更新':'記録')+'</button></div>'+(s?'<p class="plnote">'+s+'</p>':'');
+ h+='<div class="hdl" style="margin-top:14px"><b>食事</b><span>'+(t?'':ek+'kcal ・ たんぱく質 '+ep+'g')+'</span></div>';
+ if(t){const ln=(l,x)=>'<div class="hdl hds"><span>'+l+'</span><span>'+x+'</span></div>';
+  h+=ln('カロリー '+ek+' / '+t.k+'kcal',t.k-ek>0?'あと '+(t.k-ek)+'kcal':'目安に到達')+bar(ek/t.k*100,ek>t.k*1.1?'#c96a3c':'#3784cc')+ln('たんぱく質 '+ep+' / '+t.p+'g',t.p-ep>0?'あと '+r1(t.p-ep)+'g':'目安に到達')+bar(ep/t.p*100,'#3a9d72')}
+ h+='<button type="button" class="btn light full" onclick="show(\'food\')">食事を記録する</button>';
+ h+='<div class="hdl" style="margin-top:14px"><b>水分</b><span>'+w+' / 2000ml</span></div>'+bar(w/20,'#4aa3c7')+'<div class="row"><button type="button" class="btn light full" onclick="waterAdd(250)">＋250ml</button><button type="button" class="btn light full" onclick="waterAdd(500)">＋500ml</button></div>';
+ el.innerHTML=h;
+}
+function waterAdd(n){const d=today();addWater(n);toast('水分 '+n+'ml を追加しました',()=>{db.water[d]=Math.max(0,(db.water[d]||0)-n);save()})}
+/* バックアップ：スマホでは共有画面から「ファイル」やiCloudに保存 */
+function backupDone(){db.lastBackup=today();db.backupSnooze=null;persist();renderBackupBanner()}
+async function exportData(){
+ const name='ai-body-planner-backup-'+today()+'.json',txt=JSON.stringify({...db,lastBackup:today(),backupSnooze:null},null,2);
+ try{
+  if(navigator.maxTouchPoints>1&&navigator.canShare&&window.File){
+   const f=new File([txt],name,{type:'application/json'});
+   if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});backupDone();toast('バックアップを書き出しました');return}
+  }
+ }catch(e){if(e&&e.name==='AbortError'){toast('バックアップを中止しました');return}}
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+ backupDone();toast('バックアップを書き出しました');
+}
+
 /* ===== v1.31: マシン一覧の貼り付け ===== */
 const PASTE_SKIP=/トレッドミル|ランニング|エアロバイク|バイク|クロストレーナー|クライマー|ステッパー|ステアマスター|ローイングマシン|エルゴ/;
 function parseMachineText(t){
- const out=[],seen=new Set();let bad=0;
- String(t||'').replace(/（[^）]*）|\([^)]*\)|［[^］]*］|\[[^\]]*\]/g,' ').split(/[\n\r\t,、，]+/).forEach(raw=>{
+ const out=[],seen=new Set(),parts={};let bad=0;
+ String(t||'').replace(/[（(]\s*(胸|背中|肩|腕|腹部|腰|お尻|太もも|ふくらはぎ)\s*[)）]/g,'§$1').replace(/（[^）]*）|\([^)]*\)|［[^］]*］|\[[^\]]*\]/g,' ').split(/[\n\r\t,、，]+/).forEach(raw=>{
+  const hp=raw.match(/§(胸|背中|肩|腕|腹部|腰|お尻|太もも|ふくらはぎ)/);raw=raw.replace(/§(胸|背中|肩|腕|腹部|腰|お尻|太もも|ふくらはぎ)/g,'');
   let n=raw.replace(/^[\s・●○■□▶▷◆◇\-–—*＊•]+/,'').replace(/^\d+[.．、)）]\s*/,'').replace(/[×xX＊*]\s*\d+\s*台?\s*$/,'').replace(/\s*\d+\s*台\s*$/,'').replace(/[\s　]+/g,' ').trim();
   if(!n)return;
   if(n.length>24||/^[\d\s.,/:：-]+$/.test(n)||/https?:|@|円|営業|料金|会員/.test(n)){bad++;return}
   if(PASTE_SKIP.test(n)){bad++;return}
-  const k=kana(n);if(seen.has(k))return;seen.add(k);out.push(n);
+  const k=kana(n);if(seen.has(k))return;seen.add(k);out.push(n);if(hp)parts[n]=hp[1];
  });
- return {names:out.slice(0,80),bad};
+ return {names:out.slice(0,80),bad,parts};
 }
 function pasteMachines(){
  const g=(val('gymName')||db.gym||'').trim(),box=document.getElementById('pasteMsg');
@@ -1622,7 +1720,7 @@ function pasteMachines(){
  let add=0,dup=0;
  r.names.forEach(n=>{
   if(db.machines.some(m=>m.gym===g&&(kana(m.name)===kana(n)||sameEx(m.name,n)))){dup++;return}
-  const e=exLoose(n),part=e?e[1]:((partsOf({name:n})||[])[0]||'');
+  const e=exLoose(n),part=r.parts[n]||(e?e[1]:((partsOf({name:n})||[])[0]||''));
   db.machines.push({gym:g,name:n,memo:'',part});add++;
  });
  db.gym=g;set('machinePaste','');save();
@@ -1636,19 +1734,21 @@ function lastTxt(p){
 }
 function renderWeightChart(sorted){
  const el=document.getElementById('weightChart');if(!el)return;
- const pts=sorted.filter(x=>+x.weight>0).slice(-14);
+ const pts=sorted.filter(x=>+x.weight>0).slice(-30);
  if(pts.length<2){el.innerHTML='<div class="empty">体重を2回以上記録するとグラフが表示されます。</div>';return}
- const W=320,H=130,L=34,R=10,T=12,B=24,tg=+db.profile.target>0?+db.profile.target:null;
- const ys=pts.map(x=>+x.weight).concat(tg?[tg]:[]);let lo=Math.min(...ys),hi=Math.max(...ys);if(hi-lo<1){hi+=.5;lo-=.5}const pad=(hi-lo)*.15;lo-=pad;hi+=pad;
+ const W=320,H=130,L=38,R=10,T=12,B=24,tg=+db.profile.target>0?+db.profile.target:null;
+ const ws=pts.map(x=>+x.weight),far=tg&&(Math.min(...ws)-tg>Math.max(2,Math.max(...ws)-Math.min(...ws))||tg-Math.max(...ws)>Math.max(2,Math.max(...ws)-Math.min(...ws))),ys=ws.concat(tg&&!far?[tg]:[]);let lo=Math.min(...ys),hi=Math.max(...ys);if(hi-lo<1){hi+=.5;lo-=.5}const pad=(hi-lo)*.15;lo-=pad;hi+=pad;
  const X=i=>L+(W-L-R)*i/(pts.length-1),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
  const line=pts.map((x,i)=>X(i).toFixed(1)+','+Y(+x.weight).toFixed(1)).join(' ');
+ const dm=weightDays(),av=pts.length>=4?pts.map((x,i)=>X(i).toFixed(1)+','+Y(avg7(x.date,dm).a).toFixed(1)).join(' '):'';
  let g='';
- g+='<text x="'+(L-4)+'" y="'+(Y(hi-pad)+3)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+r1(hi-pad)+'</text><text x="'+(L-4)+'" y="'+(Y(lo+pad)+3)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+r1(lo+pad)+'</text>';
- if(tg)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(tg)+'" y2="'+Y(tg)+'" stroke="#2f9e6e" stroke-dasharray="4 3" stroke-width="1.2"/><text x="'+(W-R)+'" y="'+(Y(tg)-3)+'" text-anchor="end" font-size="9" fill="#2f9e6e">目標 '+tg+'kg</text>';
- g+='<polyline points="'+line+'" fill="none" stroke="#4f9cf0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
- pts.forEach((x,i)=>{g+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(+x.weight).toFixed(1)+'" r="3" fill="#fff" stroke="#4f9cf0" stroke-width="1.6"/>'});
- g+='<text x="'+L+'" y="'+(H-6)+'" font-size="9" fill="#7a8ca6">'+esc(pts[0].date.slice(5))+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="9" fill="#7a8ca6">'+esc(pts[pts.length-1].date.slice(5))+'</text>';
- el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="体重の推移グラフ" style="width:100%;height:auto;display:block">'+g+'</svg>';
+ g+='<text x="'+(L-4)+'" y="'+(Y(hi-pad)+3)+'" text-anchor="end" font-size="11" fill="#5b6e82">'+r1(hi-pad)+'</text><text x="'+(L-4)+'" y="'+(Y(lo+pad)+3)+'" text-anchor="end" font-size="11" fill="#5b6e82">'+r1(lo+pad)+'</text>';
+ if(tg&&!far)g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(tg)+'" y2="'+Y(tg)+'" stroke="#2f9e6e" stroke-dasharray="4 3" stroke-width="1.2"/><text x="'+(W-R)+'" y="'+(Y(tg)-3)+'" text-anchor="end" font-size="11" fill="#23784f">目標 '+tg+'kg</text>';
+ g+='<polyline points="'+line+'" fill="none" stroke="'+(av?'#9cc6ee':'#4f9cf0')+'" stroke-width="'+(av?1.5:2)+'" stroke-linejoin="round" stroke-linecap="round"/>';
+ if(av)g+='<polyline points="'+av+'" fill="none" stroke="#1f5f99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>';
+ if(pts.length<=14)pts.forEach((x,i)=>{g+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(+x.weight).toFixed(1)+'" r="3" fill="#fff" stroke="#4f9cf0" stroke-width="1.6"/>'});
+ g+='<text x="'+L+'" y="'+(H-6)+'" font-size="11" fill="#5b6e82">'+esc(pts[0].date.slice(5))+'</text><text x="'+(W-R)+'" y="'+(H-6)+'" text-anchor="end" font-size="11" fill="#5b6e82">'+esc(pts[pts.length-1].date.slice(5))+'</text>';
+ el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="体重の推移グラフ" style="width:100%;height:auto;display:block">'+g+'</svg>'+(av?'<p class="plnote">太い線は7日平均です。日々の増減は水分や食事でも動くので、こちらの傾きを見てください。</p>':'')+(far?'<p class="plnote">目標 '+tg+'kg まで、あと '+Math.abs(r1(ws[ws.length-1]-tg))+'kg</p>':'');
 }
 function renderPartAnalysis(trainings){
  const box=document.getElementById('partAnalysis'),note=document.getElementById('partNote');if(!box)return;
@@ -1682,10 +1782,10 @@ function addMachine(){if(!val('gymName').trim()||!val('machineName').trim())retu
 function addFood(){if(!val('foodName').trim())return alert('食べたものを入力してください');db.food.unshift({date:today(),meal:val('meal'),name:val('foodName'),cal:+val('calories')||0,p:+val('protein')||0,f:+val('fatFood')||0,c:+val('carbs')||0});['foodName','calories','protein','fatFood','carbs','foodSearch'].forEach(x=>set(x,''));foodSel=null;foodMul=1;save();foodSearchRun()}
 function addRecord(){db.records.unshift({date:today(),weight:val('recordWeight'),fat:val('recordFat'),waist:val('waist'),hip:val('hip'),memo:val('recordMemo')});save()}
 function addWater(n){db.water[today()]=(db.water[today()]||0)+n;save()}
-function sum(a,k){return a.filter(x=>x.date===today()).reduce((s,x)=>s+(+x[k]||0),0)}
+function sum(a,k){return Math.round(a.filter(x=>x.date===today()).reduce((s,x)=>s+(+x[k]||0),0)*10)/10}
 const ROW_KEY={trainingList:'training',foodList:'food',recordList:'records',machineList:'machines'};
 function rows(id,arr,fn){const el=document.getElementById(id),k=ROW_KEY[id];el.innerHTML=arr.length?arr.map((x,i)=>fn(x,i)+(k?'<div class="itemact"><button type="button" onclick="editItem(\''+k+'\','+i+')" aria-label="この記録を編集">編集</button><button type="button" class="del" onclick="delItem(\''+k+'\','+i+')" aria-label="この記録を削除">削除</button></div>':'')).join(''):'<div class="empty">まだ記録がありません。</div>'}
-function render(){try{gymRefresh();progRefresh();wizBannerRefresh();progShow();recRefresh();planShow()}catch(e){}
+function render(){try{gymRefresh();progRefresh();wizBannerRefresh();progShow();recRefresh();planShow();homeDaily();quickFood()}catch(e){}
  const p=db.profile;document.getElementById('heroName').textContent=p.name?p.name+'さんの BODY PROFILE':'BODY PROFILE';document.getElementById('goalText').textContent=p.goal+'を目指して、今日から記録';{const cw=currentWeight();document.getElementById('weightVal').textContent=cw!=null?r1(cw):'--';}document.getElementById('fatVal').textContent=p.fat||'--';document.getElementById('targetVal').textContent=p.target||'--';
  const w=db.water[today()]||0;document.getElementById('waterVal').textContent=w+' ml';document.getElementById('waterBar').style.width=Math.min(100,w/2000*100)+'%';document.getElementById('workoutVal').textContent=db.training.some(x=>x.date===today())?'記録あり':'未記録';
  document.getElementById('calTotal').textContent=sum(db.food,'cal');document.getElementById('pTotal').textContent=sum(db.food,'p')+'g';document.getElementById('fTotal').textContent=sum(db.food,'f')+'g';document.getElementById('cTotal').textContent=sum(db.food,'c')+'g';
@@ -1698,7 +1798,6 @@ function render(){try{gymRefresh();progRefresh();wizBannerRefresh();progShow();r
 }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function coach(){let t='今日も小さな積み重ねを大切に。トレーニング・食事・睡眠を記録して、自分の傾向を見つけましょう。';if(!db.training.some(x=>x.date===today()))t='今日はトレーニング記録がまだありません。予定に合わせて無理のない運動を。休養日なら、回復もトレーニングの一部です。';if((db.water[today()]||0)<500)t+=' 水分もこまめに補給しましょう。';document.getElementById('coachText').textContent=t}
-function exportData(){db.lastBackup=today();db.backupSnooze=null;persist();renderBackupBanner();const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ai-body-planner-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
 function importData(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.profile||!Array.isArray(x.training))throw Error();db={...db,...x};migrate();fillProfileForm();save();alert('バックアップを読み込みました')}catch(err){alert('読み込めないファイルです')}};r.readAsText(f)}
 function clearData(){if(confirm('保存したすべてのデータを削除します。よろしいですか？')){localStorage.removeItem(KEY);try{localStorage.removeItem(KEY+'_wiz')}catch(e){}db={profile:{gender:'男性',goal:'細マッチョ'},training:[],food:[],records:[],machines:[],water:{}};render()}}
 load();migrate();
