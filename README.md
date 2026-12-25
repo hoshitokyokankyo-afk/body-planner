@@ -1,4 +1,4 @@
-# AI BODY PLANNER（MVP v1.37）ホーム画面に追加する手順
+# AI BODY PLANNER（MVP v1.38）ホーム画面に追加する手順
 
 このフォルダをWeb上に置くと、iPhoneのホーム画面にアプリのように追加できます。費用は0円です（GitHub Pages を使う場合）。
 
